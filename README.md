@@ -10,14 +10,14 @@ Thư mục web tĩnh sẵn sàng đưa lên **GitHub Pages** để làm bài tr�
 
 ## Cách đưa lên GitHub Pages
 
-1. Tạo một repository mới (Public) trên GitHub, ví dụ `vldc2-de-thi` (không tích *Add a README file*).
+1. Tạo một repository mới (Public) trên GitHub: `de-thi-ly-2` (không tích *Add a README file*).
 2. Chạy lệnh đẩy thư mục này lên GitHub:
    ```powershell
-   git remote add origin https://github.com/emnguynhoccode/vldc2-de-thi.git
+   git remote add origin https://github.com/emnguynhoccode/de-thi-ly-2.git
    git push -u origin main
    ```
 3. Trên GitHub, vào **Settings → Pages**:
    - **Source**: `Deploy from a branch`
    - **Branch**: `main` / `/ (root)`
    - Bấm **Save** và chờ khoảng 1 phút.
-4. Link mở trên điện thoại sẽ là: `https://emnguynhoccode.github.io/vldc2-de-thi/`
+4. Link mở trên điện thoại sẽ là: `https://emnguynhoccode.github.io/de-thi-ly-2/`
