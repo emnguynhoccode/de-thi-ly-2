@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề 01 (Mã 012) — PH1120 (20221) | Đề thi tương tác</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-hover: #172e4d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --correct: #15803d;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #b91c1c;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --header-h: 64px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-muted: #273549;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --accent: #3b82f6;
+      --accent-soft: #172554;
+      --accent-border: #1d4ed8;
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 101, 52, 0.28);
+      --correct-border: #166534;
+      --wrong: #f87171;
+      --wrong-bg: rgba(153, 27, 27, 0.28);
+      --wrong-border: #991b1b;
+      --amber: #fbbf24;
+      --amber-bg: rgba(146, 64, 14, 0.25);
+      --amber-border: #92400e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    button, a { touch-action: manipulation; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: var(--primary); letter-spacing: -0.01em; }
+    html[data-theme="dark"] .brand-title { color: var(--text); }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); }
+
+    .topbar-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong { color: var(--text); font-weight: 700; }
+    .stat-pill.score-pill strong { color: var(--accent); }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .timer-box.running { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .timer-box.warning { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--wrong); }
+
+    .icon-btn, .btn-top {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .timer-btn {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .timer-btn:hover { background: rgba(128, 128, 128, 0.16); }
+    .icon-btn:hover, .btn-top:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-muted); }
+    .btn-top.danger:hover { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--wrong); }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+    .exam-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--primary);
+    }
+
+    html[data-theme="dark"] .exam-banner { border-top-color: var(--accent); }
+    .exam-inst { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .exam-title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+    html[data-theme="dark"] .exam-title { color: var(--text); }
+    .exam-meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.86rem; color: var(--text-secondary); }
+    .exam-meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .section-header {
+      margin-top: 8px;
+      padding: 14px 18px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    html[data-theme="dark"] .section-header { border-left-color: var(--accent); }
+    .section-header h2 { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .section-desc { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .context-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .context-card-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; font-size: 0.88rem; }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.answered-correct { border-color: var(--correct-border); }
+    .q-card.answered-wrong { border-color: var(--wrong-border); }
+    .q-card.highlight-pulse { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    .q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-number-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    html[data-theme="dark"] .q-badge { color: #93c5fd; }
+
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .type-pill.theory { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    html[data-theme="dark"] .type-pill.theory { background: rgba(109, 40, 217, 0.22); color: #c4b5fd; border-color: #5b21b6; }
+
+    .q-status { font-size: 0.78rem; font-weight: 600; }
+    .q-status.correct { color: var(--correct); }
+    .q-status.wrong { color: var(--wrong); }
+
+    .q-prompt { font-size: 0.96rem; color: var(--text); margin-bottom: 14px; overflow-x: auto; }
+
+    .q-figure, .essay-figure {
+      margin: 12px 0 16px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .q-figure img, .essay-figure img {
+      max-width: 100%;
+      width: 340px;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .essay-figure img { width: 440px; }
+    .q-figure figcaption, .essay-figure figcaption { margin-top: 7px; font-size: 0.78rem; color: #475569; font-style: italic; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .opt-key { border-color: var(--accent); color: var(--accent); }
+    .opt-text { flex: 1; min-width: 0; overflow-x: auto; }
+    .option-btn.opt-correct { border-color: var(--correct-border); background: var(--correct-bg); color: var(--text); }
+    .option-btn.opt-correct .opt-key { background: var(--correct); border-color: var(--correct); color: #ffffff; }
+    .option-btn.opt-wrong { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--text); }
+    .option-btn.opt-wrong .opt-key { background: var(--wrong); border-color: var(--wrong); color: #ffffff; }
+    .option-btn.opt-dim { opacity: 0.65; }
+    .opt-mark { flex-shrink: 0; font-size: 0.9rem; font-weight: 700; }
+    .opt-correct .opt-mark { color: var(--correct); }
+    .opt-wrong .opt-mark { color: var(--wrong); }
+
+    .q-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .btn-solution {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    html[data-theme="dark"] .btn-solution { background: var(--accent); border-color: var(--accent); }
+    .btn-solution:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    html[data-theme="dark"] .btn-solution:hover { background: #2563eb; border-color: #2563eb; }
+    .btn-solution.open { background: var(--surface); color: var(--primary); border-color: var(--border-strong); }
+    html[data-theme="dark"] .btn-solution.open { background: var(--surface-muted); color: var(--text); }
+
+    .btn-retry {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-retry:hover { color: var(--text); background: var(--surface-muted); border-color: var(--border); }
+
+    .solution-panel {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .solution-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+    .verdict-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      color: var(--correct);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .solution-body { font-size: 0.92rem; color: var(--text); overflow-x: auto; }
+
+    .solution-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .wrong-block { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong); }
+    .wrong-block-title { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .wrong-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .wrong-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .wrong-key-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .wrong-key-pill.is-true { background: var(--correct-bg); color: var(--correct); border-color: var(--correct-border); }
+
+    .essay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .essay-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .essay-title { font-size: 1.04rem; font-weight: 700; color: var(--primary); margin: 0; }
+    html[data-theme="dark"] .essay-title { color: #93c5fd; }
+    .essay-intro { font-size: 0.94rem; margin-bottom: 12px; color: var(--text); }
+    .essay-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .essay-parts li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.94rem;
+      padding: 8px 12px;
+      background: var(--surface-muted);
+      border-radius: 7px;
+    }
+
+    .essay-part-label { font-weight: 700; color: var(--primary); flex-shrink: 0; min-width: 20px; }
+    html[data-theme="dark"] .essay-part-label { color: #93c5fd; }
+
+    .sidebar { position: sticky; top: calc(var(--header-h) + 20px); display: flex; flex-direction: column; gap: 14px; }
+    .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+    .side-title { font-size: 0.86rem; font-weight: 700; color: var(--text); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .progress-track { width: 100%; height: 7px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-cell {
+      appearance: none;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-cell:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-cell.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+    .nav-cell.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface-muted); }
+    .legend-dot.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+    .legend-dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+
+    .jump-links { display: flex; flex-direction: column; gap: 7px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .jump-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.14s ease;
+    }
+
+    .jump-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .side-tip { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; max-width: 400px; width: 100%; box-shadow: var(--shadow-md); }
+    .modal-box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .modal-box p { margin: 0 0 18px; font-size: 0.9rem; color: var(--text-secondary); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-danger { appearance: none; border: 1px solid var(--wrong); background: var(--wrong); color: #ffffff; border-radius: 8px; padding: 7px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 350; background: rgba(15, 23, 42, 0.85); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; background: #ffffff; padding: 8px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); }
+
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.7em 0; }
+    .katex { font-size: 1.04em; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: -1; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 190px; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 7px 12px; gap: 6px 10px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.88rem; }
+      .back-link { padding: 3px 8px; font-size: 0.74rem; }
+      .topbar-stats { gap: 6px; }
+      .stat-pill { padding: 3px 8px; font-size: 0.73rem; gap: 4px; }
+      .topbar-actions { gap: 6px; }
+      .timer-box { font-size: 0.75rem; padding: 2px 4px 2px 8px; }
+      .icon-btn, .btn-top { padding: 4px 8px; font-size: 0.74rem; }
+      .layout { padding: 16px 12px 48px; }
+      .q-card, .essay-card, .exam-banner { padding: 16px; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media print {
+      .topbar, .sidebar, .q-actions, .modal-backdrop, .lightbox { display: none !important; }
+      .layout { grid-template-columns: 1fr; max-width: 100%; padding: 0; }
+      .q-card, .essay-card, .exam-banner { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-row">
+          <a href="./index.html" class="back-link">← Danh sách đề</a>
+          <div class="brand-title" id="brand-title"></div>
+        </div>
+        <div class="brand-sub">Vật lý đại cương II · Chế độ luyện tập tương tác</div>
+      </div>
+
+      <div class="topbar-stats">
+        <span class="stat-pill">Đã làm: <strong id="stat-done">0/0</strong></span>
+        <span class="stat-pill">Đúng: <strong id="stat-correct">0/0</strong></span>
+        <span class="stat-pill score-pill">Điểm TN: <strong id="stat-score">0,00 / 0,00</strong></span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="timer-box" id="timer-box" title="Đồng hồ đếm ngược">
+          <span id="timer-display">90:00</span>
+          <button type="button" class="timer-btn" id="timer-toggle" title="Bắt đầu / Tạm dừng">▶</button>
+          <button type="button" class="timer-btn" id="timer-reset" title="Đặt lại đồng hồ">↺</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối">🌙</button>
+        <button type="button" class="btn-top danger" id="reset-all-btn">Làm lại đề</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="main-col">
+      <section class="exam-banner" id="exam-banner"></section>
+
+      <div class="section-header" id="part-1">
+        <div>
+          <h2 id="part-1-title"></h2>
+          <p class="section-desc" id="mcq-instruction"></p>
+        </div>
+        <span class="type-pill" id="part-1-pill"></span>
+      </div>
+
+      <div id="mcq-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+
+      <div id="essay-section" style="display:none;flex-direction:column;gap:16px;margin-top:20px;">
+        <div class="section-header" id="part-2">
+          <div>
+            <h2 id="part-2-title"></h2>
+            <p class="section-desc" id="part-2-desc"></p>
+          </div>
+          <span class="mode-badge">Chế độ làm ra giấy — chỉ hiển thị đề bài</span>
+        </div>
+        <div id="essay-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-title">
+          <span>Bảng câu hỏi trắc nghiệm</span>
+          <span id="sidebar-pct" style="font-size:0.78rem;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="nav-grid" id="nav-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot"></span>Chưa làm</span>
+          <span class="legend-item"><span class="legend-dot correct"></span>Đúng</span>
+          <span class="legend-item"><span class="legend-dot wrong"></span>Sai</span>
+        </div>
+        <div class="jump-links" id="jump-links"></div>
+      </div>
+
+      <div class="side-card side-tip" id="side-tip"></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Làm lại toàn bộ đề?</h3>
+      <p>Toàn bộ đáp án bạn đã chọn và trạng thái mở lời giải sẽ được xóa khỏi trình duyệt. Đồng hồ cũng được đặt lại về mặc định.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-top" id="reset-cancel">Hủy</button>
+        <button type="button" class="btn-danger" id="reset-confirm">Xóa và làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Nhấn để đóng">
+    <img id="lightbox-img" src="" alt="Phóng to hình minh họa">
+  </div>
+
+  <script type="application/json" id="exam-data">{"meta": {"shortTitle": "Đề 01 (Mã 012) — PH1120 (20221)", "institution": "VIỆN VẬT LÝ KỸ THUẬT – ĐẠI HỌC BÁCH KHOA HÀ NỘI", "title": "ĐỀ THI VẬT LÝ ĐẠI CƯƠNG (PH1120) – 20221", "code": "Đề số: 012", "durationMinutes": 90, "mcqPoints": 5, "essayPoints": 5, "storageKey": "vldc2_de01_012_v1", "mcqInstruction": "Sinh viên trả lời từ câu 1 đến câu 15. Mỗi câu hỏi chỉ chọn một phương án đúng. (Lời giải ghép từ file 02.)", "essaySectionTitle": "PHẦN II — Tự luận (5 điểm)", "essayInstruction": "Sinh viên làm bài ra giấy.", "cardCode": "PH1120 · 20221 · Mã 012", "cardTitle": "Đề 01 (Mã 012) — Vật lý đại cương II", "cardSubtitle": "Kỳ 20221 · Đề số 012 (kèm lời giải chi tiết từ file 02)", "cardTags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"]}, "contexts": {}, "questions": [{"id": 1, "isCalculation": true, "contextId": null, "prompt": "Một đĩa kim loại bán kính $R = 25\\ \\mathrm{cm}$ quay xung quanh trục của nó với vận tốc góc $\\omega = 1189\\ \\mathrm{vòng/phút}$. Lực quán tính ly tâm sẽ làm một số điện tử văng về phía mép đĩa. Khối lượng và điện tích của điện tử là $m_e = 9,1 \\cdot 10^{-31}\\ \\mathrm{kg}$ và $e = 1,6 \\cdot 10^{-19}\\ \\mathrm{C}$. Bỏ qua tác dụng của trọng trường lên điện tử. Hiệu điện thế xuất hiện giữa tâm đĩa và một điểm trên mép đĩa bằng:", "options": [{"key": "A", "text": "$4,69 \\cdot 10^{-9}\\ \\mathrm{V}$."}, {"key": "B", "text": "$2,48 \\cdot 10^{-9}\\ \\mathrm{V}$."}, {"key": "C", "text": "$2,75 \\cdot 10^{-9}\\ \\mathrm{V}$."}, {"key": "D", "text": "$5,51 \\cdot 10^{-9}\\ \\mathrm{V}$."}], "correct": "C", "solution": "Khi hiệu điện thế đạt trạng thái cân bằng, lực điện cân bằng với lực quán tính ly tâm: $$|e|E = m_e\\omega^2 r \\Rightarrow E = \\frac{m_e\\omega^2 r}{|e|}$$ Đổi $\\omega = \\dfrac{1189 \\cdot 2\\pi}{60} \\approx 124,51\\ \\mathrm{rad/s}$. Hiệu điện thế giữa tâm và mép đĩa: $$U = \\int_0^R E\\,dr = \\frac{m_e\\omega^2 R^2}{2|e|} = \\frac{9,1 \\cdot 10^{-31} \\cdot 124,51^2 \\cdot 0,25^2}{2 \\cdot 1,6 \\cdot 10^{-19}} \\approx 2,755 \\cdot 10^{-9}\\ \\mathrm{V}$$ Vậy chọn **C**.", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 2, "isCalculation": false, "contextId": null, "prompt": "Một tụ điện phẳng, diện tích bản cực $S$ và khoảng cách hai bản $d$, được nối vào một nguồn điện không đổi. Khoảng không gian giữa hai bản cực của tụ là không khí. Ngắt tụ ra khỏi nguồn và đưa vào giữa hai bản cực của tụ điện một tấm điện môi phẳng, độ dày $b$ ($b < d$) và hằng số điện môi $\\varepsilon$. Điện dung của tụ khi đó sẽ:", "options": [{"key": "A", "text": "Tăng lên rồi giảm đi."}, {"key": "B", "text": "Không đổi."}, {"key": "C", "text": "Giảm đi."}, {"key": "D", "text": "Tăng lên."}], "correct": "D", "solution": "Ban đầu điện dung tụ không khí là $C_0 = \\dfrac{\\varepsilon_0 S}{d}$. Khi đưa tấm điện môi dày $b < d$ có hằng số điện môi $\\varepsilon > 1$ vào giữa hai bản, hệ tương đương 3 tụ mắc nối tiếp (hai lớp không khí tổng bề dày $d-b$ và một lớp điện môi bề dày $b$): $$\\frac{1}{C'} = \\frac{d-b}{\\varepsilon_0 S} + \\frac{b}{\\varepsilon\\varepsilon_0 S} = \\frac{1}{\\varepsilon_0 S}\\left(d - b + \\frac{b}{\\varepsilon}\\right) \\Rightarrow C' = \\frac{\\varepsilon_0 S}{d - b\\left(1 - \\frac{1}{\\varepsilon}\\right)}$$ Vì $\\varepsilon > 1$ nên $d - b(1 - 1/\\varepsilon) < d$, suy ra $C' > C_0$: điện dung của tụ **tăng lên** (không phụ thuộc việc tụ còn nối nguồn hay đã ngắt nguồn).", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Điện dung chỉ phụ thuộc vào cấu tạo hình học và hằng số điện môi $\\varepsilon$ theo biểu thức $C' = \\dfrac{\\varepsilon_0 S}{d - b(1-1/\\varepsilon)}$; nó đạt giá trị lớn hơn cố định khi đặt tấm điện môi bên trong, không có giai đoạn giảm lại."}, {"key": "B", "badge": "Sai", "text": "Chỉ đại lượng **điện tích** $Q$ mới không đổi (do đã ngắt tụ khỏi nguồn). Điện dung $C$ và hiệu điện thế $U = Q/C$ đều thay đổi khi đưa điện môi vào."}, {"key": "C", "badge": "Sai", "text": "Chất điện môi có $\\varepsilon > 1$ làm giảm điện trường bên trong lớp điện môi ($E = E_0/\\varepsilon$), dẫn tới hiệu điện thế $U$ giảm trong khi $Q$ giữ nguyên, do đó $C = Q/U$ phải **tăng**, không thể giảm."}], "note": null}, {"id": 3, "isCalculation": true, "contextId": null, "prompt": "Một thanh kim loại dài $l = 1\\ \\mathrm{m}$ quay với vận tốc góc không đổi $\\omega = 109\\ \\mathrm{vòng/phút}$ trong một từ trường đều có cảm ứng từ $B = 3,7 \\cdot 10^{-2}\\ \\mathrm{T}$. Trục quay vuông góc với thanh, song song với đường sức từ và cách một đầu của thanh một đoạn $l_1 = 20\\ \\mathrm{cm}$. Hiệu điện thế xuất hiện giữa hai đầu của thanh bằng:", "options": [{"key": "A", "text": "$0,127\\ \\mathrm{V}$."}, {"key": "B", "text": "$0,084\\ \\mathrm{V}$."}, {"key": "C", "text": "$0,190\\ \\mathrm{V}$."}, {"key": "D", "text": "$0,253\\ \\mathrm{V}$."}], "correct": "A", "solution": "Đổi $\\omega = \\dfrac{109 \\cdot 2\\pi}{60} \\approx 11,414\\ \\mathrm{rad/s}$. Trục quay $O$ chia thanh thành hai đoạn dài $l_1 = 0,2\\ \\mathrm{m}$ và $l_2 = l - l_1 = 0,8\\ \\mathrm{m}$. Hiệu điện thế cảm ứng giữa hai đầu $A, B$ cùng phía so với tâm quay về cực tính: $$U_{AB} = |U_{OB} - U_{OA}| = \\frac{1}{2}B\\omega\\left(l_2^2 - l_1^2\\right) = \\frac{1}{2}B\\omega l(l - 2l_1)$$ Thay số: $$U_{AB} = \\frac{1}{2} \\cdot 3,7 \\cdot 10^{-2} \\cdot 11,414 \\cdot 1 \\cdot (1 - 2 \\cdot 0,2) \\approx 0,127\\ \\mathrm{V}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 4, "isCalculation": true, "contextId": null, "prompt": "Một ống dây hình xuyến có lõi sắt có độ từ thẩm $\\mu_1 = 140$, dòng điện chạy trong ống dây có cường độ $I = 5\\ \\mathrm{A}$. Thay lõi sắt cũ bằng lõi sắt mới có độ từ thẩm $\\mu_2 = 191$ và điều chỉnh cường độ dòng điện chạy trong ống dây để cảm ứng từ trong ống dây có giá trị gấp $N = 3$ lần. Cường độ dòng điện chạy trong ống dây khi đó có giá trị bằng:", "options": [{"key": "A", "text": "$11,8\\ \\mathrm{A}$."}, {"key": "B", "text": "$10,5\\ \\mathrm{A}$."}, {"key": "C", "text": "$11,0\\ \\mathrm{A}$."}, {"key": "D", "text": "$11,5\\ \\mathrm{A}$."}], "correct": "C", "solution": "Trong ống dây hình xuyến, $B = \\mu\\mu_0 n I \\Rightarrow B \\propto \\mu I$. Do đó: $$\\frac{B_2}{B_1} = \\frac{\\mu_2 I_2}{\\mu_1 I_1} = N \\Rightarrow I_2 = N \\cdot \\frac{\\mu_1}{\\mu_2} \\cdot I_1 = 3 \\cdot \\frac{140}{191} \\cdot 5 \\approx 10,99\\ \\mathrm{A} \\approx 11,0\\ \\mathrm{A}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 5, "isCalculation": true, "contextId": null, "prompt": "Một quả cầu điện môi đồng chất, bán kính $R = 4,5\\ \\mathrm{cm}$ và hằng số điện môi $\\varepsilon = 3,2$ được tích điện $Q = 2,02 \\cdot 10^{-6}\\ \\mathrm{C}$. Giả thiết điện tích phân bố đều theo thể tích quả cầu. Hằng số $k = 1/(4\\pi\\varepsilon_0) = 9 \\cdot 10^9\\ \\mathrm{Nm}^2/\\mathrm{C}^2$. Điểm $M$ cách tâm quả cầu một khoảng $r = 1,8\\ \\mathrm{cm}$. Cường độ điện trường tại điểm $M$ bằng:", "options": [{"key": "A", "text": "$114,9 \\cdot 10^5\\ \\mathrm{V/m}$."}, {"key": "B", "text": "$10,1 \\cdot 10^5\\ \\mathrm{V/m}$."}, {"key": "C", "text": "$175,3 \\cdot 10^5\\ \\mathrm{V/m}$."}, {"key": "D", "text": "$11,2 \\cdot 10^5\\ \\mathrm{V/m}$."}], "correct": "D", "solution": "Vì $r = 1,8\\ \\mathrm{cm} < R = 4,5\\ \\mathrm{cm}$ (điểm $M$ nằm **trong** quả cầu điện môi tích điện đều theo thể tích), áp dụng định luật Gauss: $$E = \\frac{kQr}{\\varepsilon R^3} = \\frac{9 \\cdot 10^9 \\cdot 2,02 \\cdot 10^{-6} \\cdot 0,018}{3,2 \\cdot 0,045^3} \\approx 1,122 \\cdot 10^6\\ \\mathrm{V/m} = 11,2 \\cdot 10^5\\ \\mathrm{V/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 6, "isCalculation": true, "contextId": null, "prompt": "Cạnh một dây dẫn thẳng dài trên có dòng điện $I_1 = 10\\ \\mathrm{A}$ chạy qua người ta đặt một khung dây dẫn hình vuông có dòng điện cường độ $I_2 = 2,1\\ \\mathrm{A}$. Khung dây có thể quay xung quanh một trục song song với dây dẫn và đi qua điểm giữa của hai thanh đối diện của khung. Trục quay cách dây dẫn một đoạn $b = 35\\ \\mathrm{mm}$. Mỗi cạnh khung có chiều dài $a = 22\\ \\mathrm{mm}$. Ban đầu khung và dây thẳng nằm cùng một mặt phẳng. Hằng số từ $\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{H/m}$. Công cần thiết để quay khung $180^\\circ$ xung quanh trục của nó bằng:", "options": [{"key": "A", "text": "$2,405 \\cdot 10^{-7}\\ \\mathrm{J}$."}, {"key": "B", "text": "$1,202 \\cdot 10^{-7}\\ \\mathrm{J}$."}, {"key": "C", "text": "$1,443 \\cdot 10^{-7}\\ \\mathrm{J}$."}, {"key": "D", "text": "$0,925 \\cdot 10^{-7}\\ \\mathrm{J}$."}], "correct": "B", "solution": "Từ thông do dòng $I_1$ gửi qua khung dây vuông ở vị trí ban đầu: $$\\Phi_0 = \\int_{b - a/2}^{b + a/2} \\frac{\\mu_0 I_1}{2\\pi x}\\,a\\,dx = \\frac{\\mu_0 I_1 a}{2\\pi}\\ln\\left(\\frac{2b + a}{2b - a}\\right)$$ Khi quay khung $180^\\circ$, độ biến thiên từ thông có độ lớn $|\\Delta\\Phi| = 2\\Phi_0$. Công cần thiết: $$A = I_2 \\cdot 2\\Phi_0 = \\frac{\\mu_0 a I_1 I_2}{\\pi}\\ln\\left(\\frac{2b + a}{2b - a}\\right)$$ Thay số: $$A = 4 \\cdot 10^{-7} \\cdot 0,022 \\cdot 10 \\cdot 2,1 \\cdot \\ln\\left(\\frac{70 + 22}{70 - 22}\\right) \\approx 1,202 \\cdot 10^{-7}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 7, "isCalculation": true, "contextId": null, "prompt": "Hai điện tích điểm $q_1 = q$ và $q_2 = -2q$, được đặt tại hai điểm $P$ và $Q$ tương ứng trong không khí. Khoảng cách $P$ và $Q$ bằng $L = 28,3\\ \\mathrm{cm}$. Điểm $M$ nằm trên đường $PQ$ có cường độ điện trường bằng $0$. Khoảng cách $MQ$ từ điểm $M$ đến điện tích $q_2$ bằng:", "options": [{"key": "A", "text": "$96,6\\ \\mathrm{cm}$."}, {"key": "B", "text": "$82,0\\ \\mathrm{cm}$."}, {"key": "C", "text": "$68,3\\ \\mathrm{cm}$."}, {"key": "D", "text": "$20,0\\ \\mathrm{cm}$."}], "correct": "A", "solution": "Vì hai điện tích trái dấu nên điểm $M$ có $\\vec{E}_M = \\vec{0}$ phải nằm ngoài đoạn $PQ$ và gần điện tích có độ lớn nhỏ hơn ($q_1 = q$). Đặt $MQ = x > L$, khi đó $MP = x - L$: $$\\frac{|q_1|}{MP^2} = \\frac{|q_2|}{MQ^2} \\iff \\frac{q}{(x - L)^2} = \\frac{2q}{x^2} \\iff \\frac{x}{x - L} = \\sqrt{2}$$ Giải ra: $$x = \\frac{L\\sqrt{2}}{\\sqrt{2} - 1} = \\frac{28,3\\sqrt{2}}{\\sqrt{2} - 1} \\approx 96,6\\ \\mathrm{cm}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 8, "isCalculation": true, "contextId": null, "prompt": "Một dây dẫn tròn có bán kính $R = 3\\ \\mathrm{cm}$ có dòng điện $I = 2,8\\ \\mathrm{A}$, được đặt sao cho mặt phẳng của vòng dây vuông góc với đường sức từ của một từ trường đều có cảm ứng từ $B = 0,22\\ \\mathrm{T}$. Công phải tốn để quay vòng dây về vị trí song song với đường sức từ có giá trị bằng:", "options": [{"key": "A", "text": "$34,83 \\cdot 10^{-4}\\ \\mathrm{J}$."}, {"key": "B", "text": "$17,42 \\cdot 10^{-4}\\ \\mathrm{J}$."}, {"key": "C", "text": "$13,40 \\cdot 10^{-4}\\ \\mathrm{J}$."}, {"key": "D", "text": "$20,09 \\cdot 10^{-4}\\ \\mathrm{J}$."}], "correct": "B", "solution": "Ban đầu mặt phẳng vòng dây vuông góc với $\\vec{B}$ ($\\alpha_1 = 0^\\circ$), lúc sau song song với $\\vec{B}$ ($\\alpha_2 = 90^\\circ$). Công cần tốn để quay vòng dây: $$A = I\\Delta\\Phi = IBS(\\cos 0^\\circ - \\cos 90^\\circ) = I \\cdot \\pi R^2 \\cdot B$$ Thay số: $$A = 2,8 \\cdot \\pi \\cdot 0,03^2 \\cdot 0,22 \\approx 1,742 \\cdot 10^{-3}\\ \\mathrm{J} = 17,42 \\cdot 10^{-4}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 9, "isCalculation": true, "contextId": null, "prompt": "Một hạt điện tích $q = 1,6 \\cdot 10^{-19}\\ \\mathrm{C}$ bay vào trong từ trường đều có cảm ứng từ $B = 1,2 \\cdot 10^{-3}\\ \\mathrm{T}$ theo hướng vuông góc với các đường sức từ. Khối lượng của hạt điện tích $m = 9,1 \\cdot 10^{-31}\\ \\mathrm{kg}$. Thời gian bay hết một vòng bằng:", "options": [{"key": "A", "text": "$3,38 \\cdot 10^{-8}\\ \\mathrm{s}$."}, {"key": "B", "text": "$3,18 \\cdot 10^{-8}\\ \\mathrm{s}$."}, {"key": "C", "text": "$2,98 \\cdot 10^{-8}\\ \\mathrm{s}$."}, {"key": "D", "text": "$2,78 \\cdot 10^{-8}\\ \\mathrm{s}$."}], "correct": "C", "solution": "Thời gian bay hết một vòng chính là chu kỳ cyclotron $T$ (không phụ thuộc vận tốc): $$T = \\frac{2\\pi m}{|q|B} = \\frac{2\\pi \\cdot 9,1 \\cdot 10^{-31}}{1,6 \\cdot 10^{-19} \\cdot 1,2 \\cdot 10^{-3}} \\approx 2,98 \\cdot 10^{-8}\\ \\mathrm{s}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 10, "isCalculation": true, "contextId": null, "prompt": "Một mạch dao động $LC$ có hệ số tự cảm $L = 2,8 \\cdot 10^{-3}\\ \\mathrm{H}$ và điện dung $C$ có thể thay đổi từ $C_1 = 4,24 \\cdot 10^{-11}\\ \\mathrm{F}$ đến $C_2 = 5,31 \\cdot 10^{-10}\\ \\mathrm{F}$. Điện trở của mạch dao động được bỏ qua và vận tốc sóng điện từ $c = 3 \\cdot 10^8\\ \\mathrm{m/s}$. Dải sóng mà mạch dao động có thể thu được:", "options": [{"key": "A", "text": "từ $541\\ \\mathrm{m}$ đến $2758\\ \\mathrm{m}$."}, {"key": "B", "text": "từ $779\\ \\mathrm{m}$ đến $2298\\ \\mathrm{m}$."}, {"key": "C", "text": "từ $649\\ \\mathrm{m}$ đến $2757\\ \\mathrm{m}$."}, {"key": "D", "text": "từ $649\\ \\mathrm{m}$ đến $2298\\ \\mathrm{m}$."}], "correct": "D", "solution": "Bước sóng mà mạch dao động thu được là $\\lambda = cT = 2\\pi c\\sqrt{LC}$: $$\\lambda_1 = 2\\pi \\cdot 3 \\cdot 10^8 \\sqrt{2,8 \\cdot 10^{-3} \\cdot 4,24 \\cdot 10^{-11}} \\approx 649\\ \\mathrm{m}$$ $$\\lambda_2 = 2\\pi \\cdot 3 \\cdot 10^8 \\sqrt{2,8 \\cdot 10^{-3} \\cdot 5,31 \\cdot 10^{-10}} \\approx 2298\\ \\mathrm{m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 11, "isCalculation": true, "contextId": null, "prompt": "Một dòng điện xoay chiều có cường độ cực đại $I_0 = 3,4\\ \\mathrm{A}$ và chu kì $T = 3,8 \\cdot 10^{-2}\\ \\mathrm{s}$ chạy trong một dây kim loại có tiết diện ngang $S = 0,5\\ \\mathrm{mm}^2$, $\\varepsilon_0 = 8,86 \\cdot 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$. Giá trị cực đại của mật độ dòng điện dịch xuất hiện trong dây bằng:", "options": [{"key": "A", "text": "$1,44 \\cdot 10^{-10}\\ \\mathrm{A/m}^2$."}, {"key": "B", "text": "$1,74 \\cdot 10^{-10}\\ \\mathrm{A/m}^2$."}, {"key": "C", "text": "$1,58 \\cdot 10^{-10}\\ \\mathrm{A/m}^2$."}, {"key": "D", "text": "$2,37 \\cdot 10^{-10}\\ \\mathrm{A/m}^2$."}], "correct": "C", "solution": "Áp dụng công thức mật độ dòng điện dịch trong kim loại ($\\varepsilon \\approx 1$, $E_0 = j_0/\\sigma = I_0/(\\sigma S)$): $$j_{d\\max} = \\varepsilon\\varepsilon_0 \\omega E_0 = \\frac{2\\pi\\varepsilon_0 I_0}{\\sigma T S}$$ Thay số (với điện dẫn suất của dây kim loại bạc $\\sigma \\approx 6,3 \\cdot 10^7\\ \\Omega^{-1}\\mathrm{m}^{-1}$): $$j_{d\\max} = \\frac{2\\pi \\cdot 8,86 \\cdot 10^{-12} \\cdot 3,4}{6,3 \\cdot 10^7 \\cdot 3,8 \\cdot 10^{-2} \\cdot 0,5 \\cdot 10^{-6}} \\approx 1,58 \\cdot 10^{-10}\\ \\mathrm{A/m}^2$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": "**Lưu ý đề gốc:** Đề PDF gốc bị thiếu dữ kiện điện dẫn suất $\\sigma$ của dây kim loại ($\\sigma \\approx 6,3 \\cdot 10^7\\ \\Omega^{-1}\\mathrm{m}^{-1}$, tức dây bạc) và in nhầm ký hiệu $\\varepsilon$ thay vì hằng số điện $\\varepsilon_0 = 8,86 \\cdot 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$."}, {"id": 12, "isCalculation": false, "contextId": null, "prompt": "Một tụ điện phẳng, diện tích bản cực $S$ và khoảng cách giữa hai bản $d$, được nối với nguồn điện không đổi. Khoảng không gian giữa hai bản là không khí. Người ta đưa vào giữa hai bản cực của tụ điện một tấm kim loại dày $d_1 < d$. Điện tích của tụ khi đó sẽ:", "options": [{"key": "A", "text": "Tăng lên rồi sau đó trở lại giá trị ban đầu."}, {"key": "B", "text": "Giảm đi."}, {"key": "C", "text": "Không đổi."}, {"key": "D", "text": "Tăng lên."}], "correct": "D", "solution": "Trong lòng tấm kim loại điện trường bằng $0$, nên việc đưa tấm kim loại dày $d_1 < d$ vào giữa hai bản tương đương với việc thu hẹp khoảng cách hai bản từ $d$ xuống $d - d_1$. Điện dung mới: $$C' = \\frac{\\varepsilon_0 S}{d - d_1} > C_0 = \\frac{\\varepsilon_0 S}{d}$$ Vì tụ vẫn **nối với nguồn điện không đổi** ($U = \\text{const}$) nên điện tích trên tụ $Q' = C'U > C_0 U = Q_0$: điện tích của tụ **tăng lên**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Khi tấm kim loại còn nằm trong tụ, khoảng cách hiệu dụng luôn bằng $d - d_1 < d$ nên điện dung và điện tích ổn định ở giá trị lớn hơn, không quay về giá trị ban đầu."}, {"key": "B", "badge": "Sai", "text": "Chỉ khi kéo dãn hai bản tụ ra xa nhau ($d$ tăng) thì $C$ và $Q$ mới giảm; đặt tấm kim loại làm **giảm** khoảng cách hiệu dụng nên $C$ và $Q$ tăng."}, {"key": "C", "badge": "Sai", "text": "Điện tích $Q$ chỉ không đổi khi tụ đã **ngắt khỏi nguồn**; ở đây đề ghi rõ tụ vẫn nối nguồn nên $U$ không đổi, còn $Q = CU$ tăng theo $C$."}], "note": null}, {"id": 13, "isCalculation": true, "contextId": null, "prompt": "Hai vòng dây dẫn tròn (có vỏ cách điện) có tâm trùng nhau và được đặt sao cho trục của chúng vuông góc với nhau. Bán kính mỗi vòng dây bằng $R = 3,1\\ \\mathrm{cm}$. Dòng điện chạy qua chúng có cường độ $I_1 = I_2 = 4\\ \\mathrm{A}$. Cường độ từ trường tại tâm của chúng bằng:", "options": [{"key": "A", "text": "$102,24\\ \\mathrm{A/m}$."}, {"key": "B", "text": "$86,24\\ \\mathrm{A/m}$."}, {"key": "C", "text": "$91,24\\ \\mathrm{A/m}$."}, {"key": "D", "text": "$97,24\\ \\mathrm{A/m}$."}], "correct": "C", "solution": "Hai véctơ cường độ từ trường tại tâm vuông góc nhau ($\\vec{H}_1 \\perp \\vec{H}_2$) và có độ lớn bằng nhau: $$H_1 = H_2 = \\frac{I}{2R} = \\frac{4}{2 \\cdot 0,031} \\approx 64,516\\ \\mathrm{A/m}$$ Cường độ từ trường tổng hợp: $$H = \\sqrt{H_1^2 + H_2^2} = H_1\\sqrt{2} = \\frac{4\\sqrt{2}}{0,062} \\approx 91,24\\ \\mathrm{A/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 14, "isCalculation": true, "contextId": null, "prompt": "Một electron được gia tốc bởi hiệu điện thế $U = 2,7\\ \\mathrm{kV}$ và bay vào từ trường đều có cảm ứng từ $B = 1,4 \\cdot 10^{-2}\\ \\mathrm{T}$ theo hướng hợp với đường sức từ trường một góc $\\alpha = 32^\\circ$. Quỹ đạo của electron khi đó là một đường đinh ốc. Khối lượng và điện tích của electron lần lượt bằng $m_e = 9,1 \\cdot 10^{-31}\\ \\mathrm{kg}$ và $e = -1,6 \\cdot 10^{-19}\\ \\mathrm{C}$. Bước ốc của quỹ đạo chuyển động có giá trị bằng:", "options": [{"key": "A", "text": "$10,67\\ \\mathrm{cm}$."}, {"key": "B", "text": "$6,06\\ \\mathrm{cm}$."}, {"key": "C", "text": "$7,43\\ \\mathrm{cm}$."}, {"key": "D", "text": "$6,67\\ \\mathrm{cm}$."}], "correct": "D", "solution": "Vận tốc electron sau khi gia tốc: $$v = \\sqrt{\\frac{2|e|U}{m_e}} = \\sqrt{\\frac{2 \\cdot 1,6 \\cdot 10^{-19} \\cdot 2700}{9,1 \\cdot 10^{-31}}} \\approx 3,081 \\cdot 10^7\\ \\mathrm{m/s}$$ Bước ốc là quãng đường đi dọc theo $\\vec{B}$ trong một chu kỳ $T = \\dfrac{2\\pi m_e}{|e|B}$: $$h = (v\\cos\\alpha) \\cdot T = \\frac{2\\pi m_e v \\cos 32^\\circ}{|e|B} \\approx 0,0667\\ \\mathrm{m} = 6,67\\ \\mathrm{cm}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 15, "isCalculation": true, "contextId": null, "prompt": "Một ống dây thẳng rất dài, các vòng dây quấn sít nhau, cùng chiều và nhiều lớp, đường kính của dây dẫn là $d = 0,7\\ \\mathrm{mm}$. Cường độ dòng điện chạy trong dây dẫn $I = 0,1\\ \\mathrm{A}$. Cường độ từ trường trong lòng ống dây $H = 3 \\cdot 10^3\\ \\mathrm{A/m}$. Số lớp dây đã quấn của ống dây bằng:", "options": [{"key": "A", "text": "$21$."}, {"key": "B", "text": "$25$."}, {"key": "C", "text": "$23$."}, {"key": "D", "text": "$19$."}], "correct": "A", "solution": "Mỗi lớp có mật độ vòng $n_1 = \\dfrac{1}{d}$, nên $k$ lớp quấn sít nhau có mật độ $n = \\dfrac{k}{d}$. Cường độ từ trường trong lòng ống dây dài: $$H = nI = \\frac{kI}{d} \\Rightarrow k = \\frac{Hd}{I} = \\frac{3 \\cdot 10^3 \\cdot 0,7 \\cdot 10^{-3}}{0,1} = 21\\ (\\text{lớp})$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}], "essays": [{"id": "tl-1", "label": "Câu 1", "group": "PHẦN II — Tự luận (5 điểm)", "intro": "Định nghĩa hiện tượng điện hưởng. Thế nào là hai phần tử tương ứng? Phát biểu định lý phần tử tương ứng. Thế nào là hiện tượng điện hưởng một phần và điện hưởng toàn phần?", "image": null, "note": null, "parts": []}, {"id": "tl-2", "label": "Câu 2", "group": "PHẦN II — Tự luận (5 điểm)", "intro": "Cho khung dây hình chữ nhật có dòng điện $I$ chạy qua. Khung dây đặt trong từ trường đều có cảm ứng từ $\\vec{B}$ hợp với véctơ pháp tuyến mặt phẳng khung một góc $\\alpha$. Trình bày các nội dung sau:", "image": null, "note": null, "parts": [{"label": "•", "text": "Phân tích các lực tác dụng lên khung dây."}, {"label": "•", "text": "Tìm mômen của ngẫu lực đối với trục quay."}, {"label": "•", "text": "Tính công của ngẫu lực từ khi đưa khung từ vị trí với góc lệch $\\alpha$ về vị trí cân bằng."}]}, {"id": "tl-3", "label": "Câu 3", "group": "PHẦN II — Tự luận (5 điểm)", "intro": "Quả cầu kim loại đặc, tâm $O$ bán kính $R$, có điện thế $V$ được đặt trong chân không. Xác định mật độ điện tích mặt của quả cầu. Áp dụng cho $R = 10\\ \\mathrm{cm}$ và điện thế quả cầu $V = 300\\ \\mathrm{V}$. Cho biết hằng số điện môi của kim loại $\\varepsilon \\approx 1$ và $\\varepsilon_0 \\approx 8,86 \\cdot 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$.", "image": null, "note": null, "parts": []}, {"id": "tl-4", "label": "Câu 4", "group": "PHẦN II — Tự luận (5 điểm)", "intro": "Hai dây dẫn song song, dài vô cùng, được nối với nhau bởi một đoạn dây có dạng nửa vòng tròn tâm $O$ bán kính $R$ (hình vẽ). Cường độ dòng điện chạy trong dây dẫn là $I$. Xác định phương, chiều và độ lớn của véctơ cảm ứng từ tại điểm $O$. Biết hệ đặt trong không khí.", "image": {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAADGCAIAAACGrwgwAAAkfElEQVR4nO2de3Ab1fXHtbtarZ52ZMlPxS85tpOYOInsJCR2SIhDwE5oSAoEEiBAOy3TaSmljykMLUwLM50+MkwfPNJCSZpSGh5JgQRiE8jLAScmxrHj9/sZvxRbkiWtVrv7m/r8uKNRKP39iGTtru/nD0YoTnxXut97zj33nHMJURRVGAzm2iCv8e9jMBgsJAwmMmCLhMFEACwkDCYCYCFhMBEACwmDiQBYSBhMBMBCwmAiABYSBhMBsJAwmAiAhYTBRAAsJAwmAmAhYTARAAsJg4kAWEgYTATAQsJgIgAWEgYTAbCQMJgIgIWEwUQALCQMJgKoVXMYURQFQVCpVMQM4ueQJEkQBLwPzWFEUeQ4jqIoeJMkSXgffgwR9r/RQ5gBXkxPT3d2dra0tKxfv95isahnmLWRyOhbVn3+uTEME/HfMneFBJq5emqS5L+ttCAI6E/hhVr9v5+VKIo8z8dWSDAGQRAGBgb2799fVVXFsmxiYmJJSYlarUaax6g+F5IgCDRNEwSBvsfIMneFxPM8MkQgG9CGIAjIHKEfhm8CvQN/cTaVE0YwGBweHj558mRVVdWFCxfUavVtt922YMGC0FFho4QAF4PjOIIgomGO/v1pz9m+djzPo9kWDAZBSIFAgGVZj8dz5cqVyclJr9c7PT3t9/s9Ho/X6w0EAjzPcxwXDAaR1xerwY+OjtbW1g4MDFAUlZubm5+fn5ycTBAERVGhmseoZowSSZJ2u33nzp0ajSYaRmnuCgkZIp/PNzY21t3d3dXVNTw8PDEx4XQ6JyYmQEIgnkAgQBAEy7KCIASDQZ7n4ftA83WWP0ZBELxe7/j4ODXD/PnzYSTgc8K8mc3xSBlYXDQazYoVK1544QVBELRabcR/i3Jcu6u9L/RHoigSBMHzPEVRwWAwEAh4PJ7x8fHBwcH+/v7e3t7BwUGQkN/vV6lUWq02Li4uKSnJYDBotVqNRkPTtF6vBw/7L3/5i1qtvv/++xMSEmLo2g0MDFRVVbW3t+v1+rS0tBtuuCElJQVMK0VR8MgxGZvUgOAQRVEpKSkgqmj8FuUICc0bUBQYHAhhIUduaGiora2ts7Ozvb29v79/eHjY4/EwDBMfH5+UlHTdddeZzeaEGSwWS3x8vF6vB5darVZrtVqKogiCePPNN0mSvPvuu5EduHoMESfM4gmCMDY2VlhY+N57750/f35iYsLn85WVlaWmpqrV6tDAIwZBfo4qCihHSCjghgADxXGc0+ns7+/v6+u7ePFiY2Pj+Pj49PQ0wzAWi2XZsmWLFy/OzMxMTk62WCwGg0Gn06nVatAMCj8gZwmFKDQaDcMwYb9x1oSkUqnmz5+/bdu2/Pz8w4cP19TU1NbW3nbbbZmZmSAkiqKwdxf20aETjmh8TYoSEgpJUxTl8/m6u7uHh4f7+vq6uroGBwc9Ho9KpbJYLAUFBcnJySkpKWkzWCwWjUYDykH/jiAIaCLCqREKiKP3r/4+Zm2nBL9Iq9U6HI7U1NQbbrhhZGQkLS0tNCg/Z3e/YYSKJ3qfiaKEBJ8Uy7IjIyO1tbVVVVVNTU0ej0ev1y9atKisrMxut+fm5lqtVvDTQheqq/dU8A7oB/0vgMLlsxlsCNMtyJuiqLS0NOT9B4PBq4/IMGT0HV05CQmdT4fZa3RA6fF4Ll++3NraWlNTc/bs2cnJSYvFsmHDhuLi4tLS0rS0NLVazfM8mBTQBnLbwk5g4HeFeQWwibdarQRBwOkeGk+0j27ChBG6vtI0jVxQjUbD83yUzhzlC/FFIajIIqdPHGXrhC66MOmnp6f7+vrq6urOnj1bX1/vdruXLFmye/fugoKCnJycuLg4kiQhWh02yb5wI4G2pKEBjEAgAGHTr3/962q12mQyzeaG/gt/UZiTCTYWqygmyOkcCeXCwf+C0WBZtr+/v66u7vTp07W1tU6n0263l5aWbt26tbCwEP1wMBjUaDRfed6DkECKLMuSJAn/Go6MYeQnJH4GMBeCIPA873K5Wlpa3n777ePHjwuCkJubu3bt2tLSUrvdbjAY4OwoNO75lec9BBsgvQ3WfghOYCFh5OfaIe+F53mWZYeHh6urq996662Ojo5FixZt2rRp/fr1OTk5HMehmBvsamAHdY3h4GAwSFEUx3EQ9cYnnhjZWCS0HQo90vF6vZcvX25oaPjggw8++eQTmqZvueWW7du35+bmwhEKnGSHhuNQ+vY1WiQYgM/ng9zHsHgDZi4jaYsEuaFwrgqGxe/3nzt3bt++fdXV1UlJSdu2bbv11lvz8vK0Wi3ST5SAAXAcd/LkSbVavXr16ri4OCwkjAwsEsdxsLEJBAIURV25cuXtt99+6aWXLl++vH79+rvuumvlypUmkwmZHZqmozQSURTBtXO73bfccotWq/3zn/+cnZ2Ny34wMrBIJElyHEfTdDAY7OrqOnDgwD//+U+j0fi9731v27ZtqampEEwD/UR7TsNGS6/Xwx4M+3UY2QhJpVJBlLmmpmbPnj2nTp1yOByPPPJIWVkZSZI8z4NHh2oHZmE8IKcoFYdh5IvUhTQyMnLo0KF9+/b19fXt2LHjgQceuO6661CCc2iugyAIUTVK8EtFUYT0CCm7xJg5LSTYh4S+09HR8eMf//jChQvXX3/9k08+uXLlynnz5sV2WwKRDxxjwEhdSBRFBQIBvV5/+fLlp556qqOj45vf/OYdd9yRmZlpMBhiqCLYjEGdOTh4sRoJRoKoJdikQqVSnTlz5tlnnz137ty3v/3tnTt3pqamMgwTWzuAzqNuueUWjUaj1+tjOBiM1JBQ+BvOOkmS/Pjjj59++ulz587t2LHj8ccft9lsNE3DFihWxWqhaX4jIyMkSSYkJODAHUaiFonn+SNHjrz44ovd3d3f+MY3du3alZSUFFZAEcOxgYxhSHibhJGEkMKaM/I8HwwG6+vr9+zZ09nZ+dhjj5WXl2dlZWk0Gok0agutWYhtLy6MBFFLIZub4zhRFFtaWv7617+6XK5HH31069at6enpEvSdZqFEDCNHYmyRYDqyLHv27NlXXnmlr6/vkUceqaioMJvNUsu+QQUUZ8+eValUDodDp9PFelAYqRBLiwT1qizLtrS07N27t66u7u677966dWt8fLw0O+AQBBEMBl9++WWSJLOzsyGvItaDwkiCGAcbvF5vfX39gQMH2tvby8vLd+zYASqS4ARFvVAaGhpA/7EeEWZOCik0ggybdZZlW1tb9+/ff/LkyfXr13/nO9/Jy8tTq9USNEdwWIwqmnCkARNLiwSl2mBweJ7v6+t75513ampqCgoK7r777sWLF0u5cQdURoHIcXNtTIwtEkqg7u/vP3To0PHjx5ctW7Zr167CwkIpHBZ9CWCL0BVj0vQ/MXNCSKiDgs/nq66uPnz4cHJy8r333ltaWiqLPlKQb47qCHHbBgxiVucuzD+e5zs7O8+cOcMwzI4dOxwOhwQ3RWGge4d4nl+0aBFFUdGrxsXIkSgK6ermoLCK9/f3HzlypKenZ8uWLRs2bDCZTLLYwaP+Jw888ABFUbhhA2aWhBR2WxE4RU6n89ixY++++25+fv6WLVsSEhJkkSWA7iGlKOqGG26I3jU7GJkSRSGhClbYoENLoMbGxsrKSpqmN27cmJWVBcFuWaSuBYNBmqbhWaTvi2JmmehOCJTfCWVw4+PjZ86caWtrczgc69ev1+l0KJqskjYEQWi12tBrz6U/ZozSXDtYwt1u95EjR44fP7506dLt27enpqaGTUeJO3jQOUgUxfHxcUEQ5s2bdy3NxDEKI7pRO9TiRxCETz755MCBAzzP33PPPevWrbv6J6U/KSFdfe/evRRFPfjgg4mJieiPrjZQYf6q9J8OI1HXDrYTICSWZU+fPt3X17d69eqlS5ci2Vx7e/vZAaILcDn2W2+9dfDgQb/fH3Y3GQISOOA1umcJu4LKJrp7JCg3EkXx4sWLzc3NK1as2LJlS3JyMpphSgLsFewGIbiCnlGRz4uZPSFBU9JgMPjRRx+5XK6Kiori4mKUZaOkRRo17AdvFkoVQ8/HlPSwmFndI0FHUkEQzp8/f+bMmQULFixbtgypSGFAqTycNcGlZpDxBBEX6fuuGEkHGziO6+/v37t37+Dg4M6dO3NyckLjeEqaW36/f//+/W+88UZOTk5ubu7ExIRer1+7du2qVasYhsFHT4qHjEa5USAQgC0BTdO1tbUNDQ05OTn5+flGo1Gr1dIzwI13KpkgCILH44HX0MUyzFvT6XQpKSlms7m4uHj37t3bt2/v7+/ft2/f2NgY2KvYjR0jQ4vEcZx6Bphno6Oj1dXVXq+3uLg4PT1dFjHu/4ROp2NZlmGYxx9/nOM4k8kU9gPj4+PJycl2u91sNjudTlhQUJK4fB8cM6tCQj5baBnsuXPnamtrCwsLS0pKzGazfOsOYJ8DZSAVFRWCIOj1+rBnGRsbs9lsWVlZgiD09vb6fL68vDy4UD20KBCjSNTR6AoEC/Do6Oj7778/PT29adOmgoICudcdQD2VSqXS6/VXrwher3d8fNzr9Z48eZKiqNHR0dWrV69Zs8ZgMMCxEjTowyiVCK+RKAmV47ja2trz58/b7XaHwzFv3jy5uzcwfohu+/1+cNvQn05OTgqCYLPZeJ6vqqqampq66aab8vLy0M/I+tkxsy0kmC4QC66trZ2cnFyxYoXNZlPANIIzVp7n0U3McPwKSQzj4+NGo7GwsBDCdENDQ4IgQON/MF/4QFbZRFJIoUkxHR0dNTU1Nptt+fLlCjBHoVkar7/++uHDhz0eDzwUHBx1dnYajcaMjAy73Z6fn+/3+/v6+tAV67h4SfFEUkho0Q0GgydOnOjt7S0pKVm4cKFWqwV/T9ZaQtGUV1999cCBA1NTU/C8BEG4XK6Ghga32w2yycnJ0Wg0ra2tbrcbAgw4zKB4onIg63Q6oSXD6tWrk5KS5C6hUEiSHBoagtsv4aE4jrty5QqktMIBWl5eXkFBQTAYnJiYQJejKTKfAxMVIVEUBXdXtrS0NDU1LVq0yG63a7VacIrAL5KvomA5AD8N3dTEsizHcQaDoby8XBRFm81GUVRGRsbmzZsDgYDBYGBZVqvVyuv0GRN7iwSaqampcblcS5cuNZvNqFuDSuYg1w5JAt3NnJCQkJSUBM8I9X8LFy6E+B4U2Md67BhZCQkyyliWrampSU1NLSoqglY70m9Y938BlgOwq5CKSlEUyuFAPxZqfDQaDZyeKWAdwcyqkCiKGhkZ6e7uhjCDwWBQzD471ODAtgc8vS//W1K4Ig0jMyHBrOrp6eF53uFwJCQkKGkCoS4uq1atUqvVDMPEekQYCRF5p6utrc1gMCxcuFB593ARBEHT9Le+9S1RFOFwLNYjwihUSMFgsKmpKTk5OS0tTRlbIwQEDyCQgEMImDAivIGZmprq7OzMyspSnjkK7WiHwt8YDBDh2dDd3T0wMADXQiqsdQ7K9FHYc2EiQiS9L57nz58/f+XKldzcXK1Wq1IWwWAQYt99fX0EQdhsNgleuo5RgkVyu90nTpzQ6XSZmZmo6EClFFB+6jPPPPOrX/1qfHw81iPCKMIihbk3oiheuXKlvb09KSnJZDIpr2oATmAJgqivr4fexbEeEUYpFim0kyjP8263e3R0NDExUavVKixkh54RtklQmBTrEWEU5NqF3gw7MTExNTVltVrhQjuFNdyiKIplWVThhy0SJpJCQlFgkiQHBgYEQUhJSVFeHZsoin6/HzrUQaIdFhImlGtywMDgoPq25uZmnudDw1myrpsIA7rGQgG5Wq1W3mKBuRYisJNBK3RPT48oiqmpqcqbZGg54Hk+Li5OEAS/34+NEiYyQkLdD6EZ4uTkpMVigZJYpaY80zT9s5/9TBCEtLQ0RT4gJmYWCY4pfT6f2+22Wq1Xd05UBsFgUK1WB4PBZcuW0TQNHYJiPSiM/IMNoUeu4Or4fL64uDiGYeAaZmUUxiIoiuI4jiRJvV5PURQOf2MiI6TQlDOCIAKBAMuyRqNRrVYrb6lGV7OgG8Rw0iomwudI8F8kJBSyU1KKkCAIgUAAxAO3pynJ2GJiv0dCrVU9Hg/LshaLRRmpnKFXAaAXo6OjnZ2dx44dM5lM5eXleXl50NEbNYKM9agxsj1HQhbJ5/NxHGc2myE5SBnnSOhmZY7jLl26dPDgwbq6ura2NrVa3dzc/OCDDxYVFaG+xNjfm8t8dSHB7EF370GHN7RHglxp+Xp3KIMBVNTU1PT73//+ww8/HBsbg1LZf/3rXwzDJCUlZWRkgBGW6ZNiIkIEvBEwSn6/H5ohomCD3HcRaKfn9XorKyuPHDkyOjoqCALP86Iout3uo0ePVlVVOZ1OlmVBdbEeMkbmwQbYJkFEWBl5aGBhwOS63e7Tp0+73e6wO1qGh4ePHj06PDwMd5jHesgY2dYjhV2iqtFofD4fimjJ3dtBJVV+v7+npwdJC96EFx0dHU6nE26FkvuGEBP77G+CIIxGI8Mw09PT0P5b7lcwgE6gZTm6uxJFVtD2SaPRqNVqjUYj64fFXDvX9PWjBZgkSdgdeTwe2ELIfY8E4WwIpRiNxoKCAnSnMrI8DMMUFhYmJydDJoesnxcT4wpZ9Fqj0YBFUsaGAd0qzfO8yWS6+eabExMT4Y/gSmZRFBcsWLB58+bU1FRku2I9aozMgw0EQWhn8Hg8yLWTO/BoPM9rtdobb7zxzjvvzMvLM5lMBoPBZDLZbLZt27aVlZXBRQFyt8CYGGc2oHMkegawSKiRg3w338iLg4YnGRkZP/nJTxwOx/nz5+G62IKCgq1bt1osFsgKV2rZCGb2yijAz6FpWqPRuN1ucO0Qsp5ecP0RXGCelJR0//3333PPPdPT0zRNwwVqEK9DTVEwc5ZrFRLaGOh0uvj4+I6ODp/PpwAnB5pvgTygayzqHNTW1kaS5OLFi3U6HWyNlNcyCRObLkJQpZOSkjI5OTkyMoLu4ZK1OQoD/FVBEJ544omf//zno6OjsR4RRll7JBCSSqXKyMgIBoPDw8MQAZf7gex/av89Pj4OzcZiPRyMgno2hGrGbreLojgwMKCYwF0oBEFA+29w5HCFLCby4W+YXklJSSqVanR0FB3IKmCzBEBYEmwvuKxwOSwGEwGLRJIkugFSFMWEhAStVjsxMcHzPMuyGo1GYa4dPA7cMoYtEibCzU/QXiglJSUjI2NoaMjr9cLxv0opoLo9ZIFjPSKMtIhY3JYgiISEBJvN1tfX5/f7lTfb0Hqxfv16URShyByDASJ5AGIymQoLCy9dujQ2NpaVlaWw8DfHcXDj5cMPPwyrRqxHhJEQkTQaFEUtX76cIIju7m6WZZWkon8vOWo1x3EEQSQlJcXHxyujxwtGihaJIIhVq1YlJCT09vZC9TWqVlLJH57nIQJO07Qie/dhJGGRYAuRmJiYnZ3d0dHh9XpVygIK+CiKCgQCHMfFejgYhQoJTo3UanVeXl53d7fT6VTe7Zcsy/I8Pzk56XQ6FXnojPnKRDiwRhCEw+GYmJj47LPPPB6PSkHAwZEoir/97W/37NnjdDqVFN/HSEhIcPC/cOFCURTr6uqmpqaUNNUg5C0IwqlTpz7++GPl+a4YqQgJ2kQmJSWlpKRcuHBhcHAQQg7QqUvuGUPQmAFMEyQ3xHpEGEW7dgaDYfHixf39/Y2NjV6vF7qCoPvP5QtEU1CfE4WdkmGk5dpBe6qVK1cSBFFbWzs1NSXrxsWhoE75qDWXrA0sRtIWCYqui4qKbDZbU1PTwMBAaHKnrGcerAUgJLgiKdYjwih3jwQzLD09vaSkxOl0Xrx40e12qxSEKIqJM+AmDZhoZTZA1E4QBL1eX15eXl1dfeLEieLi4ri4OGgSImsHLxgMQkr7nXfeKYqi0WiM9YgwyhUSTdMw4RwOx/Lly997770LFy7Y7fZ58+bJPRkc1VDs3r0b3pH1uoCJLGTEs9FgwhmNxqKiIoqiLl68ODU1pYykO8geDO1ajMFEZY8ELyCitWLFCrvd3tDQ0N7eHggEZB1sgO4UarUa4vjgqcZ6UBgJEcnZoFarYc0Go7RgwYKbbrrJ4/GcOnXq8uXLcm8zj1pe+ny+6elpHLXDRDH7GwW7KYpiGGbbtm0FBQUffPBBdXW11+sN7cAqr3MYgiCgdEIUxQ9mmJ6ejvWgMBIiwi1CUQE2SZIcx2VnZ5eXl1+6dOn999+/7rrrlixZgsQjr10TCAnS259++mlRFJcvX24ymWI9LoxUiKKjDzantLQ0MzOztra2paUF3Y0JhzByUREGE0shwY7carVu3rzZaDReunRpYmIi1KnDQsIohigKCaILGo3ma1/7msPhaGhoaGxshLxpeW2QMJj/SnRjuCCbxMTEjRs3+ny+ysrK/v5+fC0XRnlEUUgURUGkiyCItWvX2u32yhmmpqbgxiGVfAgdLdRQyPpYDCMz1w71YbVarcuWLaMo6vTp021tbdDNWEZHMaIoTk9Pg0e6bt26tWvXol7NGEzkw99hoHCCWq2uqKjo7u4+cuTIa6+9lpCQkJWVhfp1yQKapqGh+WOPPaZSqcxmc6xHhJkbQgo7KUpOTr7rrrtGRkaqqqoyMjIeeOABvV6vkgkQskdxSGWUKmIiSBQNApQnIS1RFJWfn3/jjTfSNF1ZWVlXVyevkh7Ie0L3TOMNEiaU6HpW0CwbVWhTFHX99ddv2rRpcHDw2LFj0B0OtUaRcqc4URThZoCrk6EwmKgLCRJYUdsQiqLmz59/6623FhUVffbZZ6dOnfL5fHALeiAQkLizBCm5KpWqrq7u008/ZVk21iPCSIjZ2+tD/axWq12yZMmuXbvS0tIOHDhQVVUFoXDpBx7QCP/whz88//zzk5OT2LvDIGZv7qKEBoPB4HA4SktL+/r6/va3vzU2NoLhgpolyQJV9MFgsKGhobm5WeKjxcwyMTACUD9bXFy8cuXKlpaWN998s6enR+LHSrDBg4UAYiQSt58YRZ0jhQLbJJQQYLfbt2/fPjY2dvz48YSEhN27d1ssFrSDh5+RYBNG2CnhUnNMLF07cOGoGQwGQ1FR0Z133mk2mw8dOvTuu++6XC4I3wUCAQjlqaQEGExhBonbT8zsEzP/BBy8NWvW7Ny5U6/X//3vfz98+LDL5UIVFlLznaCqD5w6CZpKzFxx7b4Qs9lcUVERCARefvnlF154wWq1btq0Sa/X8zwvNSEBFEUtXLgQwo9YSxhJCIkkSY1Gk5iYuHnzZr/f/9Zbb73yyitms3nlypUMw0gtIA5OHUmS0NfOYDDEekQYCfHvkHQM5yVMTY7jXC7X8ePHX3zxRaPR+PDDD69Zs0ar1aKK9Jiv/aIowvXSqE2k3B08VKosCAIEJNGzwDvyfbS5JSQAvkj4Rl0u16uvvvqb3/wmJyfnscceW7VqFWS1hjZ4iNW3K4oiXGkeWt4r34vN4WOHazx7enoCgUBmZmZKSgqsazzPMwwj00eLFbH3nVDNktFovPXWW++6666enp5nnnnm6NGjV65cQatmbKNkBEHQNA2DQdmDKtmC3IHR0dE33njjl7/8ZW9vL0VRYItomo71AOVHjIMNoUaGoqiUlJQf/OAHer1+7969TzzxBEVRGzZsMJvNMV8d0VXTHMc5nU6SJE0mk7yy10NBDmpCQkJ2dvbAwMDy5cvhrBnnPclVSEhLMFktFsv3v/99jUZz8ODB5557TqfTORwOi8UCNiGGioL+ExzHvfzyywzD3HfffVDnq5IhYN4pipqcnOzu7k5LS0PpGpKNl0ocUiJ+HezdaZoGB/3RRx/905/+ZDabf/GLX7z00kutra2Q2xq6RUabq9lZRMGp0+l0r7/++j/+8Q9Z39kOrcwDgcDAwEBzc3N2djZN05BMiFUkY4sU2s0UDj1VKlVJSYnBYHjooYd+97vftbe3/+hHP8rJydFqtRBf8nq9BEHodDqU/BbtUATcWINqq2TtAoGQfD5fV1fX8PBwbm4ufIaoUS7m/4ukjXhBQcGvf/3rjRs3njp16rvf/e7rr79++fJlqAXU6XR6vR7s2CyUrEL4G5KbZFH08eXA5xYIBDweD8MwqampsR6R7JH0bBBF8frrr3/uuefuu+++jo6Op556av/+/UNDQ8FgEDl4SEJRFRJBENA2CP0WjuNUsgWewuPxTExMJCcnW63WWI9I9khdSKIomkymhx56aM+ePdnZ2c8///wTTzxRW1sL8zj0RqZox8eRcmCzJN+QHcLlco2Pj69Zs2bevHmxHovskdAe6WrgQIOmabPZvGXLlvT09GefffbDDz+cnJx85JFH1qxZwzAMXBIxC2e16Oxfp9PJ/eCfoiiv19va2trf319YWChrN1UiSFpIgCiKcNDucDiefPLJo0ePHjp06Kc//WlZWdltt91WWFgICRBhoVs4W4zgMCCiqFKp7r33XoIgZL2Kcxw3MjLidruzsrJUKtX4+LjNZov1oOSNpKNPYWODIiWXy3Xx4sVjx46dPXvW4/EsW7bs9ttvLy0tNRgM0NwHtCQIwtUxqK9sRlCTI4Ig4IoxvV4PDZlVMkQQBI7jvF5vIBCgadpoNOJ4nZKFFAbLslCgyrKsx+Opra3dt2/fmTNnMjIy7rjjjm3btqWlpaGulNAJLIJCAomCg4f+Hbnn2oW2TIv1oOSNnIQEwTp4DZahtbX15MmTlZWVAwMDixcvLisrKykpyc7OhmKhCOaMgUUKLYCPbRLtNRJ2ny+qWcTMCSH5/X50kgNF6YIgTE1N1dfXv/POO9XV1W632263V1RUbNiwIScnR6fThf71aynHCI0KQo4FaFWmQkJfOhhYiEPGelDyRk5CQokFqP0IxMf9fv/AwEB9ff2JEycuXLjAcVx6enppaWl5ebndbgc58TwPbiH8LVQQAQIDkYRe3BTm7YB04cXBgwdJkty8ebPJZJKpkOADBE8V1gic8T2HhBS2joa9Mz09PTQ01NXV1dTU1NjYODIyQlFUVlZWTk7OwoUL8/LyUlJSGIZBKgL9oBfIZMHcQhfdhgUbRFG8/fbbCYL44x//iLZkCLnoCrl28KQ8z18tJLk8i0SQk5C+HOjeGAwG3W730NBQW1tbZWXlp59+Oj09bbVas7KyiouLV69eXVhYCDYKPDSU3YesE9JVmJDQzFuxYoVKpXrzzTczMjJkKqTQx4HnvfqoQC7PIhGUtsWkKMpqtVoslgULFuTn59fW1jY1NbW1tTU2NjY3N589e3bVqlXp6ek2my05OTk+Pt5kMqEk1C9PRYX8ulDPUL57pEAgMDo6OjU1lZiYaLFYcNTu2lGOkFAzVGiLxzDMokWLcnJynE7nwMBAe3t7c3NzY2Pja6+9BnccpaWlZWZmLl26NC8vLzk5mWEYkiRpmg6tbA8j1GpdnZckI11NTk5WVlZ+9NFHS5Ysufnmm/Py8rRabegPyOhZJIJyhITai4feyGQwGPR6fXp6elFR0fj4eH19/blz57q6usbGxi7MAMdQWVlZiYmJcXFx5hni4+PnzZun1+vRNbiwL0fpSHJfwuGDgvWltbX15ptvXrdundVqReEHBWQSIkK9DNgVRyNEqSghhaZpC4IA8x5mPMMwNpvNYrEUFxc7nc6RkZH+/v7BwcHW1taurq7PPvtMFEWNRqPT6Uwmk9lsTkxMtFqtcXFxJpOJYRidTscwjFarZRjG7/czDNPe3u7xeELlJCNpBQKB+fPnb9y48aOPPjp69GhbW1tfX19JSYnRaER1ljJ6nP8KrA46nS4jI0MVHZQTbPivwFl+aOAb4uZtbW3t7e29vb0TExNTU1Oez6EoSqvVQooqTdMajYaiKJPJ9OGHH5IkiZKSVLLF7/f39vY2NjYGg0Gr1bp8+XLYMSpMRQBJknl5eT/84Q+j9HRKs0j/x6YfEKpiGCY3N3fBggUsy7pcLvcMLpcLTNbk5KTP5/P7/SzLBgIBlmWhI1dJSQnUacv3rjF4fAhv+v1+tVqt1+v9fj94PiolQs0kvKOVNOL//hwSEjo1Cj3LB9+PYRir1ZqYmIiiCPAzHMehIkKO41CPf4jgydeYsyzb19d35swZKJJdvHjxrl27Vq9ebTAY0P5BSYrieV4QBHBco/StzSEhwZYJdU1BJj70dehhJUmSsC9CRy6oYdUs1ORGlYmJifb29nfeecfn823YsOGOO+6oqKiA8zT4r5Lu2hA/D66G7pkjzhwSEoDSw5FakDCQpUKrMvoOQpWmgMAdRVFxcXGrVq1yOBxlZWWpqalQRoGyPeReufiFqe4o/qSKAnMo2IBBcBzn8Xg4jouPj0cSwp/PtYCFNBdBKzRKKVTSwVFMmHOuHQZ5pyhRFXsl1w6uQpmLwG4Q0nZjPRaFgF27uQjSD6TMq9Vq7NpdI1hIGEwEwK4dBhMBsJAwmAiAhYTBRAAsJAwmAmAhYTARAAsJg4kAWEgYjOra+R/J8uL9D2h/ggAAAABJRU5ErkJggg==", "alt": "Hình vẽ Câu 4 tự luận - Đề số 012", "caption": "Hình minh họa: Hai dây dẫn song song nối bằng nửa vòng tròn tâm O (nhấn để phóng to)."}, "note": null, "parts": []}]}</script>
+
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById('exam-data').textContent);
+      const STORAGE_KEY = data.meta.storageKey;
+      const DEFAULT_SECONDS = (data.meta.durationMinutes || 90) * 60;
+      const TOTAL_MCQ = data.questions.length;
+
+      function readSharedTheme() {
+        try {
+          const t = localStorage.getItem('vldc2_theme');
+          if (t === 'dark' || t === 'light') return t;
+        } catch {}
+        return 'light';
+      }
+
+      const defaultState = {
+        answers: {},
+        openSolutions: {},
+        theme: readSharedTheme(),
+        timerSeconds: DEFAULT_SECONDS,
+      };
+
+      let state = loadState();
+      let timerInterval = null;
+      let timerRunning = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          const themeVal = readSharedTheme() || (parsed.theme === 'dark' ? 'dark' : 'light');
+          return {
+            answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+            openSolutions: parsed.openSolutions && typeof parsed.openSolutions === 'object' ? parsed.openSolutions : {},
+            theme: parsed.theme === 'dark' || parsed.theme === 'light' ? parsed.theme : themeVal,
+            timerSeconds: typeof parsed.timerSeconds === 'number' && parsed.timerSeconds >= 0
+              ? parsed.timerSeconds
+              : DEFAULT_SECONDS,
+          };
+        } catch {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function formatInlineRich(text) {
+        if (!text) return '';
+        return text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+          btn.title = state.theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối';
+        }
+      }
+
+      function bindZoomImages(root) {
+        root.querySelectorAll('img[data-zoom]').forEach((img) => {
+          img.addEventListener('click', () => {
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('open');
+          });
+        });
+      }
+
+      function renderBanner() {
+        document.getElementById('brand-title').textContent = data.meta.shortTitle;
+        const ptsText = data.meta.essayPoints > 0
+          ? `${TOTAL_MCQ} câu trắc nghiệm (${data.meta.mcqPoints} điểm) + Tự luận (${data.meta.essayPoints} điểm)`
+          : `${TOTAL_MCQ} câu trắc nghiệm (${data.meta.mcqPoints} điểm)`;
+
+        document.getElementById('exam-banner').innerHTML = `
+          <div class="exam-inst">${data.meta.institution}</div>
+          <h1 class="exam-title">${data.meta.title}</h1>
+          <div class="exam-meta-row">
+            <span><strong>${data.meta.code}</strong></span>
+            <span>Thời gian: <strong>${data.meta.durationMinutes} phút</strong></span>
+            <span>Cấu trúc: <strong>${ptsText}</strong></span>
+          </div>
+        `;
+
+        document.getElementById('part-1-title').textContent = `PHẦN I — Trắc nghiệm (${data.meta.mcqPoints} điểm)`;
+        document.getElementById('mcq-instruction').textContent = data.meta.mcqInstruction;
+        const perQ = (data.meta.mcqPoints / TOTAL_MCQ).toFixed(2).replace('.', ',');
+        document.getElementById('part-1-pill').textContent = `${TOTAL_MCQ} câu · ~${perQ} đ/câu`;
+
+        const jump = document.getElementById('jump-links');
+        jump.innerHTML = `<a href="#part-1" class="jump-link"><span>Phần I: Trắc nghiệm</span><span>${TOTAL_MCQ} câu</span></a>`;
+        if (data.essays && data.essays.length > 0) {
+          jump.innerHTML += `<a href="#part-2" class="jump-link"><span>Phần II: Tự luận</span><span>Làm ra giấy</span></a>`;
+        }
+
+        const theoryIds = data.questions.filter((q) => !q.isCalculation).map((q) => q.id);
+        const theoryNote = theoryIds.length > 0
+          ? ` Các câu lý thuyết (${theoryIds.length} câu) có giải thích chi tiết từng phương án còn lại.`
+          : '';
+        const essayNote = data.essays && data.essays.length > 0
+          ? ' Phần Tự luận chỉ hiển thị đề bài để bạn tự trình bày ra giấy.'
+          : '';
+        document.getElementById('side-tip').innerHTML =
+          `<strong>Mẹo làm bài:</strong> Chọn đáp án xong nút <em>Hiện lời giải</em> sẽ xuất hiện ngay bên dưới câu đó.${theoryNote}${essayNote}`;
+      }
+
+      function buildContextElement(ctx) {
+        const div = document.createElement('div');
+        div.className = 'context-card';
+        const imgHtml = ctx.image
+          ? `<figure class="q-figure"><img src="${ctx.image.src}" alt="${ctx.image.alt}" data-zoom="1"><figcaption>${ctx.image.caption}</figcaption></figure>`
+          : '';
+        div.innerHTML = `
+          <div class="context-card-title">${ctx.title}</div>
+          <div>${formatInlineRich(ctx.body)}</div>
+          ${imgHtml}
+        `;
+        bindZoomImages(div);
+        return div;
+      }
+
+      function renderMCQs() {
+        const container = document.getElementById('mcq-container');
+        container.innerHTML = '';
+        const renderedContexts = new Set();
+
+        data.questions.forEach((q) => {
+          if (q.contextId && !renderedContexts.has(q.contextId)) {
+            renderedContexts.add(q.contextId);
+            const ctx = data.contexts[q.contextId];
+            if (ctx) container.appendChild(buildContextElement(ctx));
+          }
+          const card = document.createElement('article');
+          card.className = 'q-card';
+          card.id = `question-${q.id}`;
+          updateQuestionCardDOM(card, q);
+          container.appendChild(card);
+        });
+      }
+
+      function updateQuestionCardDOM(card, q) {
+        const selected = state.answers[q.id] || null;
+        const isAnswered = selected !== null;
+        const isCorrect = isAnswered && selected === q.correct;
+        const isOpen = Boolean(state.openSolutions[q.id]);
+
+        card.classList.remove('answered-correct', 'answered-wrong');
+        if (isAnswered) card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+        const typePillClass = q.isCalculation ? 'type-pill' : 'type-pill theory';
+        const typePillText = q.isCalculation ? 'Tính toán' : 'Lý thuyết';
+
+        let statusHtml = '';
+        if (isAnswered) {
+          statusHtml = isCorrect
+            ? `<span class="q-status correct">✓ Chính xác</span>`
+            : `<span class="q-status wrong">✕ Chưa đúng (Đáp án: ${q.correct})</span>`;
+        }
+
+        const imgHtml = q.image
+          ? `<figure class="q-figure"><img src="${q.image.src}" alt="${q.image.alt}" data-zoom="1"><figcaption>${q.image.caption}</figcaption></figure>`
+          : '';
+
+        const optionsHtml = q.options
+          .map((opt) => {
+            const classes = ['option-btn'];
+            let mark = '';
+            if (isAnswered) {
+              if (opt.key === q.correct) {
+                classes.push('opt-correct');
+                mark = '<span class="opt-mark">✓</span>';
+              } else if (opt.key === selected && selected !== q.correct) {
+                classes.push('opt-wrong');
+                mark = '<span class="opt-mark">✕</span>';
+              } else {
+                classes.push('opt-dim');
+              }
+            }
+            return `
+              <button type="button" class="${classes.join(' ')}" data-qid="${q.id}" data-key="${opt.key}" ${isAnswered ? 'disabled' : ''}>
+                <span class="opt-key">${opt.key}</span>
+                <span class="opt-text">${formatInlineRich(opt.text)}</span>
+                ${mark}
+              </button>
+            `;
+          })
+          .join('');
+
+        let actionsHtml = '';
+        if (isAnswered) {
+          const toggleLabel = isOpen
+            ? (q.isCalculation ? 'Ẩn lời giải' : 'Ẩn lời giải & giải thích đáp án sai')
+            : (q.isCalculation ? 'Hiện lời giải' : 'Hiện lời giải & giải thích đáp án sai');
+          actionsHtml = `
+            <div class="q-actions">
+              <button type="button" class="btn-solution ${isOpen ? 'open' : ''}" data-action="toggle-sol" data-qid="${q.id}">
+                <span>${isOpen ? '▾' : '▸'}</span>
+                <span>${toggleLabel}</span>
+              </button>
+              <button type="button" class="btn-retry" data-action="retry" data-qid="${q.id}">↺ Chọn lại</button>
+            </div>
+          `;
+        }
+
+        let solutionHtml = '';
+        if (isAnswered && isOpen) {
+          const noteHtml = q.note ? `<div class="solution-note">${formatInlineRich(q.note)}</div>` : '';
+          let wrongHtml = '';
+          if (!q.isCalculation && Array.isArray(q.wrongExplanations) && q.wrongExplanations.length > 0) {
+            const items = q.wrongExplanations
+              .map((w) => {
+                const isTrueStmt = w.badge && (w.badge.includes('Đúng') || w.badge.includes('Tương tác từ'));
+                return `
+                  <div class="wrong-item">
+                    <span class="wrong-key-pill ${isTrueStmt ? 'is-true' : ''}">${w.key} · ${w.badge}</span>
+                    <div>${formatInlineRich(w.text)}</div>
+                  </div>
+                `;
+              })
+              .join('');
+            wrongHtml = `
+              <div class="wrong-block">
+                <div class="wrong-block-title">${q.wrongSectionTitle || 'Giải thích các phương án sai'}</div>
+                <div class="wrong-list">${items}</div>
+              </div>
+            `;
+          }
+          solutionHtml = `
+            <div class="solution-panel">
+              <div class="solution-head">
+                <span class="verdict-chip">Đáp án đúng: ${q.correct}</span>
+                <span class="${typePillClass}">${typePillText}</span>
+              </div>
+              <div class="solution-body">${formatInlineRich(q.solution)}</div>
+              ${noteHtml}
+              ${wrongHtml}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-top">
+            <div class="q-number-wrap">
+              <span class="q-badge">Câu ${q.id}</span>
+              <span class="${typePillClass}">${typePillText}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          <div class="q-prompt">${formatInlineRich(q.prompt)}</div>
+          ${imgHtml}
+          <div class="options-grid">${optionsHtml}</div>
+          ${actionsHtml}
+          ${solutionHtml}
+        `;
+
+        bindZoomImages(card);
+
+        card.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.answers[q.id]) return;
+            state.answers[q.id] = btn.dataset.key;
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+            updateStatsAndNav();
+          });
+        });
+
+        const toggleBtn = card.querySelector('[data-action="toggle-sol"]');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            state.openSolutions[q.id] = !state.openSolutions[q.id];
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+          });
+        }
+
+        const retryBtn = card.querySelector('[data-action="retry"]');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            delete state.answers[q.id];
+            delete state.openSolutions[q.id];
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+            updateStatsAndNav();
+          });
+        }
+      }
+
+      function renderEssays() {
+        const section = document.getElementById('essay-section');
+        if (!data.essays || data.essays.length === 0) {
+          section.style.display = 'none';
+          return;
+        }
+        section.style.display = 'flex';
+        document.getElementById('part-2-title').textContent = data.meta.essaySectionTitle || `PHẦN II — Tự luận (${data.meta.essayPoints} điểm)`;
+        document.getElementById('part-2-desc').textContent = data.meta.essayInstruction || 'Sinh viên làm bài ra giấy.';
+
+        const container = document.getElementById('essay-container');
+        container.innerHTML = '';
+
+        data.essays.forEach((es) => {
+          const card = document.createElement('article');
+          card.className = 'essay-card';
+          card.id = `essay-${es.id}`;
+          const introHtml = es.intro ? `<div class="essay-intro">${formatInlineRich(es.intro)}</div>` : '';
+          const imageHtml = es.image
+            ? `<figure class="essay-figure"><img src="${es.image.src}" alt="${es.image.alt}" data-zoom="1"><figcaption>${es.image.caption}</figcaption></figure>`
+            : '';
+          const partsHtml = es.parts && es.parts.length > 0
+            ? `<ul class="essay-parts">${es.parts.map((p) => `<li><span class="essay-part-label">${p.label}</span><span>${formatInlineRich(p.text)}</span></li>`).join('')}</ul>`
+            : '';
+
+          card.innerHTML = `
+            <div class="essay-head">
+              <h3 class="essay-title">${es.label}</h3>
+            </div>
+            ${introHtml}
+            ${imageHtml}
+            ${partsHtml}
+          `;
+          bindZoomImages(card);
+          container.appendChild(card);
+        });
+      }
+
+      function renderNavGrid() {
+        const grid = document.getElementById('nav-grid');
+        grid.innerHTML = '';
+        data.questions.forEach((q) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-cell';
+          btn.id = `nav-cell-${q.id}`;
+          btn.textContent = q.id;
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(`question-${q.id}`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('highlight-pulse');
+              setTimeout(() => target.classList.remove('highlight-pulse'), 900);
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateStatsAndNav() {
+        let done = 0;
+        let correct = 0;
+        data.questions.forEach((q) => {
+          const ans = state.answers[q.id];
+          const cell = document.getElementById(`nav-cell-${q.id}`);
+          if (cell) cell.classList.remove('correct', 'wrong');
+          if (ans) {
+            done += 1;
+            const ok = ans === q.correct;
+            if (ok) correct += 1;
+            if (cell) cell.classList.add(ok ? 'correct' : 'wrong');
+          }
+        });
+
+        const score = (correct * data.meta.mcqPoints) / TOTAL_MCQ;
+        const pct = Math.round((done / TOTAL_MCQ) * 100);
+        document.getElementById('stat-done').textContent = `${done}/${TOTAL_MCQ}`;
+        document.getElementById('stat-correct').textContent = `${correct}/${TOTAL_MCQ}`;
+        document.getElementById('stat-score').textContent = `${score.toFixed(2).replace('.', ',')} / ${data.meta.mcqPoints},00`;
+        document.getElementById('sidebar-pct').textContent = `${pct}%`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function updateTimerUI() {
+        document.getElementById('timer-display').textContent = formatTime(state.timerSeconds);
+        const toggle = document.getElementById('timer-toggle');
+        const box = document.getElementById('timer-box');
+        toggle.textContent = timerRunning ? '⏸' : '▶';
+        toggle.title = timerRunning ? 'Tạm dừng' : 'Bắt đầu';
+        box.classList.toggle('running', timerRunning && state.timerSeconds > 300);
+        box.classList.toggle('warning', state.timerSeconds <= 300);
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        if (timerRunning) { stopTimer(); return; }
+        if (state.timerSeconds <= 0) state.timerSeconds = DEFAULT_SECONDS;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          saveState();
+          updateTimerUI();
+          if (state.timerSeconds === 0) stopTimer();
+        }, 1000);
+      }
+
+      function resetTimer() {
+        stopTimer();
+        state.timerSeconds = DEFAULT_SECONDS;
+        saveState();
+        updateTimerUI();
+      }
+
+      function renderMath(root) {
+        if (typeof window.renderMathInElement !== 'function') return;
+        try {
+          window.renderMathInElement(root || document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+            ],
+            throwOnError: false,
+            strict: false,
+          });
+        } catch (err) {
+          console.error('KaTeX render error:', err);
+        }
+      }
+
+      window.__triggerMathRender = function () { renderMath(document.body); };
+
+      function bindGlobalControls() {
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('vldc2_theme', state.theme); } catch {}
+          saveState();
+          applyTheme();
+        });
+
+        document.getElementById('timer-toggle').addEventListener('click', toggleTimer);
+        document.getElementById('timer-reset').addEventListener('click', resetTimer);
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-all-btn').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('reset-cancel').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+        document.getElementById('reset-confirm').addEventListener('click', () => {
+          state.answers = {};
+          state.openSolutions = {};
+          resetTimer();
+          saveState();
+          renderMCQs();
+          updateStatsAndNav();
+          renderMath(document.getElementById('mcq-container'));
+          modal.classList.remove('open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            lightbox.classList.remove('open');
+            modal.classList.remove('open');
+          }
+        });
+      }
+
+      function init() {
+        applyTheme();
+        renderBanner();
+        renderNavGrid();
+        renderMCQs();
+        renderEssays();
+        updateStatsAndNav();
+        updateTimerUI();
+        bindGlobalControls();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    defer
+    onload="if(window.__triggerMathRender){window.__triggerMathRender();}"
+  ></script>
+</body>
+</html>

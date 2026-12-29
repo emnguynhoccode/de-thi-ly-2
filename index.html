@@ -9,420 +9,134 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-muted: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #1e3a5f;
-      --primary-hover: #172e4d;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --correct: #15803d;
-      --correct-bg: #f0fdf4;
-      --correct-border: #86efac;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fcd34d;
+      --bg: #f8fafc; --surface: #ffffff; --surface-muted: #f1f5f9;
+      --border: #e2e8f0; --border-strong: #cbd5e1;
+      --text: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
+      --primary: #1e3a5f; --primary-hover: #172e4d;
+      --accent: #2563eb; --accent-soft: #eff6ff; --accent-border: #bfdbfe;
+      --correct: #15803d; --correct-bg: #f0fdf4; --correct-border: #86efac;
+      --amber: #b45309; --amber-bg: #fffbeb; --amber-border: #fcd34d;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.07);
-      --radius: 14px;
-      --radius-sm: 9px;
+      --radius: 14px; --radius-sm: 9px;
     }
-
     html[data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-muted: #273549;
-      --border: #334155;
-      --border-strong: #475569;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --primary: #60a5fa;
-      --primary-hover: #93c5fd;
-      --accent: #3b82f6;
-      --accent-soft: #172554;
-      --accent-border: #1d4ed8;
-      --correct: #4ade80;
-      --correct-bg: rgba(22, 101, 52, 0.28);
-      --correct-border: #166534;
-      --amber: #fbbf24;
-      --amber-bg: rgba(146, 64, 14, 0.25);
-      --amber-border: #92400e;
+      --bg: #0f172a; --surface: #1e293b; --surface-muted: #273549;
+      --border: #334155; --border-strong: #475569;
+      --text: #f1f5f9; --text-secondary: #cbd5e1; --text-muted: #94a3b8;
+      --primary: #60a5fa; --primary-hover: #93c5fd;
+      --accent: #3b82f6; --accent-soft: #172554; --accent-border: #1d4ed8;
+      --correct: #4ade80; --correct-bg: rgba(22, 101, 52, 0.28); --correct-border: #166534;
+      --amber: #fbbf24; --amber-bg: rgba(146, 64, 14, 0.25); --amber-border: #92400e;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    button, a {
-      touch-action: manipulation;
-    }
-
+    * { box-sizing: border-box; }
+    button, a { touch-action: manipulation; }
     body {
       margin: 0;
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
-
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
     .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1040px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-
-    html[data-theme="dark"] .brand-title {
-      color: var(--text);
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-title { font-size: 1rem; font-weight: 700; color: var(--primary); letter-spacing: -0.01em; }
+    html[data-theme="dark"] .brand-title { color: var(--text); }
+    .brand-sub { font-size: 0.76rem; color: var(--text-muted); }
     .theme-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      appearance: none; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-secondary); border-radius: 8px; padding: 6px 11px;
+      font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .theme-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-muted);
-    }
-
+    .theme-btn:hover { border-color: var(--border-strong); background: var(--surface-muted); }
     main {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px;
+      flex: 1; display: flex; flex-direction: column; gap: 24px;
     }
-
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 4px solid var(--primary); border-radius: var(--radius);
+      padding: 24px 26px; box-shadow: var(--shadow-sm);
     }
-
-    html[data-theme="dark"] .hero {
-      border-top-color: var(--accent);
-    }
-
-    .hero-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .hero p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
+    html[data-theme="dark"] .hero { border-top-color: var(--accent); }
+    .hero-eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+    .hero h1 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .hero p { margin: 0; font-size: 0.94rem; color: var(--text-secondary); max-width: 72ch; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-title h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
     .count-chip {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface-muted); border: 1px solid var(--border); color: var(--text-muted);
     }
-
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
+    .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
     .exam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 13px;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
-
-    .exam-card:hover {
-      border-color: var(--accent-border);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .exam-card:hover { border-color: var(--accent-border); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .code-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 6px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--primary); font-size: 0.76rem; font-weight: 700;
     }
-
-    html[data-theme="dark"] .code-badge {
-      color: #93c5fd;
-    }
-
+    html[data-theme="dark"] .code-badge { color: #93c5fd; }
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
-      color: var(--text-muted);
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--text-muted);
     }
-
-    .status-badge.in-progress {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
-
-    .status-badge.done {
-      background: var(--correct-bg);
-      border-color: var(--correct-border);
-      color: var(--correct);
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .card-subtitle {
-      margin: 3px 0 0;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .status-badge.in-progress { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .status-badge.done { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+    .card-title { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .card-subtitle { margin: 3px 0 0; font-size: 0.85rem; color: var(--text-secondary); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      font-size: 0.74rem; font-weight: 500; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-muted); border: 1px solid var(--border); color: var(--text-secondary);
     }
-
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--surface-muted);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-fill.done {
-      background: var(--correct);
-    }
-
-    .progress-text {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .progress-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-fill.done { background: var(--correct); }
+    .progress-text { font-size: 0.79rem; color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; }
     .card-cta {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.15s ease;
+      margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px 16px; border-radius: var(--radius-sm);
+      background: var(--primary); color: #ffffff; text-decoration: none;
+      font-size: 0.88rem; font-weight: 600; transition: background 0.15s ease;
     }
-
-    html[data-theme="dark"] .card-cta {
-      background: var(--accent);
-    }
-
-    .card-cta:hover {
-      background: var(--primary-hover);
-    }
-
-    html[data-theme="dark"] .card-cta:hover {
-      background: #2563eb;
-    }
-
+    html[data-theme="dark"] .card-cta { background: var(--accent); }
+    .card-cta:hover { background: var(--primary-hover); }
+    html[data-theme="dark"] .card-cta:hover { background: #2563eb; }
     .note-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 14px 18px; font-size: 0.84rem; color: var(--text-secondary);
     }
-
-    .note-box strong {
-      color: var(--text);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 16px 20px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
+    .note-box strong { color: var(--text); }
+    footer { border-top: 1px solid var(--border); padding: 16px 20px; text-align: center; font-size: 0.78rem; color: var(--text-muted); }
     @media (max-width: 600px) {
-      .topbar-inner {
-        padding: 10px 14px;
-      }
-      .brand-sub {
-        display: none;
-      }
-      main {
-        padding: 18px 14px 40px;
-        gap: 18px;
-      }
-      .hero {
-        padding: 18px 18px;
-      }
-      .hero h1 {
-        font-size: 1.28rem;
-      }
-      .exam-grid {
-        grid-template-columns: 1fr;
-      }
-      .exam-card {
-        padding: 18px;
-      }
+      .topbar-inner { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      main { padding: 18px 14px 40px; gap: 18px; }
+      .hero { padding: 18px; }
+      .hero h1 { font-size: 1.28rem; }
+      .exam-grid { grid-template-columns: 1fr; }
+      .exam-card { padding: 18px; }
     }
   </style>
 </head>
@@ -442,20 +156,20 @@
       <div class="hero-eyebrow">Ôn tập trên điện thoại &amp; máy tính</div>
       <h1>Đề thi Vật lý đại cương II</h1>
       <p>
-        Chọn đề để làm trực tiếp trên trình duyệt. Phần trắc nghiệm tự chấm điểm, có nút hiện lời giải và giải thích phương án sai cho câu lý thuyết. Phần tự luận chỉ hiển thị đề bài để làm ra giấy. Tiến độ được lưu tự động trên từng thiết bị.
+        Chọn đề để làm trực tiếp trên trình duyệt. Phần trắc nghiệm tự chấm điểm, có nút hiện lời giải và giải thích phương án sai cho câu lý thuyết. Phần tự luận chỉ hiển thị đề bài để làm ra giấy. Tiến độ từng đề được lưu riêng và tự động trên từng thiết bị.
       </p>
     </section>
 
     <section>
       <div class="section-title">
         <h2>Danh sách đề thi</h2>
-        <span class="count-chip" id="exam-count">1 đề</span>
+        <span class="count-chip" id="exam-count"></span>
       </div>
       <div class="exam-grid" id="exam-grid"></div>
     </section>
 
     <div class="note-box">
-      <strong>Lưu ý:</strong> Tiến độ làm bài được lưu trong trình duyệt (<code>localStorage</code>) trên chính thiết bị bạn đang mở. Sau này thêm đề mới chỉ cần thêm file HTML và khai báo vào danh sách <code>EXAMS</code> trong <code>index.html</code>.
+      <strong>Lưu ý:</strong> Tiến độ làm bài được lưu trong trình duyệt (<code>localStorage</code>) riêng biệt cho từng đề trên thiết bị bạn đang mở.
     </div>
   </main>
 
@@ -463,26 +177,10 @@
     VLĐC II — Đề thi luyện tập tương tác · Host trên GitHub Pages
   </footer>
 
+  <script type="application/json" id="exams-manifest">[{"id": "de01_012", "href": "./de01_012.html", "code": "PH1120 · 20221 · Mã 012", "title": "Đề 01 (Mã 012) — Vật lý đại cương II", "subtitle": "Kỳ 20221 · Đề số 012 (kèm lời giải chi tiết từ file 02)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"], "storageKey": "vldc2_de01_012_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "C", "2": "D", "3": "A", "4": "C", "5": "D", "6": "B", "7": "A", "8": "B", "9": "C", "10": "D", "11": "C", "12": "D", "13": "C", "14": "D", "15": "A"}}, {"id": "de01_011", "href": "./de01_011.html", "code": "PH1120 · 20221 · Mã 011", "title": "Đề 01 (Mã 011) — Vật lý đại cương II", "subtitle": "Kỳ 20221 · Đề số 011 (15 câu trắc nghiệm + 4 câu tự luận)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"], "storageKey": "vldc2_de01_011_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "A", "2": "B", "3": "D", "4": "B", "5": "B", "6": "C", "7": "C", "8": "A", "9": "B", "10": "D", "11": "D", "12": "D", "13": "C", "14": "B", "15": "D"}}, {"id": "de03", "href": "./de03.html", "code": "PH1120 · 20221 · 72 câu", "title": "Đề 03 — Tổng hợp 72 câu TN (3TC)", "subtitle": "Học kỳ 2022.1 · Toàn bộ 72 câu trắc nghiệm (có giải chi tiết)", "tags": ["72 câu TN (10đ)", "Không có tự luận", "120 phút"], "storageKey": "vldc2_de03_72_v1", "totalMcq": 72, "mcqPoints": 10, "answerKey": {"1": "B", "2": "C", "3": "A", "4": "D", "5": "C", "6": "D", "7": "A", "8": "C", "9": "C", "10": "A", "11": "B", "12": "A", "13": "A", "14": "B", "15": "A", "16": "A", "17": "C", "18": "B", "19": "D", "20": "C", "21": "B", "22": "C", "23": "B", "24": "A", "25": "D", "26": "D", "27": "C", "28": "B", "29": "B", "30": "A", "31": "C", "32": "A", "33": "D", "34": "B", "35": "E", "36": "A", "37": "C", "38": "A", "39": "A", "40": "B", "41": "D", "42": "D", "43": "B", "44": "B", "45": "A", "46": "B", "47": "D", "48": "D", "49": "A", "50": "B", "51": "A", "52": "C", "53": "C", "54": "C", "55": "A", "56": "D", "57": "D", "58": "A", "59": "A", "60": "B", "61": "A", "62": "D", "63": "C", "64": "B", "65": "D", "66": "D", "67": "A", "68": "B", "69": "C", "70": "B", "71": "A", "72": "D"}}, {"id": "de04", "href": "./de04.html", "code": "PH1120 · 20232 · Mã 201", "title": "Đề 04 (Mã 201) — Vật lý đại cương II", "subtitle": "Kỳ 20232 · Mã 201 (gộp bản sạch file 04 & lời giải file 05)", "tags": ["16 câu TN (4đ)", "3 câu TL làm ra giấy (6đ)", "90 phút"], "storageKey": "vldc2_de04_201_v1", "totalMcq": 16, "mcqPoints": 4, "answerKey": {"1": "D", "2": "A", "3": "A", "4": "A", "5": "C", "6": "D", "7": "C", "8": "B", "9": "A", "10": "B", "11": "C", "12": "D", "13": "A", "14": "D", "15": "B", "16": "C"}}, {"id": "de06", "href": "./de06.html", "code": "PH1120 · 20241 · 11201", "title": "Đề 06 (11201) — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Đề 11201 (15 câu trắc nghiệm + 2 câu tự luận)", "tags": ["15 câu TN (6đ)", "2 câu TL làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de06_11201_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "D", "2": "C", "3": "B", "4": "C", "5": "B", "6": "C", "7": "A", "8": "C", "9": "A", "10": "A", "11": "A", "12": "A", "13": "C", "14": "C", "15": "B"}}, {"id": "de07", "href": "./de07.html", "code": "PH1120 · 20241 · 11204", "title": "Đề 07 (11204) — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Đề 11204 (15 câu trắc nghiệm + Tự luận)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de07_11204_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "A", "3": "B", "4": "C", "5": "D", "6": "C", "7": "D", "8": "D", "9": "D", "10": "C", "11": "C", "12": "A", "13": "A", "14": "C", "15": "B"}}, {"id": "de08", "href": "./de08.html", "code": "PH1120 · 20241 · Mã 02", "title": "Đề 08 — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Mã đề 02 (15 câu trắc nghiệm + Tự luận)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de08_20241_m02_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "D", "3": "A", "4": "D", "5": "B", "6": "A", "7": "C", "8": "A", "9": "D", "10": "D", "11": "D", "12": "A", "13": "A", "14": "C", "15": "D"}}]</script>
   <script>
     (function () {
-      const EXAMS = [
-        {
-          id: 'de08',
-          href: './de08.html',
-          code: 'PH1120 · 20241 · Mã 02',
-          title: 'Đề 08 — Vật lý đại cương II',
-          subtitle: 'Kỳ 20241 · Mã đề 02 (15 câu trắc nghiệm + Tự luận)',
-          tags: ['15 câu TN (6đ)', 'Tự luận làm ra giấy (4đ)', '90 phút'],
-          storageKey: 'vldc2_de08_20241_m02_v1',
-          totalMcq: 15,
-          mcqPoints: 6,
-          answerKey: {
-            1: 'A', 2: 'D', 3: 'A', 4: 'D', 5: 'B',
-            6: 'A', 7: 'C', 8: 'A', 9: 'D', 10: 'D',
-            11: 'D', 12: 'A', 13: 'A', 14: 'C', 15: 'D'
-          }
-        }
-      ];
+      const EXAMS = JSON.parse(document.getElementById('exams-manifest').textContent);
 
       function readStoredTheme() {
         try {
@@ -490,9 +188,7 @@
           if (shared === 'dark' || shared === 'light') return shared;
           const fromDe08 = JSON.parse(localStorage.getItem('vldc2_de08_20241_m02_v1') || '{}');
           if (fromDe08.theme === 'dark' || fromDe08.theme === 'light') return fromDe08.theme;
-        } catch {
-          // ignore
-        }
+        } catch {}
         return 'light';
       }
 
@@ -519,9 +215,7 @@
               localStorage.setItem(ex.storageKey, JSON.stringify(parsed));
             }
           });
-        } catch {
-          // ignore
-        }
+        } catch {}
       }
 
       function getProgress(exam) {
@@ -535,9 +229,7 @@
           Object.keys(exam.answerKey).forEach((qid) => {
             if (answers[qid]) {
               done += 1;
-              if (answers[qid] === exam.answerKey[qid]) {
-                correct += 1;
-              }
+              if (answers[qid] === exam.answerKey[qid]) correct += 1;
             }
           });
           return { done, correct };
@@ -548,8 +240,7 @@
 
       function renderExams() {
         const grid = document.getElementById('exam-grid');
-        const countChip = document.getElementById('exam-count');
-        countChip.textContent = `${EXAMS.length} đề`;
+        document.getElementById('exam-count').textContent = `${EXAMS.length} đề`;
         grid.innerHTML = '';
 
         EXAMS.forEach((exam) => {
@@ -569,7 +260,7 @@
             ctaLabel = 'Tiếp tục làm bài →';
           } else if (done >= exam.totalMcq) {
             statusClass = 'done';
-            statusText = `Hoàn thành: ${correct}/${exam.totalMcq} đúng · ${score}/${exam.mcqPoints},00 đ`;
+            statusText = `Hoàn thành: ${correct}/${exam.totalMcq} · ${score}/${exam.mcqPoints},00 đ`;
             progressLabel = `Đã làm xong ${exam.totalMcq}/${exam.totalMcq} câu`;
             ctaLabel = 'Xem lại / làm lại →';
           }
@@ -610,7 +301,6 @@
       });
 
       window.addEventListener('pageshow', renderExams);
-
       applyTheme();
       renderExams();
     })();

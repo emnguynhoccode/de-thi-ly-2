@@ -1,23 +1,15 @@
 # Đề thi tương tác Vật lý đại cương II (PH1120 / PH1122)
 
-Thư mục web tĩnh sẵn sàng đưa lên **GitHub Pages** để làm bài trên điện thoại và máy tính.
+Kho đề thi web tĩnh triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
-## Danh sách đề hiện có
+## Danh sách đề hiện có (7 đề)
 
-- **Đề 08** (`de08.html`): PH1120 – Kỳ 20241 – Mã đề 02
-  - Phần I: 15 câu trắc nghiệm (6 điểm) — chọn đáp án xong hiện nút xem lời giải, câu lý thuyết có giải thích chi tiết các phương án còn lại.
-  - Phần II: Tự luận (4 điểm) & câu bổ sung — chỉ hiển thị đề bài để làm ra giấy.
+1. **Đề 01 (Mã 012)** (`de01_012.html`): PH1120 – 2022.1 (15 TN 5đ + 4 TL 5đ, ghép lời giải từ file 02).
+2. **Đề 01 (Mã 011)** (`de01_011.html`): PH1120 – 2022.1 (15 TN 5đ + 4 TL 5đ).
+3. **Đề 03** (`de03.html`): PH1120 – 2022.1 – Tổng hợp 72 câu trắc nghiệm (3TC, 10đ).
+4. **Đề 04 (Mã 201)** (`de04.html`): PH1120 – 2023.2 (16 TN 4đ + 3 TL 6đ, ghép lời giải từ file 05 + Câu 16).
+5. **Đề 06 (Mã 11201)** (`de06.html`): PH1120 – 2024.1 (15 TN 6đ + 2 TL 4đ).
+6. **Đề 07 (Mã 11204)** (`de07.html`): PH1120 – 2024.1 (15 TN 6đ + Tự luận 4đ gồm Câu 1 & Câu 2 Dạng 1–2).
+7. **Đề 08 (Mã 02)** (`de08.html`): PH1120 – 2024.1 (15 TN 6đ + Tự luận 4đ + câu bổ sung).
 
-## Cách đưa lên GitHub Pages
-
-1. Tạo một repository mới (Public) trên GitHub: `de-thi-ly-2` (không tích *Add a README file*).
-2. Chạy lệnh đẩy thư mục này lên GitHub:
-   ```powershell
-   git remote add origin https://github.com/emnguynhoccode/de-thi-ly-2.git
-   git push -u origin main
-   ```
-3. Trên GitHub, vào **Settings → Pages**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `/ (root)`
-   - Bấm **Save** và chờ khoảng 1 phút.
-4. Link mở trên điện thoại sẽ là: `https://emnguynhoccode.github.io/de-thi-ly-2/`
+Mọi phần **Tự luận** chỉ hiển thị đề bài để làm ra giấy.
