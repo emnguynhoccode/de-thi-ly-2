@@ -63,7 +63,7 @@
     .theme-btn:hover { border-color: var(--border-strong); background: var(--surface-muted); }
     main {
       width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px;
-      flex: 1; display: flex; flex-direction: column; gap: 24px;
+      flex: 1; display: flex; flex-direction: column; gap: 28px;
     }
     .hero {
       background: var(--surface); border: 1px solid var(--border);
@@ -74,8 +74,13 @@
     .hero-eyebrow { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
     .hero h1 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
     .hero p { margin: 0; font-size: 0.94rem; color: var(--text-secondary); max-width: 72ch; }
-    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .section-title h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .group-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .group-header h2 { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .group-desc { margin: 2px 0 0; font-size: 0.82rem; color: var(--text-muted); }
     .count-chip {
       font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
       background: var(--surface-muted); border: 1px solid var(--border); color: var(--text-muted);
@@ -132,7 +137,7 @@
     @media (max-width: 600px) {
       .topbar-inner { padding: 10px 14px; }
       .brand-sub { display: none; }
-      main { padding: 18px 14px 40px; gap: 18px; }
+      main { padding: 18px 14px 40px; gap: 22px; }
       .hero { padding: 18px; }
       .hero h1 { font-size: 1.28rem; }
       .exam-grid { grid-template-columns: 1fr; }
@@ -156,20 +161,34 @@
       <div class="hero-eyebrow">Ôn tập trên điện thoại &amp; máy tính</div>
       <h1>Đề thi Vật lý đại cương II</h1>
       <p>
-        Chọn đề để làm trực tiếp trên trình duyệt. Phần trắc nghiệm tự chấm điểm, có nút hiện lời giải và giải thích phương án sai cho câu lý thuyết. Phần tự luận chỉ hiển thị đề bài để làm ra giấy. Tiến độ từng đề được lưu riêng và tự động trên từng thiết bị.
+        Các đề đã được sắp xếp theo <strong>kỳ học (mới → cũ)</strong> và phân nhóm rõ ràng. Phần trắc nghiệm tự chấm điểm, có nút hiện lời giải và giải thích phương án sai cho câu lý thuyết. Phần tự luận chỉ hiển thị đề bài để làm ra giấy.
       </p>
     </section>
 
     <section>
-      <div class="section-title">
-        <h2>Danh sách đề thi</h2>
-        <span class="count-chip" id="exam-count"></span>
+      <div class="group-header">
+        <div>
+          <h2>Đề thi thật HUST</h2>
+          <p class="group-desc">Xếp từ kỳ mới nhất (2024.1) về kỳ cũ hơn (2022.1).</p>
+        </div>
+        <span class="count-chip" id="real-count"></span>
       </div>
-      <div class="exam-grid" id="exam-grid"></div>
+      <div class="exam-grid" id="real-grid"></div>
+    </section>
+
+    <section>
+      <div class="group-header">
+        <div>
+          <h2>Ngân hàng trắc nghiệm tổng hợp</h2>
+          <p class="group-desc">Bộ câu hỏi luyện tập theo dạng, không có phần tự luận.</p>
+        </div>
+        <span class="count-chip" id="bank-count"></span>
+      </div>
+      <div class="exam-grid" id="bank-grid"></div>
     </section>
 
     <div class="note-box">
-      <strong>Lưu ý:</strong> Tiến độ làm bài được lưu trong trình duyệt (<code>localStorage</code>) riêng biệt cho từng đề trên thiết bị bạn đang mở.
+      <strong>Lưu ý:</strong> Tiến độ làm bài được giữ nguyên trong trình duyệt (<code>localStorage</code>) riêng biệt cho từng đề trên thiết bị bạn đang mở.
     </div>
   </main>
 
@@ -177,7 +196,7 @@
     VLĐC II — Đề thi luyện tập tương tác · Host trên GitHub Pages
   </footer>
 
-  <script type="application/json" id="exams-manifest">[{"id": "de01_012", "href": "./de01_012.html", "code": "PH1120 · 20221 · Mã 012", "title": "Đề 01 (Mã 012) — Vật lý đại cương II", "subtitle": "Kỳ 20221 · Đề số 012 (kèm lời giải chi tiết từ file 02)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"], "storageKey": "vldc2_de01_012_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "C", "2": "D", "3": "A", "4": "C", "5": "D", "6": "B", "7": "A", "8": "B", "9": "C", "10": "D", "11": "C", "12": "D", "13": "C", "14": "D", "15": "A"}}, {"id": "de01_011", "href": "./de01_011.html", "code": "PH1120 · 20221 · Mã 011", "title": "Đề 01 (Mã 011) — Vật lý đại cương II", "subtitle": "Kỳ 20221 · Đề số 011 (15 câu trắc nghiệm + 4 câu tự luận)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"], "storageKey": "vldc2_de01_011_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "A", "2": "B", "3": "D", "4": "B", "5": "B", "6": "C", "7": "C", "8": "A", "9": "B", "10": "D", "11": "D", "12": "D", "13": "C", "14": "B", "15": "D"}}, {"id": "de03", "href": "./de03.html", "code": "PH1120 · 20221 · 72 câu", "title": "Đề 03 — Tổng hợp 72 câu TN (3TC)", "subtitle": "Học kỳ 2022.1 · Toàn bộ 72 câu trắc nghiệm (có giải chi tiết)", "tags": ["72 câu TN (10đ)", "Không có tự luận", "120 phút"], "storageKey": "vldc2_de03_72_v1", "totalMcq": 72, "mcqPoints": 10, "answerKey": {"1": "B", "2": "C", "3": "A", "4": "D", "5": "C", "6": "D", "7": "A", "8": "C", "9": "C", "10": "A", "11": "B", "12": "A", "13": "A", "14": "B", "15": "A", "16": "A", "17": "C", "18": "B", "19": "D", "20": "C", "21": "B", "22": "C", "23": "B", "24": "A", "25": "D", "26": "D", "27": "C", "28": "B", "29": "B", "30": "A", "31": "C", "32": "A", "33": "D", "34": "B", "35": "E", "36": "A", "37": "C", "38": "A", "39": "A", "40": "B", "41": "D", "42": "D", "43": "B", "44": "B", "45": "A", "46": "B", "47": "D", "48": "D", "49": "A", "50": "B", "51": "A", "52": "C", "53": "C", "54": "C", "55": "A", "56": "D", "57": "D", "58": "A", "59": "A", "60": "B", "61": "A", "62": "D", "63": "C", "64": "B", "65": "D", "66": "D", "67": "A", "68": "B", "69": "C", "70": "B", "71": "A", "72": "D"}}, {"id": "de04", "href": "./de04.html", "code": "PH1120 · 20232 · Mã 201", "title": "Đề 04 (Mã 201) — Vật lý đại cương II", "subtitle": "Kỳ 20232 · Mã 201 (gộp bản sạch file 04 & lời giải file 05)", "tags": ["16 câu TN (4đ)", "3 câu TL làm ra giấy (6đ)", "90 phút"], "storageKey": "vldc2_de04_201_v1", "totalMcq": 16, "mcqPoints": 4, "answerKey": {"1": "D", "2": "A", "3": "A", "4": "A", "5": "C", "6": "D", "7": "C", "8": "B", "9": "A", "10": "B", "11": "C", "12": "D", "13": "A", "14": "D", "15": "B", "16": "C"}}, {"id": "de06", "href": "./de06.html", "code": "PH1120 · 20241 · 11201", "title": "Đề 06 (11201) — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Đề 11201 (15 câu trắc nghiệm + 2 câu tự luận)", "tags": ["15 câu TN (6đ)", "2 câu TL làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de06_11201_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "D", "2": "C", "3": "B", "4": "C", "5": "B", "6": "C", "7": "A", "8": "C", "9": "A", "10": "A", "11": "A", "12": "A", "13": "C", "14": "C", "15": "B"}}, {"id": "de07", "href": "./de07.html", "code": "PH1120 · 20241 · 11204", "title": "Đề 07 (11204) — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Đề 11204 (15 câu trắc nghiệm + Tự luận)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de07_11204_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "A", "3": "B", "4": "C", "5": "D", "6": "C", "7": "D", "8": "D", "9": "D", "10": "C", "11": "C", "12": "A", "13": "A", "14": "C", "15": "B"}}, {"id": "de08", "href": "./de08.html", "code": "PH1120 · 20241 · Mã 02", "title": "Đề 08 — Vật lý đại cương II", "subtitle": "Kỳ 20241 · Mã đề 02 (15 câu trắc nghiệm + Tự luận)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"], "storageKey": "vldc2_de08_20241_m02_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "D", "3": "A", "4": "D", "5": "B", "6": "A", "7": "C", "8": "A", "9": "D", "10": "D", "11": "D", "12": "A", "13": "A", "14": "C", "15": "D"}}]</script>
+  <script type="application/json" id="exams-manifest">[{"id": "de_20241_11206", "href": "./de_20241_11206.html", "storageKey": "vldc2_de08_20241_m02_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "D", "3": "A", "4": "D", "5": "B", "6": "A", "7": "C", "8": "A", "9": "D", "10": "D", "11": "D", "12": "A", "13": "A", "14": "C", "15": "D"}, "section": "real", "code": "PH1120 · 2024.1 · Mã 02 (11206)", "title": "2024.1 — Mã đề 02 (11206)", "subtitle": "Đề thi cuối kỳ PH1120 (15 câu TN + Tự luận + câu bổ sung)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"]}, {"id": "de_20241_11204", "href": "./de_20241_11204.html", "storageKey": "vldc2_de07_11204_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "A", "2": "A", "3": "B", "4": "C", "5": "D", "6": "C", "7": "D", "8": "D", "9": "D", "10": "C", "11": "C", "12": "A", "13": "A", "14": "C", "15": "B"}, "section": "real", "code": "PH1120 · 2024.1 · Mã 11204", "title": "2024.1 — Mã đề 11204", "subtitle": "Đề thi cuối kỳ PH1120 (15 câu TN + Tự luận 2 dạng Câu 2)", "tags": ["15 câu TN (6đ)", "Tự luận làm ra giấy (4đ)", "90 phút"]}, {"id": "de_20241_11201", "href": "./de_20241_11201.html", "storageKey": "vldc2_de06_11201_v1", "totalMcq": 15, "mcqPoints": 6, "answerKey": {"1": "D", "2": "C", "3": "B", "4": "C", "5": "B", "6": "C", "7": "A", "8": "C", "9": "A", "10": "A", "11": "A", "12": "A", "13": "C", "14": "C", "15": "B"}, "section": "real", "code": "PH1120 · 2024.1 · Mã 11201", "title": "2024.1 — Mã đề 11201", "subtitle": "Đề thi cuối kỳ PH1120 (15 câu TN + 2 câu Tự luận)", "tags": ["15 câu TN (6đ)", "2 câu TL làm ra giấy (4đ)", "90 phút"]}, {"id": "de_20232_ma201", "href": "./de_20232_ma201.html", "storageKey": "vldc2_de04_201_v1", "totalMcq": 16, "mcqPoints": 4, "answerKey": {"1": "D", "2": "A", "3": "A", "4": "A", "5": "C", "6": "D", "7": "C", "8": "B", "9": "A", "10": "B", "11": "C", "12": "D", "13": "A", "14": "D", "15": "B", "16": "C"}, "section": "real", "code": "PH1120 · 2023.2 · Mã 201", "title": "2023.2 — Mã đề 201", "subtitle": "Đề thi cuối kỳ PH1120 (gộp lời giải OnThiEZ + bổ sung Câu 16)", "tags": ["16 câu TN (4đ)", "3 câu TL làm ra giấy (6đ)", "90 phút"]}, {"id": "de_20221_ma012", "href": "./de_20221_ma012.html", "storageKey": "vldc2_de01_012_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "C", "2": "D", "3": "A", "4": "C", "5": "D", "6": "B", "7": "A", "8": "B", "9": "C", "10": "D", "11": "C", "12": "D", "13": "C", "14": "D", "15": "A"}, "section": "real", "code": "PH1120 · 2022.1 · Mã 012", "title": "2022.1 — Mã đề 012", "subtitle": "Đề thi cuối kỳ PH1120 (kèm lời giải chi tiết TN)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"]}, {"id": "de_20221_ma011", "href": "./de_20221_ma011.html", "storageKey": "vldc2_de01_011_v1", "totalMcq": 15, "mcqPoints": 5, "answerKey": {"1": "A", "2": "B", "3": "D", "4": "B", "5": "B", "6": "C", "7": "C", "8": "A", "9": "B", "10": "D", "11": "D", "12": "D", "13": "C", "14": "B", "15": "D"}, "section": "real", "code": "PH1120 · 2022.1 · Mã 011", "title": "2022.1 — Mã đề 011", "subtitle": "Đề thi cuối kỳ PH1120 (15 câu TN + 4 câu Tự luận)", "tags": ["15 câu TN (5đ)", "4 câu TL làm ra giấy (5đ)", "90 phút"]}, {"id": "nh_20221_72cau", "href": "./nh_20221_72cau.html", "storageKey": "vldc2_de03_72_v1", "totalMcq": 72, "mcqPoints": 10, "answerKey": {"1": "B", "2": "C", "3": "A", "4": "D", "5": "C", "6": "D", "7": "A", "8": "C", "9": "C", "10": "A", "11": "B", "12": "A", "13": "A", "14": "B", "15": "A", "16": "A", "17": "C", "18": "B", "19": "D", "20": "C", "21": "B", "22": "C", "23": "B", "24": "A", "25": "D", "26": "D", "27": "C", "28": "B", "29": "B", "30": "A", "31": "C", "32": "A", "33": "D", "34": "B", "35": "E", "36": "A", "37": "C", "38": "A", "39": "A", "40": "B", "41": "D", "42": "D", "43": "B", "44": "B", "45": "A", "46": "B", "47": "D", "48": "D", "49": "A", "50": "B", "51": "A", "52": "C", "53": "C", "54": "C", "55": "A", "56": "D", "57": "D", "58": "A", "59": "A", "60": "B", "61": "A", "62": "D", "63": "C", "64": "B", "65": "D", "66": "D", "67": "A", "68": "B", "69": "C", "70": "B", "71": "A", "72": "D"}, "section": "bank", "code": "PH1120 · 2022.1 · 72 câu TN", "title": "Tổng hợp 72 câu trắc nghiệm (3TC)", "subtitle": "Ngân hàng luyện tập PH1120 2022.1 (có giải chi tiết & sửa lỗi gốc)", "tags": ["72 câu TN (10đ)", "Không có tự luận", "120 phút"]}]</script>
   <script>
     (function () {
       const EXAMS = JSON.parse(document.getElementById('exams-manifest').textContent);
@@ -238,60 +257,67 @@
         }
       }
 
+      function buildCard(exam) {
+        const { done, correct } = getProgress(exam);
+        const pct = Math.round((done / exam.totalMcq) * 100);
+        const score = ((correct * exam.mcqPoints) / exam.totalMcq).toFixed(2).replace('.', ',');
+
+        let statusClass = '';
+        let statusText = 'Chưa làm';
+        let progressLabel = `Tiến độ: 0/${exam.totalMcq} câu`;
+        let ctaLabel = 'Bắt đầu làm bài →';
+
+        if (done > 0 && done < exam.totalMcq) {
+          statusClass = 'in-progress';
+          statusText = `Đang làm: ${done}/${exam.totalMcq}`;
+          progressLabel = `Đã đúng ${correct}/${done} câu đã chọn`;
+          ctaLabel = 'Tiếp tục làm bài →';
+        } else if (done >= exam.totalMcq) {
+          statusClass = 'done';
+          statusText = `Hoàn thành: ${correct}/${exam.totalMcq} · ${score}/${exam.mcqPoints},00 đ`;
+          progressLabel = `Đã làm xong ${exam.totalMcq}/${exam.totalMcq} câu`;
+          ctaLabel = 'Xem lại / làm lại →';
+        }
+
+        const card = document.createElement('article');
+        card.className = 'exam-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="code-badge">${exam.code}</span>
+            <span class="status-badge ${statusClass}">${statusText}</span>
+          </div>
+          <div>
+            <h3 class="card-title">${exam.title}</h3>
+            <p class="card-subtitle">${exam.subtitle}</p>
+          </div>
+          <div class="tags">
+            ${exam.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill ${done >= exam.totalMcq ? 'done' : ''}" style="width:${pct}%"></div>
+            </div>
+            <div class="progress-text">
+              <span>${progressLabel}</span>
+              <span>${pct}%</span>
+            </div>
+          </div>
+          <a class="card-cta" href="${exam.href}">${ctaLabel}</a>
+        `;
+        return card;
+      }
+
       function renderExams() {
-        const grid = document.getElementById('exam-grid');
-        document.getElementById('exam-count').textContent = `${EXAMS.length} đề`;
-        grid.innerHTML = '';
-
-        EXAMS.forEach((exam) => {
-          const { done, correct } = getProgress(exam);
-          const pct = Math.round((done / exam.totalMcq) * 100);
-          const score = ((correct * exam.mcqPoints) / exam.totalMcq).toFixed(2).replace('.', ',');
-
-          let statusClass = '';
-          let statusText = 'Chưa làm';
-          let progressLabel = `Tiến độ: 0/${exam.totalMcq} câu`;
-          let ctaLabel = 'Bắt đầu làm bài →';
-
-          if (done > 0 && done < exam.totalMcq) {
-            statusClass = 'in-progress';
-            statusText = `Đang làm: ${done}/${exam.totalMcq}`;
-            progressLabel = `Đã đúng ${correct}/${done} câu đã chọn`;
-            ctaLabel = 'Tiếp tục làm bài →';
-          } else if (done >= exam.totalMcq) {
-            statusClass = 'done';
-            statusText = `Hoàn thành: ${correct}/${exam.totalMcq} · ${score}/${exam.mcqPoints},00 đ`;
-            progressLabel = `Đã làm xong ${exam.totalMcq}/${exam.totalMcq} câu`;
-            ctaLabel = 'Xem lại / làm lại →';
-          }
-
-          const card = document.createElement('article');
-          card.className = 'exam-card';
-          card.innerHTML = `
-            <div class="card-top">
-              <span class="code-badge">${exam.code}</span>
-              <span class="status-badge ${statusClass}">${statusText}</span>
-            </div>
-            <div>
-              <h3 class="card-title">${exam.title}</h3>
-              <p class="card-subtitle">${exam.subtitle}</p>
-            </div>
-            <div class="tags">
-              ${exam.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-track">
-                <div class="progress-fill ${done >= exam.totalMcq ? 'done' : ''}" style="width:${pct}%"></div>
-              </div>
-              <div class="progress-text">
-                <span>${progressLabel}</span>
-                <span>${pct}%</span>
-              </div>
-            </div>
-            <a class="card-cta" href="${exam.href}">${ctaLabel}</a>
-          `;
-          grid.appendChild(card);
-        });
+        const real = EXAMS.filter((e) => e.section === 'real');
+        const bank = EXAMS.filter((e) => e.section === 'bank');
+        const realGrid = document.getElementById('real-grid');
+        const bankGrid = document.getElementById('bank-grid');
+        document.getElementById('real-count').textContent = `${real.length} đề`;
+        document.getElementById('bank-count').textContent = `${bank.length} bộ`;
+        realGrid.innerHTML = '';
+        bankGrid.innerHTML = '';
+        real.forEach((e) => realGrid.appendChild(buildCard(e)));
+        bank.forEach((e) => bankGrid.appendChild(buildCard(e)));
       }
 
       document.getElementById('theme-toggle').addEventListener('click', () => {
