@@ -1,5 +1,7 @@
 # Kho đề thi tương tác Vật lý đại cương II (PH1120 / PH1121 / PH1122)
 
+**ỦNG HỘ NHÀ SÁNG TẠO NHỎ**
+
 Triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
 Tổng cộng: **29 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
