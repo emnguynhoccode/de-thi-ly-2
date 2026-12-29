@@ -1,18 +1,46 @@
-# Đề thi tương tác Vật lý đại cương II (PH1120 / PH1122)
+# Kho đề thi tương tác Vật lý đại cương II (PH1120 / PH1121 / PH1122)
 
-Kho đề thi web tĩnh triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
+Triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
-## Đề thi thật HUST (mới → cũ)
+Tổng cộng: **29 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
 
-1. `de_20241_11206.html` — PH1120 · 2024.1 · Mã đề 02 (11206): 15 TN (6đ) + Tự luận (4đ) + câu bổ sung.
-2. `de_20241_11204.html` — PH1120 · 2024.1 · Mã đề 11204: 15 TN (6đ) + Tự luận 2 dạng Câu 2 (4đ).
-3. `de_20241_11201.html` — PH1120 · 2024.1 · Mã đề 11201: 15 TN (6đ) + 2 câu Tự luận (4đ).
-4. `de_20232_ma201.html` — PH1120 · 2023.2 · Mã đề 201: 16 TN (4đ) + 3 câu Tự luận (6đ).
-5. `de_20221_ma012.html` — PH1120 · 2022.1 · Mã đề 012: 15 TN (5đ) + 4 câu Tự luận (5đ).
-6. `de_20221_ma011.html` — PH1120 · 2022.1 · Mã đề 011: 15 TN (5đ) + 4 câu Tự luận (5đ).
+## 1. Đề thi thật HUST (14 bộ)
 
-## Ngân hàng trắc nghiệm tổng hợp
+1. **PH1120 · 2025.1 · Mã 25 — Vật lý đại cương II** (`de_20251_ma25.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
+2. **PH1120 · 2025.1 · Mã 26 — Vật lý đại cương II** (`de_20251_ma26.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
+3. **PH1120 · 2025.1 · Ca khác Đề 1 — Vật lý đại cương II** (`de_20251_ca2_de1.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
+4. **PH1120 · 2025.1 · Ca khác Đề 2 — Vật lý đại cương II** (`de_20251_ca2_de2.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
+5. **PH1121 · 2025.1 · Đề 5 — Vật lý đại cương II** (`de_20251_ph1121_de5.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+6. **PH1121 · 2025.1 · Đề 6 — Vật lý đại cương II** (`de_20251_ph1121_de6.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+7. **2024.1 — Mã đề 02 (11206)** (`de_20241_11206.html`) — 15 câu TN (6đ) · Tự luận làm ra giấy (4đ) · 90 phút
+8. **2024.1 — Mã đề 11204** (`de_20241_11204.html`) — 15 câu TN (6đ) · Tự luận làm ra giấy (4đ) · 90 phút
+9. **2024.1 — Mã đề 11201** (`de_20241_11201.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
+10. **PH1122 · 2024.1 · TL riêng — Vật lý đại cương II** (`de_20241_ph1122_tlrieng.html`) — 15 câu TN (6đ) · 2 câu TL PH1122 (4đ) · 90 phút
+11. **2023.2 — Mã đề 201** (`de_20232_ma201.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
+12. **PH1122 · 2023.1 · Mã 004 — Vật lý đại cương II** (`de_20231_ma004.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
+13. **2022.1 — Mã đề 012** (`de_20221_ma012.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
+14. **2022.1 — Mã đề 011** (`de_20221_ma011.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 
-1. `nh_20221_72cau.html` — PH1120 · 2022.1 · Tổng hợp 72 câu TN (3TC, 10đ).
+## 2. Đề minh họa & Thi thử (8 bộ)
 
-Mọi phần **Tự luận** chỉ hiển thị đề bài để làm ra giấy.
+1. **Minh họa Khoa — Vật lý đại cương II** (`tt_20251_mh_khoa_01.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+2. **Thi thử LCH VLKT — Vật lý đại cương II** (`tt_20251_lch_vlkt.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
+3. **Thi thử CLB HTHT (Đề 1) — Vật lý đại cương II** (`tt_20251_clb_htht_de1.html`) — 15 câu TN (6đ) · 3 câu TL làm ra giấy · 90 phút
+4. **Thi thử CLB HTHT (Đề 2) — Vật lý đại cương II** (`tt_20251_clb_htht_de2.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
+5. **Đề thi cuối kỳ mẫu 1 — Vật lý đại cương II** (`tt_k65_de_mau.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
+6. **PH1120Q 2023.2 — Đề 2 (Ôn Thi EZ)** (`tt_20232_ph1120q_de2.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
+7. **PH1120Q 2023.2 — Đề 3 (Ôn Thi EZ)** (`tt_20232_ph1120q_de3.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
+8. **PH1121 2025 — Đề 7 (Ôn Thi EZ)** (`tt_2025_ph1121_de7.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+
+## 3. Ngân hàng trắc nghiệm tổng hợp (2 bộ)
+
+1. **Tổng hợp 158 câu trắc nghiệm toàn diện** (`nh_tonghop_158cau.html`) — 158 câu TN (10đ) · Không có tự luận · 180 phút
+2. **Tổng hợp 72 câu trắc nghiệm (3TC)** (`nh_20221_72cau.html`) — 72 câu TN (10đ) · Không có tự luận · 120 phút
+
+## 4. Bộ đề Tự luận & Đề cương (chỉ đề bài) (5 bộ)
+
+1. **Tự luận PH1122 · 2025.1 (Mã 45–48)** (`tl_20251_ph1122_ma45_48.html`) — 8 câu TL · 4 mã đề (45–48) · 90 phút
+2. **Tự luận PH1122 · 2022.1** (`tl_20221_ph1122.html`) — 24 câu TL · 6 đề (001–006) · 5đ/đề
+3. **Tự luận PH1122 · K63** (`tl_k63_ph1122_vienvlkt.html`) — 28 câu TL · Viện VLKT · 90 phút
+4. **30 câu Tự luận Lý thuyết · PH1122** (`tl_thamkhao_30cau_lythuyet.html`) — 30 câu TL · Lý thuyết · 120 phút
+5. **Đề cương Lý thuyết · PH1120** (`tl_decuong_lythuyet.html`) — 25 câu TL · Điện & Từ · 90 phút

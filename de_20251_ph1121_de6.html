@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PH1121 · 2025.1 · Đề 6 | Đề thi tương tác</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-hover: #172e4d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --correct: #15803d;
+      --correct-bg: #f0fdf4;
+      --correct-border: #86efac;
+      --wrong: #b91c1c;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --header-h: 64px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-muted: #273549;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --accent: #3b82f6;
+      --accent-soft: #172554;
+      --accent-border: #1d4ed8;
+      --correct: #4ade80;
+      --correct-bg: rgba(22, 101, 52, 0.28);
+      --correct-border: #166534;
+      --wrong: #f87171;
+      --wrong-bg: rgba(153, 27, 27, 0.28);
+      --wrong-border: #991b1b;
+      --amber: #fbbf24;
+      --amber-bg: rgba(146, 64, 14, 0.25);
+      --amber-border: #92400e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    button, a { touch-action: manipulation; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .back-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: var(--primary); letter-spacing: -0.01em; }
+    html[data-theme="dark"] .brand-title { color: var(--text); }
+    .brand-sub { font-size: 0.74rem; color: var(--text-muted); }
+
+    .topbar-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .stat-pill strong { color: var(--text); font-weight: 700; }
+    .stat-pill.score-pill strong { color: var(--accent); }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .timer-box.running { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .timer-box.warning { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--wrong); }
+
+    .icon-btn, .btn-top {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .timer-btn {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .timer-btn:hover { background: rgba(128, 128, 128, 0.16); }
+    .icon-btn:hover, .btn-top:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-muted); }
+    .btn-top.danger:hover { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--wrong); }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+    .exam-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--primary);
+    }
+    html[data-theme="dark"] .exam-banner { border-top-color: var(--accent); }
+    .exam-inst { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .exam-title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+    html[data-theme="dark"] .exam-title { color: var(--text); }
+    .exam-meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.86rem; color: var(--text-secondary); }
+    .exam-meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .section-header {
+      margin-top: 8px;
+      padding: 14px 18px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    html[data-theme="dark"] .section-header { border-left-color: var(--accent); }
+    .section-header h2 { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .section-desc { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+
+    .essay-group-banner {
+      margin-top: 10px;
+      padding: 10px 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .essay-group-banner { color: #93c5fd; }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .context-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .context-card-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; font-size: 0.88rem; }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q-card.answered-correct { border-color: var(--correct-border); }
+    .q-card.answered-wrong { border-color: var(--wrong-border); }
+    .q-card.highlight-pulse, .essay-card.highlight-pulse { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    .q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-number-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .q-badge { color: #93c5fd; }
+
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .type-pill.theory { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    html[data-theme="dark"] .type-pill.theory { background: rgba(109, 40, 217, 0.22); color: #c4b5fd; border-color: #5b21b6; }
+
+    .q-status { font-size: 0.78rem; font-weight: 600; }
+    .q-status.correct { color: var(--correct); }
+    .q-status.wrong { color: var(--wrong); }
+
+    .q-prompt { font-size: 0.96rem; color: var(--text); margin-bottom: 14px; overflow-x: auto; }
+
+    .q-figure, .essay-figure {
+      margin: 12px 0 16px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .q-figure img, .essay-figure img {
+      max-width: 100%;
+      width: 340px;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+    .essay-figure img { width: 440px; }
+    .q-figure figcaption, .essay-figure figcaption { margin-top: 7px; font-size: 0.78rem; color: #475569; font-style: italic; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) .opt-key { border-color: var(--accent); color: var(--accent); }
+    .opt-text { flex: 1; min-width: 0; overflow-x: auto; }
+    .option-btn.opt-correct { border-color: var(--correct-border); background: var(--correct-bg); color: var(--text); }
+    .option-btn.opt-correct .opt-key { background: var(--correct); border-color: var(--correct); color: #ffffff; }
+    .option-btn.opt-wrong { border-color: var(--wrong-border); background: var(--wrong-bg); color: var(--text); }
+    .option-btn.opt-wrong .opt-key { background: var(--wrong); border-color: var(--wrong); color: #ffffff; }
+    .option-btn.opt-dim { opacity: 0.65; }
+    .opt-mark { flex-shrink: 0; font-size: 0.9rem; font-weight: 700; }
+    .opt-correct .opt-mark { color: var(--correct); }
+    .opt-wrong .opt-mark { color: var(--wrong); }
+
+    .q-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn-solution {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    html[data-theme="dark"] .btn-solution { background: var(--accent); border-color: var(--accent); }
+    .btn-solution:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    html[data-theme="dark"] .btn-solution:hover { background: #2563eb; border-color: #2563eb; }
+    .btn-solution.open { background: var(--surface); color: var(--primary); border-color: var(--border-strong); }
+    html[data-theme="dark"] .btn-solution.open { background: var(--surface-muted); color: var(--text); }
+
+    .btn-retry {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-retry:hover { color: var(--text); background: var(--surface-muted); border-color: var(--border); }
+
+    .solution-panel {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      animation: fadeSlide 0.2s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .solution-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .verdict-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      color: var(--correct);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .solution-body { font-size: 0.92rem; color: var(--text); overflow-x: auto; }
+    .solution-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .wrong-block { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong); }
+    .wrong-block-title { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .wrong-list { display: flex; flex-direction: column; gap: 8px; }
+    .wrong-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .wrong-key-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .wrong-key-pill.is-true { background: var(--correct-bg); color: var(--correct); border-color: var(--correct-border); }
+
+    .essay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+    .essay-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .essay-title { font-size: 1.04rem; font-weight: 700; color: var(--primary); margin: 0; }
+    html[data-theme="dark"] .essay-title { color: #93c5fd; }
+    .essay-intro { font-size: 0.94rem; margin-bottom: 12px; color: var(--text); overflow-x: auto; }
+    .essay-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .essay-parts li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.94rem;
+      padding: 8px 12px;
+      background: var(--surface-muted);
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    .essay-part-label { font-weight: 700; color: var(--primary); flex-shrink: 0; min-width: 22px; }
+    html[data-theme="dark"] .essay-part-label { color: #93c5fd; }
+
+    .sidebar { position: sticky; top: calc(var(--header-h) + 20px); display: flex; flex-direction: column; gap: 14px; }
+    .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+    .side-title { font-size: 0.86rem; font-weight: 700; color: var(--text); margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .progress-track { width: 100%; height: 7px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-cell {
+      appearance: none;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .nav-cell:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-cell.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+    .nav-cell.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface-muted); }
+    .legend-dot.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+    .legend-dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+
+    .jump-links { display: flex; flex-direction: column; gap: 7px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .jump-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.14s ease;
+    }
+    .jump-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .side-tip { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; max-width: 400px; width: 100%; box-shadow: var(--shadow-md); }
+    .modal-box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .modal-box p { margin: 0 0 18px; font-size: 0.9rem; color: var(--text-secondary); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-danger { appearance: none; border: 1px solid var(--wrong); background: var(--wrong); color: #ffffff; border-radius: 8px; padding: 7px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 350; background: rgba(15, 23, 42, 0.85); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; background: #ffffff; padding: 8px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); }
+
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.7em 0; }
+    .katex { font-size: 1.04em; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; order: -1; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 190px; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 7px 12px; gap: 6px 10px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.88rem; }
+      .back-link { padding: 3px 8px; font-size: 0.74rem; }
+      .topbar-stats { gap: 6px; }
+      .stat-pill { padding: 3px 8px; font-size: 0.73rem; gap: 4px; }
+      .topbar-actions { gap: 6px; }
+      .timer-box { font-size: 0.75rem; padding: 2px 4px 2px 8px; }
+      .icon-btn, .btn-top { padding: 4px 8px; font-size: 0.74rem; }
+      .layout { padding: 16px 12px 48px; }
+      .q-card, .essay-card, .exam-banner { padding: 16px; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media print {
+      .topbar, .sidebar, .q-actions, .modal-backdrop, .lightbox { display: none !important; }
+      .layout { grid-template-columns: 1fr; max-width: 100%; padding: 0; }
+      .q-card, .essay-card, .exam-banner { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-row">
+          <a href="./index.html" class="back-link">← Danh sách đề</a>
+          <div class="brand-title" id="brand-title"></div>
+        </div>
+        <div class="brand-sub">Vật lý đại cương II · Chế độ luyện tập tương tác</div>
+      </div>
+
+      <div class="topbar-stats" id="topbar-stats">
+        <span class="stat-pill">Đã làm: <strong id="stat-done">0/0</strong></span>
+        <span class="stat-pill">Đúng: <strong id="stat-correct">0/0</strong></span>
+        <span class="stat-pill score-pill">Điểm TN: <strong id="stat-score">0,00 / 0,00</strong></span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="timer-box" id="timer-box" title="Đồng hồ đếm ngược">
+          <span id="timer-display">90:00</span>
+          <button type="button" class="timer-btn" id="timer-toggle" title="Bắt đầu / Tạm dừng">▶</button>
+          <button type="button" class="timer-btn" id="timer-reset" title="Đặt lại đồng hồ">↺</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối">🌙</button>
+        <button type="button" class="btn-top danger" id="reset-all-btn">Làm lại đề</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="main-col">
+      <section class="exam-banner" id="exam-banner"></section>
+
+      <div id="mcq-section" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="section-header" id="part-1">
+          <div>
+            <h2 id="part-1-title"></h2>
+            <p class="section-desc" id="mcq-instruction"></p>
+          </div>
+          <span class="type-pill" id="part-1-pill"></span>
+        </div>
+        <div id="mcq-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+
+      <div id="essay-section" style="display:none;flex-direction:column;gap:16px;">
+        <div class="section-header" id="part-2">
+          <div>
+            <h2 id="part-2-title"></h2>
+            <p class="section-desc" id="part-2-desc"></p>
+          </div>
+          <span class="mode-badge">Chế độ làm ra giấy — chỉ hiển thị đề bài</span>
+        </div>
+        <div id="essay-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-title">
+          <span id="sidebar-heading">Bảng câu hỏi trắc nghiệm</span>
+          <span id="sidebar-pct" style="font-size:0.78rem;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-track" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="nav-grid" id="nav-grid"></div>
+        <div class="legend" id="nav-legend">
+          <span class="legend-item"><span class="legend-dot"></span>Chưa làm</span>
+          <span class="legend-item"><span class="legend-dot correct"></span>Đúng</span>
+          <span class="legend-item"><span class="legend-dot wrong"></span>Sai</span>
+        </div>
+        <div class="jump-links" id="jump-links"></div>
+      </div>
+
+      <div class="side-card side-tip" id="side-tip"></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Làm lại toàn bộ đề?</h3>
+      <p>Toàn bộ đáp án bạn đã chọn và trạng thái mở lời giải sẽ được xóa khỏi trình duyệt. Đồng hồ cũng được đặt lại về mặc định.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-top" id="reset-cancel">Hủy</button>
+        <button type="button" class="btn-danger" id="reset-confirm">Xóa và làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Nhấn để đóng">
+    <img id="lightbox-img" src="" alt="Phóng to hình minh họa">
+  </div>
+
+  <script type="application/json" id="exam-data">{"meta": {"shortTitle": "PH1121 · 2025.1 · Đề 6", "institution": "KHOA VẬT LÝ KỸ THUẬT – ĐẠI HỌC BÁCH KHOA HÀ NỘI", "title": "PH1121 | VẬT LÝ ĐẠI CƯƠNG II | 2025.1 – ĐỀ 6", "code": "Đề 6 (Ôn Thi EZ)", "durationMinutes": 90, "mcqPoints": 6, "essayPoints": 4, "storageKey": "vldc2_20251_ph1121_de6_v1", "mcqInstruction": "Sinh viên trả lời từ câu 1 đến câu 15. Mỗi câu hỏi sinh viên chỉ chọn một phương án đúng. Cho biết: $\\pi = 3,14$; $g = 9,81\\ \\mathrm{m/s^2}$; $\\varepsilon_0 = 8,86 \\cdot 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$; $k = 8,98 \\cdot 10^9\\ \\mathrm{N\\cdot m^2/C^2}$; $e = 1,60 \\cdot 10^{-19}\\ \\mathrm{C}$; $m_e = 9,11 \\cdot 10^{-31}\\ \\mathrm{kg}$; $m_p = 1,67 \\cdot 10^{-27}\\ \\mathrm{kg}$; $G = 6,67 \\cdot 10^{-11}\\ \\mathrm{N\\cdot m^2/kg^2}$.", "essaySectionTitle": "PHẦN II — Tự luận (4 điểm)", "essayInstruction": "Sinh viên làm bài ra giấy (chỉ hiển thị đề bài).", "cardCode": "PH1121 · 2025.1 · Đề 6", "cardTitle": "PH1121 · 2025.1 · Đề 6 — Vật lý đại cương II", "cardSubtitle": "Kỳ 2025.1 · Nguồn Ôn Thi EZ (PH1121)", "cardTags": ["15 câu TN", "2 câu TL làm ra giấy", "90 phút"]}, "contexts": {"ctx_11_13": {"title": "Dùng các thông tin sau để trả lời Câu 11, Câu 12 và Câu 13:", "body": "Electron chuyển động đều trên quỹ đạo tròn bán kính $r = 2,12 \\cdot 10^{-10}\\ \\mathrm{m}$ xung quanh hạt nhân của nguyên tử hydro.", "startId": 11, "endId": 13}, "ctx_14_15": {"title": "Dùng các thông tin sau để trả lời Câu 14 và Câu 15:", "body": "Một mạch dao động điện từ có điện dung $C = 5,0\\ \\mu\\mathrm{F}$, hệ số tự cảm $L = 0,2\\ \\mathrm{H}$, điện trở $R = 25\\ \\Omega$ và được tích điện lượng $Q = 2,0 \\cdot 10^{-4}\\ \\mathrm{C}$ trên hai bản của tụ điện.", "startId": 14, "endId": 15}}, "questions": [{"id": 1, "isCalculation": false, "contextId": null, "prompt": "Trong hệ đơn vị SI, $\\mathrm{N/C}$ (Newton/Coulomb) là đơn vị của", "options": [{"key": "A", "text": "công của lực điện."}, {"key": "B", "text": "cường độ điện trường."}, {"key": "C", "text": "điện thế."}, {"key": "D", "text": "thế năng điện."}], "correct": "B", "solution": "Cường độ điện trường được định nghĩa bởi $\\vec{E} = \\frac{\\vec{F}}{q_0}$ nên có đơn vị là $\\mathrm{N/C}$ (tương đương $\\mathrm{V/m}$). Vậy chọn **B**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Công của lực điện có đơn vị là jun ($\\mathrm{J = N\\cdot m}$)."}, {"key": "C", "badge": "Sai", "text": "Điện thế có đơn vị là vôn ($\\mathrm{V = J/C}$)."}, {"key": "D", "badge": "Sai", "text": "Thế năng điện có đơn vị là jun ($\\mathrm{J}$)."}], "note": null}, {"id": 2, "isCalculation": false, "contextId": null, "prompt": "Công thức nào sau đây mô tả đúng định luật Gauss đối với từ trường?", "options": [{"key": "A", "text": "$\\oint_L \\vec{B}\\,d\\vec{l} = 0$."}, {"key": "B", "text": "$\\oint_S \\vec{B}\\,d\\vec{S} = 0$."}, {"key": "C", "text": "$\\oint_L \\vec{A}\\,d\\vec{l} = 0$."}, {"key": "D", "text": "$\\oint_S \\vec{D}\\,d\\vec{S} = 0$."}], "correct": "B", "solution": "Định lý Ostrogradsky – Gauss đối với từ trường khẳng định từ thông toàn phần gửi qua một mặt kín $S$ bất kỳ luôn bằng không: $$\\oint_S \\vec{B}\\,d\\vec{S} = 0$$ Vậy chọn **B**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Đây là tích phân đường (lưu số) chứ không phải thông lượng qua mặt kín; hơn nữa từ trường là trường xoáy nên $\\oint_L \\vec{B}\\,d\\vec{l}$ nói chung khác $0$."}, {"key": "C", "badge": "Sai", "text": "Lưu số của thế véctơ $\\vec{A}$ dọc theo đường cong kín bằng từ thông $\\Phi_m$ gửi qua mặt tựa trên đường cong đó, không phải định luật Gauss."}, {"key": "D", "badge": "Sai", "text": "Véctơ $\\vec{D}$ là cảm ứng điện (thuộc điện trường); theo định luật Gauss điện trường, $\\oint_S \\vec{D}\\,d\\vec{S} = \\sum q_i$ (chỉ bằng $0$ khi không có điện tích tự do bên trong mặt kín)."}], "note": null}, {"id": 3, "isCalculation": false, "contextId": null, "prompt": "Mặt đẳng thế trong điện trường của một điện tích điểm có dạng", "options": [{"key": "A", "text": "các mặt phẳng song song với nhau."}, {"key": "B", "text": "các mặt phẳng vuông góc với nhau."}, {"key": "C", "text": "các mặt cầu tiếp xúc với nhau."}, {"key": "D", "text": "các mặt cầu có tâm tại điện tích điểm."}], "correct": "D", "solution": "Điện thế do điện tích điểm $q$ gây ra tại khoảng cách $r$ là: $$V = \\frac{kq}{\\varepsilon r}$$ Điều kiện mặt đẳng thế $V = \\mathrm{const}$ tương đương $r = \\mathrm{const}$, tức là các mặt cầu đồng tâm có tâm tại điện tích điểm. Vậy chọn **D**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Các mặt phẳng song song là mặt đẳng thế của **điện trường đều** (ví dụ giữa hai bản tụ phẳng rộng vô hạn)."}, {"key": "B", "badge": "Sai", "text": "Hai mặt phẳng vuông góc sẽ cắt nhau, vi phạm tính chất các mặt đẳng thế khác giá trị không cắt nhau."}, {"key": "C", "badge": "Sai", "text": "Mặt cầu tiếp xúc nhau có điểm chung, không thể ứng với các giá trị điện thế khác nhau; đúng phải là các mặt cầu **đồng tâm** tại điện tích điểm."}], "note": null}, {"id": 4, "isCalculation": false, "contextId": null, "prompt": "Thí nghiệm phát hiện sự tồn tại của sóng điện từ là", "options": [{"key": "A", "text": "thí nghiệm của Lenz."}, {"key": "B", "text": "thí nghiệm của Ampe."}, {"key": "C", "text": "thí nghiệm của Hertz."}, {"key": "D", "text": "thí nghiệm của Maxwell."}], "correct": "C", "solution": "Năm 1887–1888, **Heinrich Hertz** đã thực hiện thành công thí nghiệm phát và thu sóng điện từ bằng mạch dao động tia lửa điện, khẳng định sự tồn tại thực tế của sóng điện từ. Vậy chọn **C**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Lenz gắn liền với định luật xác định chiều của dòng điện cảm ứng."}, {"key": "B", "badge": "Sai", "text": "Ampère gắn liền với tương tác từ giữa hai dòng điện và định lý Ampère."}, {"key": "D", "badge": "Sai", "text": "Maxwell tiên đoán sóng điện từ về mặt **lý thuyết** qua hệ phương trình Maxwell; người kiểm chứng bằng thực nghiệm là Hertz."}], "note": null}, {"id": 5, "isCalculation": false, "contextId": null, "prompt": "Phát biểu nào sau đây **đúng** về từ trường?", "options": [{"key": "A", "text": "Từ trường tác dụng lực từ lên dòng điện."}, {"key": "B", "text": "Đường sức từ của từ trường gây bởi dòng điện thẳng là những đường thẳng song song cách đều nhau."}, {"key": "C", "text": "Cảm ứng từ tại một điểm có chiều trùng với chiều từ cực bắc đến cực nam của kim nam châm nằm cân bằng tại điểm đó."}, {"key": "D", "text": "Từ trường luôn tác dụng lực từ lên các điện tích đặt trong nó."}], "correct": "A", "solution": "Theo định luật Ampère, từ trường tác dụng lực từ $d\\vec{F} = I\\,d\\vec{l} \\times \\vec{B}$ lên dòng điện đặt trong nó. Vậy chọn **A**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "B", "badge": "Sai", "text": "Đường sức của dòng điện thẳng dài vô hạn là những **đường tròn đồng tâm** nằm trong mặt phẳng vuông góc với dây (đường thẳng song song cách đều là từ trường đều)."}, {"key": "C", "badge": "Sai", "text": "Chiều của véctơ cảm ứng từ $\\vec{B}$ là chiều từ **cực Nam sang cực Bắc** của kim nam châm thử nằm cân bằng tại điểm đó."}, {"key": "D", "badge": "Sai", "text": "Từ trường chỉ tác dụng lực Lorentz $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ lên điện tích **chuyển động** (và không song song với $\\vec{B}$), không tác dụng lên điện tích đứng yên."}], "note": null}, {"id": 6, "isCalculation": true, "contextId": null, "prompt": "Trên trục $Ox$ hai điện tích điểm dương được đặt cố định: điện tích $q_2 = 6,0\\ \\mu\\mathrm{C}$ ở gốc tọa độ, điện tích $q_1 = 15\\ \\mu\\mathrm{C}$ ở tọa độ $x = 2,0\\ \\mathrm{m}$. Cường độ điện trường tại điểm có tọa độ $x = 1,0\\ \\mathrm{m}$ là", "options": [{"key": "A", "text": "$81\\ \\mathrm{kV/m}$."}, {"key": "B", "text": "$40\\ \\mathrm{kV/m}$."}, {"key": "C", "text": "$20\\ \\mathrm{kV/m}$."}, {"key": "D", "text": "$32\\ \\mathrm{kV/m}$."}], "correct": "A", "solution": "Điểm $M(x = 1,0\\ \\mathrm{m})$ nằm chính giữa hai điện tích điểm ($r_1 = r_2 = 1,0\\ \\mathrm{m}$). Vì $q_1, q_2 > 0$, véctơ $\\vec{E}_2$ hướng theo chiều dương $Ox$, $\\vec{E}_1$ hướng theo chiều âm $Ox$ (ngược chiều nhau): $$E = |E_1 - E_2| = \\frac{k|q_1 - q_2|}{r^2} = \\frac{8,98 \\cdot 10^9 \\cdot (15 - 6,0) \\cdot 10^{-6}}{1,0^2} = 80,82 \\cdot 10^3\\ \\mathrm{V/m} \\approx 81\\ \\mathrm{kV/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 7, "isCalculation": true, "contextId": null, "prompt": "Một quả cầu có bán kính $R = 3,0\\ \\mathrm{cm}$, được tích điện đều trong khắp thể tích với mật độ $\\rho = 1,6 \\cdot 10^{-8}\\ \\mathrm{C/m^3}$. Biết hằng số điện môi của quả cầu là $\\varepsilon = 2,0$. Năng lượng điện trường bên trong quả cầu là", "options": [{"key": "A", "text": "$4,9 \\cdot 10^{-14}\\ \\mathrm{J}$."}, {"key": "B", "text": "$5,2 \\cdot 10^{-14}\\ \\mathrm{J}$."}, {"key": "C", "text": "$4,9 \\cdot 10^{-15}\\ \\mathrm{J}$."}, {"key": "D", "text": "$5,2 \\cdot 10^{-15}\\ \\mathrm{J}$."}], "correct": "A", "solution": "Cường độ điện trường và mật độ năng lượng điện trường bên trong quả cầu ($r \\le R$): $$E(r) = \\frac{\\rho r}{3\\varepsilon_0\\varepsilon}, \\qquad w_e = \\frac{1}{2}\\varepsilon_0\\varepsilon E(r)^2 = \\frac{\\rho^2 r^2}{18\\varepsilon_0\\varepsilon}$$ Năng lượng điện trường bên trong quả cầu: $$W_{\\text{trong}} = \\int_0^R w_e \\cdot 4\\pi r^2\\,dr = \\frac{2\\pi\\rho^2 R^5}{45\\varepsilon_0\\varepsilon} = \\frac{2 \\cdot 3,14 \\cdot (1,6 \\cdot 10^{-8})^2 \\cdot (0,03)^5}{45 \\cdot 8,86 \\cdot 10^{-12} \\cdot 2,0} \\approx 4,90 \\cdot 10^{-14}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 8, "isCalculation": true, "contextId": null, "prompt": "Một dây dẫn dài vô hạn được uốn thành một góc vuông, trên có dòng điện $I = 2,0\\ \\mathrm{A}$ chạy qua. Điểm $M$ nằm trên phân giác của góc vuông và cách đỉnh góc vuông $15\\ \\mathrm{cm}$. Cường độ từ trường tại $M$ là", "options": [{"key": "A", "text": "$8,65\\ \\mathrm{A/m}$."}, {"key": "B", "text": "$77,3\\ \\mathrm{A/m}$."}, {"key": "C", "text": "$5,12\\ \\mathrm{A/m}$."}, {"key": "D", "text": "$3,86\\ \\mathrm{A/m}$."}], "correct": "C", "solution": "Khoảng cách vuông góc từ $M$ đến mỗi cạnh là $h = d\\sin 45^\\circ = d\\frac{\\sqrt{2}}{2}$. Điểm $M$ nhìn mỗi nửa dây bán vô hạn dưới các góc $\\theta_1 = 45^\\circ$ và $\\theta_2 = 180^\\circ$. Hai nửa dây tạo từ trường cùng chiều tại $M$: $$H = 2 \\cdot \\frac{I}{4\\pi h}(\\cos 45^\\circ - \\cos 180^\\circ) = \\frac{I}{2\\pi d\\sin 45^\\circ}\\left(\\frac{\\sqrt{2}}{2} + 1\\right) = \\frac{I(1 + \\sqrt{2})}{2\\pi d}$$ Thay số ($I = 2,0\\ \\mathrm{A}$, $d = 0,15\\ \\mathrm{m}$, $\\pi = 3,14$): $$H = \\frac{2,0 \\cdot (1 + \\sqrt{2})}{2 \\cdot 3,14 \\cdot 0,15} \\approx 5,12\\ \\mathrm{A/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 9, "isCalculation": true, "contextId": null, "prompt": "Treo đoạn dây dẫn dài $1,2\\ \\mathrm{m}$, có dòng điện $I = 1,5\\ \\mathrm{A}$ trong vùng từ trường đều có phương thẳng đứng bằng hai sợi dây cách điện, song song. Biết độ lớn cảm ứng từ $0,4\\ \\mathrm{T}$, các dây treo lệch góc $60^\\circ$ so với phương thẳng đứng. Lực căng mỗi dây treo là", "options": [{"key": "A", "text": "$0,26\\ \\mathrm{N}$."}, {"key": "B", "text": "$0,02\\ \\mathrm{N}$."}, {"key": "C", "text": "$0,1\\ \\mathrm{N}$."}, {"key": "D", "text": "$0,42\\ \\mathrm{N}$."}], "correct": "D", "solution": "Lực từ nằm ngang tác dụng lên đoạn dây: $$F_t = IlB = 1,5 \\cdot 1,2 \\cdot 0,4 = 0,72\\ \\mathrm{N}$$ Điều kiện cân bằng theo phương ngang của dây dẫn khi treo bằng 2 sợi dây: $$2T\\sin 60^\\circ = F_t \\implies T = \\frac{0,72}{2\\sin 60^\\circ} = \\frac{0,72}{\\sqrt{3}} \\approx 0,416\\ \\mathrm{N} \\approx 0,42\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 10, "isCalculation": true, "contextId": null, "prompt": "Một proton bay vào từ trường đều $B = 0,5\\ \\mathrm{T}$ với vận tốc $v = 4,8 \\cdot 10^6\\ \\mathrm{m/s}$ theo phương vuông góc với các đường cảm ứng từ. Biết proton có khối lượng $m = 1,67 \\cdot 10^{-27}\\ \\mathrm{kg}$, điện tích $q = 1,6 \\cdot 10^{-19}\\ \\mathrm{C}$. Bán kính quỹ đạo của proton là", "options": [{"key": "A", "text": "$23\\ \\mathrm{cm}$."}, {"key": "B", "text": "$27\\ \\mathrm{cm}$."}, {"key": "C", "text": "$10\\ \\mathrm{cm}$."}, {"key": "D", "text": "$21\\ \\mathrm{cm}$."}], "correct": "C", "solution": "Lực Lorentz đóng vai trò lực hướng tâm: $$R = \\frac{mv}{qB} = \\frac{1,67 \\cdot 10^{-27} \\cdot 4,8 \\cdot 10^6}{1,60 \\cdot 10^{-19} \\cdot 0,5} = 0,1002\\ \\mathrm{m} \\approx 10\\ \\mathrm{cm}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 11, "isCalculation": true, "contextId": "ctx_11_13", "prompt": "Lực tương tác điện giữa electron và hạt nhân có độ lớn là", "options": [{"key": "A", "text": "$5,12 \\cdot 10^{-8}\\ \\mathrm{N}$."}, {"key": "B", "text": "$4,12 \\cdot 10^{-9}\\ \\mathrm{N}$."}, {"key": "C", "text": "$4,15 \\cdot 10^{-8}\\ \\mathrm{N}$."}, {"key": "D", "text": "$5,12 \\cdot 10^{-9}\\ \\mathrm{N}$."}], "correct": "D", "solution": "Áp dụng định luật Coulomb: $$F_e = k\\frac{e^2}{r^2} = \\frac{8,98 \\cdot 10^9 \\cdot (1,60 \\cdot 10^{-19})^2}{(2,12 \\cdot 10^{-10})^2} \\approx 5,115 \\cdot 10^{-9}\\ \\mathrm{N} \\approx 5,12 \\cdot 10^{-9}\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 12, "isCalculation": true, "contextId": "ctx_11_13", "prompt": "Lực hấp dẫn giữa electron và hạt nhân có độ lớn là", "options": [{"key": "A", "text": "$2,26 \\cdot 10^{-48}\\ \\mathrm{N}$."}, {"key": "B", "text": "$3,16 \\cdot 10^{-48}\\ \\mathrm{N}$."}, {"key": "C", "text": "$7,42 \\cdot 10^{-48}\\ \\mathrm{N}$."}, {"key": "D", "text": "$3,64 \\cdot 10^{-46}\\ \\mathrm{N}$."}], "correct": "A", "solution": "Áp dụng định luật vạn vật hấp dẫn Newton: $$F_{\\mathrm{hd}} = G\\frac{m_e m_p}{r^2} = \\frac{6,67 \\cdot 10^{-11} \\cdot 9,11 \\cdot 10^{-31} \\cdot 1,67 \\cdot 10^{-27}}{(2,12 \\cdot 10^{-10})^2} \\approx 2,26 \\cdot 10^{-48}\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 13, "isCalculation": true, "contextId": "ctx_11_13", "prompt": "Vận tốc của electron có độ lớn là", "options": [{"key": "A", "text": "$1,09 \\cdot 10^8\\ \\mathrm{m/s}$."}, {"key": "B", "text": "$2,40 \\cdot 10^7\\ \\mathrm{m/s}$."}, {"key": "C", "text": "$2,40 \\cdot 10^6\\ \\mathrm{m/s}$."}, {"key": "D", "text": "$1,09 \\cdot 10^6\\ \\mathrm{m/s}$."}], "correct": "D", "solution": "Lực tĩnh điện đóng vai trò lực hướng tâm: $$F_e = \\frac{m_e v^2}{r} \\implies v = \\sqrt{\\frac{F_e \\cdot r}{m_e}} = \\sqrt{\\frac{5,115 \\cdot 10^{-9} \\cdot 2,12 \\cdot 10^{-10}}{9,11 \\cdot 10^{-31}}} \\approx 1,09 \\cdot 10^6\\ \\mathrm{m/s}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 14, "isCalculation": true, "contextId": "ctx_14_15", "prompt": "Chu kỳ dao động điện từ trong mạch là", "options": [{"key": "A", "text": "$3,6 \\cdot 10^{-3}\\ \\mathrm{s}$."}, {"key": "B", "text": "$6,8 \\cdot 10^{-3}\\ \\mathrm{s}$."}, {"key": "C", "text": "$8,7 \\cdot 10^{-3}\\ \\mathrm{s}$."}, {"key": "D", "text": "$6,3 \\cdot 10^{-3}\\ \\mathrm{s}$."}], "correct": "D", "solution": "Hệ số tắt dần và tần số góc riêng: $$\\beta = \\frac{R}{2L} = \\frac{25}{2 \\cdot 0,2} = 62,5\\ \\mathrm{s^{-1}}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{0,2 \\cdot 5,0 \\cdot 10^{-6}}} = 1000\\ \\mathrm{rad/s}$$ Tần số góc dao động tắt dần và chu kỳ dao động: $$\\omega = \\sqrt{\\omega_0^2 - \\beta^2} = \\sqrt{1000^2 - 62,5^2} \\approx 998,04\\ \\mathrm{rad/s} \\implies T = \\frac{2\\pi}{\\omega} \\approx \\frac{2 \\cdot 3,14}{998,04} \\approx 6,29 \\cdot 10^{-3}\\ \\mathrm{s} \\approx 6,3 \\cdot 10^{-3}\\ \\mathrm{s}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 15, "isCalculation": true, "contextId": "ctx_14_15", "prompt": "Giảm lượng loga của dao động điện từ tương ứng là", "options": [{"key": "A", "text": "$0,73$."}, {"key": "B", "text": "$0,39$."}, {"key": "C", "text": "$0,67$."}, {"key": "D", "text": "$0,93$."}], "correct": "B", "solution": "Giảm lượng loga của dao động: $$\\delta = \\beta T = 62,5 \\cdot 6,295 \\cdot 10^{-3} \\approx 0,393 \\approx 0,39$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}], "essays": [{"id": "tl-1", "label": "Câu 1", "group": "PHẦN II — Tự luận (4 điểm)", "intro": null, "image": null, "note": null, "parts": [{"label": "a)", "text": "Định nghĩa hiện tượng điện hưởng. Thế nào là điện hưởng một phần, điện hưởng toàn phần?"}, {"label": "b)", "text": "Điện trường đều giữa hai bản kim loại là $E = 8,5 \\cdot 10^4\\ \\mathrm{V/m}$. Một proton chuyển động từ nghỉ theo phương của đường sức điện trường, giữa hai điểm $A$ và $B$ cách nhau $0,40\\ \\mathrm{m}$ (hình vẽ). Tìm vận tốc và thời gian khi proton tới điểm $B$ kể từ lúc proton ở $A$. Bỏ qua trọng lực tác dụng lên proton."}]}, {"id": "tl-2", "label": "Câu 2", "group": "PHẦN II — Tự luận (4 điểm)", "intro": "<em>(Theo hình vẽ gốc: đoạn dây $AB$ nằm ngang và vectơ cảm ứng từ $\\vec{B}$ hướng thẳng đứng từ trên xuống dưới.)<\/em>", "image": null, "note": null, "parts": [{"label": "a)", "text": "Định nghĩa từ thông. Phát biểu và viết công thức định luật Gauss đối với từ trường."}, {"label": "b)", "text": "Một đoạn dây dẫn thẳng $AB$ có chiều dài $15\\ \\mathrm{cm}$, khối lượng $72\\ \\mathrm{g}$, có dòng điện $I = 9,5\\ \\mathrm{A}$ chạy theo chiều từ $A$ đến $B$. Đoạn dây được treo nằm ngang bằng hai sợi dây nhẹ và đặt trong từ trường đều có vectơ cảm ứng từ có hướng như hình vẽ, độ lớn $B = 0,62\\ \\mathrm{T}$. Lấy $g = 9,81\\ \\mathrm{m/s^2}$. Xác định phương, chiều của lực từ tác dụng lên đoạn dây $AB$ và độ lớn của lực căng trên mỗi sợi dây treo. Vẽ hình."}]}]}</script>
+
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById('exam-data').textContent);
+      const STORAGE_KEY = data.meta.storageKey;
+      const DEFAULT_SECONDS = (data.meta.durationMinutes || 90) * 60;
+      const TOTAL_MCQ = (data.questions || []).length;
+      const TOTAL_ESSAY = (data.essays || []).length;
+
+      function readSharedTheme() {
+        try {
+          const t = localStorage.getItem('vldc2_theme');
+          if (t === 'dark' || t === 'light') return t;
+        } catch {}
+        return 'light';
+      }
+
+      const defaultState = {
+        answers: {},
+        openSolutions: {},
+        theme: readSharedTheme(),
+        timerSeconds: DEFAULT_SECONDS,
+      };
+
+      let state = loadState();
+      let timerInterval = null;
+      let timerRunning = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          const themeVal = readSharedTheme();
+          return {
+            answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+            openSolutions: parsed.openSolutions && typeof parsed.openSolutions === 'object' ? parsed.openSolutions : {},
+            theme: parsed.theme === 'dark' || parsed.theme === 'light' ? parsed.theme : themeVal,
+            timerSeconds: typeof parsed.timerSeconds === 'number' && parsed.timerSeconds >= 0
+              ? parsed.timerSeconds
+              : DEFAULT_SECONDS,
+          };
+        } catch {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function formatInlineRich(text) {
+        if (!text) return '';
+        return String(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+
+      function renderFigures(item, cls) {
+        const list = [];
+        if (item.image) list.push(item.image);
+        if (Array.isArray(item.images)) list.push(...item.images);
+        return list
+          .filter((im) => im && im.src)
+          .map((im) => `<figure class="${cls}"><img src="${im.src}" alt="${im.alt || 'Hình minh họa'}" data-zoom="1"><figcaption>${im.caption || ''}</figcaption></figure>`)
+          .join('');
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+          btn.title = state.theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối';
+        }
+      }
+
+      function bindZoomImages(root) {
+        root.querySelectorAll('img[data-zoom]').forEach((img) => {
+          img.addEventListener('click', () => {
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('open');
+          });
+        });
+      }
+
+      function renderBanner() {
+        document.getElementById('brand-title').textContent = data.meta.shortTitle;
+        let ptsText = '';
+        if (TOTAL_MCQ > 0 && TOTAL_ESSAY > 0) {
+          ptsText = `${TOTAL_MCQ} câu trắc nghiệm (${data.meta.mcqPoints} điểm) + Tự luận (${data.meta.essayPoints} điểm)`;
+        } else if (TOTAL_MCQ > 0) {
+          ptsText = `${TOTAL_MCQ} câu trắc nghiệm (${data.meta.mcqPoints} điểm)`;
+        } else {
+          ptsText = `${TOTAL_ESSAY} câu tự luận (chỉ hiển thị đề bài để làm ra giấy)`;
+        }
+
+        document.getElementById('exam-banner').innerHTML = `
+          <div class="exam-inst">${data.meta.institution}</div>
+          <h1 class="exam-title">${data.meta.title}</h1>
+          <div class="exam-meta-row">
+            <span><strong>${data.meta.code}</strong></span>
+            <span>Thời gian: <strong>${data.meta.durationMinutes} phút</strong></span>
+            <span>Cấu trúc: <strong>${ptsText}</strong></span>
+          </div>
+        `;
+
+        const jump = document.getElementById('jump-links');
+        jump.innerHTML = '';
+
+        if (TOTAL_MCQ === 0) {
+          document.getElementById('mcq-section').style.display = 'none';
+          document.getElementById('topbar-stats').style.display = 'none';
+          document.getElementById('reset-all-btn').style.display = 'none';
+          document.getElementById('progress-track').style.display = 'none';
+          document.getElementById('nav-legend').style.display = 'none';
+          document.getElementById('sidebar-heading').textContent = 'Danh sách câu tự luận';
+          document.getElementById('sidebar-pct').textContent = `${TOTAL_ESSAY} câu`;
+          document.getElementById('essay-section').style.marginTop = '0';
+          jump.innerHTML = `<a href="#part-2" class="jump-link"><span>Tất cả câu tự luận</span><span>${TOTAL_ESSAY} câu</span></a>`;
+          document.getElementById('side-tip').innerHTML =
+            '<strong>Chế độ làm ra giấy:</strong> Trang này chỉ hiển thị đề bài và hình vẽ đề bài (không kèm lời giải hay đáp án) để bạn tự trình bày ra giấy.';
+          return;
+        }
+
+        document.getElementById('part-1-title').textContent = `PHẦN I — Trắc nghiệm (${data.meta.mcqPoints} điểm)`;
+        document.getElementById('mcq-instruction').textContent = data.meta.mcqInstruction || '';
+        const perQ = (data.meta.mcqPoints / TOTAL_MCQ).toFixed(2).replace('.', ',');
+        document.getElementById('part-1-pill').textContent = `${TOTAL_MCQ} câu · ~${perQ} đ/câu`;
+
+        jump.innerHTML = `<a href="#part-1" class="jump-link"><span>Phần I: Trắc nghiệm</span><span>${TOTAL_MCQ} câu</span></a>`;
+        if (TOTAL_ESSAY > 0) {
+          document.getElementById('essay-section').style.marginTop = '20px';
+          jump.innerHTML += `<a href="#part-2" class="jump-link"><span>Phần II: Tự luận</span><span>Làm ra giấy</span></a>`;
+        }
+
+        const theoryIds = data.questions.filter((q) => !q.isCalculation).map((q) => q.id);
+        const theoryNote = theoryIds.length > 0
+          ? ` Các câu lý thuyết (${theoryIds.length} câu) có giải thích chi tiết từng phương án còn lại.`
+          : '';
+        const essayNote = TOTAL_ESSAY > 0
+          ? ' Phần Tự luận chỉ hiển thị đề bài để bạn tự trình bày ra giấy.'
+          : '';
+        document.getElementById('side-tip').innerHTML =
+          `<strong>Mẹo làm bài:</strong> Chọn đáp án xong nút <em>Hiện lời giải</em> sẽ xuất hiện ngay bên dưới câu đó.${theoryNote}${essayNote}`;
+      }
+
+      function buildContextElement(ctx) {
+        const div = document.createElement('div');
+        div.className = 'context-card';
+        const imgHtml = renderFigures(ctx, 'q-figure');
+        div.innerHTML = `
+          <div class="context-card-title">${ctx.title}</div>
+          <div>${formatInlineRich(ctx.body)}</div>
+          ${imgHtml}
+        `;
+        bindZoomImages(div);
+        return div;
+      }
+
+      function renderMCQs() {
+        if (TOTAL_MCQ === 0) return;
+        const container = document.getElementById('mcq-container');
+        container.innerHTML = '';
+        const renderedContexts = new Set();
+
+        data.questions.forEach((q) => {
+          if (q.contextId && !renderedContexts.has(q.contextId)) {
+            renderedContexts.add(q.contextId);
+            const ctx = data.contexts && data.contexts[q.contextId];
+            if (ctx) container.appendChild(buildContextElement(ctx));
+          }
+          const card = document.createElement('article');
+          card.className = 'q-card';
+          card.id = `question-${q.id}`;
+          updateQuestionCardDOM(card, q);
+          container.appendChild(card);
+        });
+      }
+
+      function updateQuestionCardDOM(card, q) {
+        const selected = state.answers[q.id] || null;
+        const isAnswered = selected !== null;
+        const isCorrect = isAnswered && selected === q.correct;
+        const isOpen = Boolean(state.openSolutions[q.id]);
+
+        card.classList.remove('answered-correct', 'answered-wrong');
+        if (isAnswered) card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+        const typePillClass = q.isCalculation ? 'type-pill' : 'type-pill theory';
+        const typePillText = q.isCalculation ? 'Tính toán' : 'Lý thuyết';
+
+        let statusHtml = '';
+        if (isAnswered) {
+          statusHtml = isCorrect
+            ? `<span class="q-status correct">✓ Chính xác</span>`
+            : `<span class="q-status wrong">✕ Chưa đúng (Đáp án: ${q.correct})</span>`;
+        }
+
+        const imgHtml = renderFigures(q, 'q-figure');
+
+        const optionsHtml = q.options
+          .map((opt) => {
+            const classes = ['option-btn'];
+            let mark = '';
+            if (isAnswered) {
+              if (opt.key === q.correct) {
+                classes.push('opt-correct');
+                mark = '<span class="opt-mark">✓</span>';
+              } else if (opt.key === selected && selected !== q.correct) {
+                classes.push('opt-wrong');
+                mark = '<span class="opt-mark">✕</span>';
+              } else {
+                classes.push('opt-dim');
+              }
+            }
+            return `
+              <button type="button" class="${classes.join(' ')}" data-qid="${q.id}" data-key="${opt.key}" ${isAnswered ? 'disabled' : ''}>
+                <span class="opt-key">${opt.key}</span>
+                <span class="opt-text">${formatInlineRich(opt.text)}</span>
+                ${mark}
+              </button>
+            `;
+          })
+          .join('');
+
+        let actionsHtml = '';
+        if (isAnswered) {
+          const toggleLabel = isOpen
+            ? (q.isCalculation ? 'Ẩn lời giải' : 'Ẩn lời giải & giải thích đáp án sai')
+            : (q.isCalculation ? 'Hiện lời giải' : 'Hiện lời giải & giải thích đáp án sai');
+          actionsHtml = `
+            <div class="q-actions">
+              <button type="button" class="btn-solution ${isOpen ? 'open' : ''}" data-action="toggle-sol" data-qid="${q.id}">
+                <span>${isOpen ? '▾' : '▸'}</span>
+                <span>${toggleLabel}</span>
+              </button>
+              <button type="button" class="btn-retry" data-action="retry" data-qid="${q.id}">↺ Chọn lại</button>
+            </div>
+          `;
+        }
+
+        let solutionHtml = '';
+        if (isAnswered && isOpen) {
+          const noteHtml = q.note ? `<div class="solution-note">${formatInlineRich(q.note)}</div>` : '';
+          let wrongHtml = '';
+          if (!q.isCalculation && Array.isArray(q.wrongExplanations) && q.wrongExplanations.length > 0) {
+            const items = q.wrongExplanations
+              .map((w) => {
+                const isTrueStmt = w.badge && (w.badge.includes('Đúng') || w.badge.includes('Tương tác từ'));
+                return `
+                  <div class="wrong-item">
+                    <span class="wrong-key-pill ${isTrueStmt ? 'is-true' : ''}">${w.key} · ${w.badge}</span>
+                    <div>${formatInlineRich(w.text)}</div>
+                  </div>
+                `;
+              })
+              .join('');
+            wrongHtml = `
+              <div class="wrong-block">
+                <div class="wrong-block-title">${q.wrongSectionTitle || 'Giải thích các phương án sai'}</div>
+                <div class="wrong-list">${items}</div>
+              </div>
+            `;
+          }
+          solutionHtml = `
+            <div class="solution-panel">
+              <div class="solution-head">
+                <span class="verdict-chip">Đáp án đúng: ${q.correct}</span>
+                <span class="${typePillClass}">${typePillText}</span>
+              </div>
+              <div class="solution-body">${formatInlineRich(q.solution)}</div>
+              ${noteHtml}
+              ${wrongHtml}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-top">
+            <div class="q-number-wrap">
+              <span class="q-badge">Câu ${q.id}</span>
+              <span class="${typePillClass}">${typePillText}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          <div class="q-prompt">${formatInlineRich(q.prompt)}</div>
+          ${imgHtml}
+          <div class="options-grid">${optionsHtml}</div>
+          ${actionsHtml}
+          ${solutionHtml}
+        `;
+
+        bindZoomImages(card);
+
+        card.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.answers[q.id]) return;
+            state.answers[q.id] = btn.dataset.key;
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+            updateStatsAndNav();
+          });
+        });
+
+        const toggleBtn = card.querySelector('[data-action="toggle-sol"]');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            state.openSolutions[q.id] = !state.openSolutions[q.id];
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+          });
+        }
+
+        const retryBtn = card.querySelector('[data-action="retry"]');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            delete state.answers[q.id];
+            delete state.openSolutions[q.id];
+            saveState();
+            updateQuestionCardDOM(card, q);
+            renderMath(card);
+            updateStatsAndNav();
+          });
+        }
+      }
+
+      function renderEssays() {
+        const section = document.getElementById('essay-section');
+        if (TOTAL_ESSAY === 0) {
+          section.style.display = 'none';
+          return;
+        }
+        section.style.display = 'flex';
+        document.getElementById('part-2-title').textContent = data.meta.essaySectionTitle || `PHẦN II — Tự luận (${data.meta.essayPoints} điểm)`;
+        document.getElementById('part-2-desc').textContent = data.meta.essayInstruction || 'Sinh viên làm bài ra giấy.';
+
+        const container = document.getElementById('essay-container');
+        container.innerHTML = '';
+
+        data.essays.forEach((es) => {
+          if (es.groupHeader) {
+            const gh = document.createElement('div');
+            gh.className = 'essay-group-banner';
+            gh.textContent = es.groupHeader;
+            container.appendChild(gh);
+          }
+
+          const card = document.createElement('article');
+          card.className = 'essay-card';
+          card.id = `essay-${es.id}`;
+          const introHtml = es.intro ? `<div class="essay-intro">${formatInlineRich(es.intro)}</div>` : '';
+          const imageHtml = renderFigures(es, 'essay-figure');
+          const partsHtml = es.parts && es.parts.length > 0
+            ? `<ul class="essay-parts">${es.parts.map((p) => `<li><span class="essay-part-label">${p.label}</span><span>${formatInlineRich(p.text)}</span></li>`).join('')}</ul>`
+            : '';
+
+          card.innerHTML = `
+            <div class="essay-head">
+              <h3 class="essay-title">${formatInlineRich(es.label)}</h3>
+            </div>
+            ${introHtml}
+            ${imageHtml}
+            ${partsHtml}
+          `;
+          bindZoomImages(card);
+          container.appendChild(card);
+        });
+      }
+
+      function renderNavGrid() {
+        const grid = document.getElementById('nav-grid');
+        grid.innerHTML = '';
+        if (TOTAL_MCQ === 0) {
+          data.essays.forEach((es) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nav-cell';
+            btn.textContent = es.id;
+            btn.title = es.label;
+            btn.addEventListener('click', () => {
+              const target = document.getElementById(`essay-${es.id}`);
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.classList.add('highlight-pulse');
+                setTimeout(() => target.classList.remove('highlight-pulse'), 900);
+              }
+            });
+            grid.appendChild(btn);
+          });
+          return;
+        }
+        data.questions.forEach((q) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-cell';
+          btn.id = `nav-cell-${q.id}`;
+          btn.textContent = q.id;
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(`question-${q.id}`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('highlight-pulse');
+              setTimeout(() => target.classList.remove('highlight-pulse'), 900);
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateStatsAndNav() {
+        if (TOTAL_MCQ === 0) return;
+        let done = 0;
+        let correct = 0;
+        data.questions.forEach((q) => {
+          const ans = state.answers[q.id];
+          const cell = document.getElementById(`nav-cell-${q.id}`);
+          if (cell) cell.classList.remove('correct', 'wrong');
+          if (ans) {
+            done += 1;
+            const ok = ans === q.correct;
+            if (ok) correct += 1;
+            if (cell) cell.classList.add(ok ? 'correct' : 'wrong');
+          }
+        });
+
+        const score = (correct * data.meta.mcqPoints) / TOTAL_MCQ;
+        const pct = Math.round((done / TOTAL_MCQ) * 100);
+        document.getElementById('stat-done').textContent = `${done}/${TOTAL_MCQ}`;
+        document.getElementById('stat-correct').textContent = `${correct}/${TOTAL_MCQ}`;
+        document.getElementById('stat-score').textContent = `${score.toFixed(2).replace('.', ',')} / ${data.meta.mcqPoints},00`;
+        document.getElementById('sidebar-pct').textContent = `${pct}%`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function updateTimerUI() {
+        document.getElementById('timer-display').textContent = formatTime(state.timerSeconds);
+        const toggle = document.getElementById('timer-toggle');
+        const box = document.getElementById('timer-box');
+        toggle.textContent = timerRunning ? '⏸' : '▶';
+        toggle.title = timerRunning ? 'Tạm dừng' : 'Bắt đầu';
+        box.classList.toggle('running', timerRunning && state.timerSeconds > 300);
+        box.classList.toggle('warning', state.timerSeconds <= 300);
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        if (timerRunning) { stopTimer(); return; }
+        if (state.timerSeconds <= 0) state.timerSeconds = DEFAULT_SECONDS;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          saveState();
+          updateTimerUI();
+          if (state.timerSeconds === 0) stopTimer();
+        }, 1000);
+      }
+
+      function resetTimer() {
+        stopTimer();
+        state.timerSeconds = DEFAULT_SECONDS;
+        saveState();
+        updateTimerUI();
+      }
+
+      function renderMath(root) {
+        if (typeof window.renderMathInElement !== 'function') return;
+        try {
+          window.renderMathInElement(root || document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+            ],
+            throwOnError: false,
+            strict: false,
+          });
+        } catch (err) {
+          console.error('KaTeX render error:', err);
+        }
+      }
+
+      window.__triggerMathRender = function () { renderMath(document.body); };
+
+      function bindGlobalControls() {
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('vldc2_theme', state.theme); } catch {}
+          saveState();
+          applyTheme();
+        });
+
+        document.getElementById('timer-toggle').addEventListener('click', toggleTimer);
+        document.getElementById('timer-reset').addEventListener('click', resetTimer);
+
+        const modal = document.getElementById('reset-modal');
+        document.getElementById('reset-all-btn').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('reset-cancel').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+        document.getElementById('reset-confirm').addEventListener('click', () => {
+          state.answers = {};
+          state.openSolutions = {};
+          resetTimer();
+          saveState();
+          renderMCQs();
+          updateStatsAndNav();
+          renderMath(document.getElementById('mcq-container'));
+          modal.classList.remove('open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            lightbox.classList.remove('open');
+            modal.classList.remove('open');
+          }
+        });
+      }
+
+      function init() {
+        applyTheme();
+        renderBanner();
+        renderNavGrid();
+        renderMCQs();
+        renderEssays();
+        updateStatsAndNav();
+        updateTimerUI();
+        bindGlobalControls();
+        renderMath(document.body);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    defer
+    onload="if(window.__triggerMathRender){window.__triggerMathRender();}"
+  ></script>
+</body>
+</html>
