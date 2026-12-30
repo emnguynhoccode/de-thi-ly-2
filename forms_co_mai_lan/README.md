@@ -9,19 +9,22 @@ Thư mục này lưu giữ nguyên văn câu hỏi (dạng Markdown, không kèm
 1. **Mini test Chương 1 — Điện trường tĩnh**
    - Bản lưu Markdown: [chuong1_dien_truong_tinh.md](mini_test_theo_chuong/chuong1_dien_truong_tinh.md)
    - Đề tương tác: [tt_vldc2_minitest_c1.html](../tt_vldc2_minitest_c1.html) (10 câu TN · 10đ · 15 phút)
-2. **Chương 4 (4.6–4.8) — Từ trường (Kiểm tra kiến thức cơ bản)**
+2. **Chương 4 (4.4–4.5) — Từ trường (Kiểm tra kiến thức cơ bản)**
+   - Bản lưu Markdown: [chuong4_tu_truong_4_4_4_5.md](mini_test_theo_chuong/chuong4_tu_truong_4_4_4_5.md)
+   - Đề tương tác: [tt_vldc2_chuong4_tu_truong_4_4_4_5.html](../tt_vldc2_chuong4_tu_truong_4_4_4_5.html) (15 câu TN · 15đ · 10 phút)
+3. **Chương 4 (4.6–4.8) — Từ trường (Kiểm tra kiến thức cơ bản)**
    - Bản lưu Markdown: [chuong4_tu_truong_4_6_4_8.md](mini_test_theo_chuong/chuong4_tu_truong_4_6_4_8.md)
    - Đề tương tác: [tt_vldc2_chuong4_tu_truong_4_6_4_8.html](../tt_vldc2_chuong4_tu_truong_4_6_4_8.html) (15 câu TN · 15đ · 10 phút)
-3. **Chương 5 — Cảm ứng điện từ (Kiểm tra kiến thức cơ bản)**
+4. **Chương 5 — Cảm ứng điện từ (Kiểm tra kiến thức cơ bản)**
    - Bản lưu Markdown: [chuong5_cam_ung_dien_tu.md](mini_test_theo_chuong/chuong5_cam_ung_dien_tu.md)
    - Đề tương tác: [tt_vldc2_chuong5_cam_ung_dien_tu.html](../tt_vldc2_chuong5_cam_ung_dien_tu.html) (15 câu TN · 15đ · 10 phút)
-4. **Chương 7 — Trường điện từ (Kiểm tra kiến thức cơ bản)**
+5. **Chương 7 — Trường điện từ (Kiểm tra kiến thức cơ bản)**
    - Bản lưu Markdown: [chuong7_truong_dien_tu.md](mini_test_theo_chuong/chuong7_truong_dien_tu.md)
    - Đề tương tác: [tt_vldc2_chuong7_truong_dien_tu.html](../tt_vldc2_chuong7_truong_dien_tu.html) (15 câu TN · 15đ · 10 phút)
-5. **Chương 8 — Dao động điện từ (Kiểm tra kiến thức cơ bản)**
+6. **Chương 8 — Dao động điện từ (Kiểm tra kiến thức cơ bản)**
    - Bản lưu Markdown: [chuong8_dao_dong_dien_tu.md](mini_test_theo_chuong/chuong8_dao_dong_dien_tu.md)
    - Đề tương tác: [tt_vldc2_chuong8_dao_dong_dien_tu.html](../tt_vldc2_chuong8_dao_dong_dien_tu.html) (15 câu TN · 15đ · 10 phút)
-6. **Chương 9 — Sóng điện từ (Kiểm tra kiến thức cơ bản)**
+7. **Chương 9 — Sóng điện từ (Kiểm tra kiến thức cơ bản)**
    - Bản lưu Markdown: [chuong9_song_dien_tu.md](mini_test_theo_chuong/chuong9_song_dien_tu.md)
    - Đề tương tác: [tt_vldc2_chuong9_song_dien_tu.html](../tt_vldc2_chuong9_song_dien_tu.html) (15 câu TN · 15đ · 10 phút)
 
