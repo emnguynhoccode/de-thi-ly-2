@@ -4,7 +4,7 @@
 
 Triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
-Tổng cộng: **35 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
+Tổng cộng: **36 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
 
 ## 1. Đề thi thật HUST (14 bộ)
 
@@ -23,16 +23,17 @@ Tổng cộng: **35 bộ đề tương tác** (trắc nghiệm tự chấm + nú
 13. **2022.1 — Mã đề 012** (`de_20221_ma012.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 14. **2022.1 — Mã đề 011** (`de_20221_ma011.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 
-## 2. Ôn tập & Mini test — Cô Mai Lan (6 bộ)
+## 2. Ôn tập & Mini test — Cô Mai Lan (7 bộ)
 
 Xem thêm: [Thư mục lưu file câu hỏi gốc theo mục](forms_co_mai_lan/README.md)
 
 1. **Mini test Chương 1 — Điện trường tĩnh (Cô Mai Lan)** (`tt_vldc2_minitest_c1.html`) — 10 câu TN (10đ) · Chương 1 · 15 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong1_dien_truong_tinh.md)
-2. **Chương 5 — Cảm ứng điện từ (Cô Mai Lan)** (`tt_vldc2_chuong5_cam_ung_dien_tu.html`) — 15 câu TN (15đ) · Chương 5 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong5_cam_ung_dien_tu.md)
-3. **Chương 7 — Trường điện từ (Cô Mai Lan)** (`tt_vldc2_chuong7_truong_dien_tu.html`) — 15 câu TN (15đ) · Chương 7 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong7_truong_dien_tu.md)
-4. **Chương 8 — Dao động điện từ (Cô Mai Lan)** (`tt_vldc2_chuong8_dao_dong_dien_tu.html`) — 15 câu TN (15đ) · Chương 8 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong8_dao_dong_dien_tu.md)
-5. **Chương 9 — Sóng điện từ (Cô Mai Lan)** (`tt_vldc2_chuong9_song_dien_tu.html`) — 15 câu TN (15đ) · Chương 9 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong9_song_dien_tu.md)
-6. **Ôn tập tổng hợp Lý thuyết VLĐC2 (Cô Mai Lan)** (`tt_vldc2_ontap_tonghop_lt.html`) — 33 câu TN + 2 điền số (35đ) · Tổng hợp LT Điện – Từ · 40 phút · [Bản lưu Markdown](forms_co_mai_lan/on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
+2. **Chương 4 (4.6–4.8) — Từ trường (Cô Mai Lan)** (`tt_vldc2_chuong4_tu_truong_4_6_4_8.html`) — 15 câu TN (15đ) · Chương 4 (4.6–4.8) · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong4_tu_truong_4_6_4_8.md)
+3. **Chương 5 — Cảm ứng điện từ (Cô Mai Lan)** (`tt_vldc2_chuong5_cam_ung_dien_tu.html`) — 15 câu TN (15đ) · Chương 5 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong5_cam_ung_dien_tu.md)
+4. **Chương 7 — Trường điện từ (Cô Mai Lan)** (`tt_vldc2_chuong7_truong_dien_tu.html`) — 15 câu TN (15đ) · Chương 7 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong7_truong_dien_tu.md)
+5. **Chương 8 — Dao động điện từ (Cô Mai Lan)** (`tt_vldc2_chuong8_dao_dong_dien_tu.html`) — 15 câu TN (15đ) · Chương 8 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong8_dao_dong_dien_tu.md)
+6. **Chương 9 — Sóng điện từ (Cô Mai Lan)** (`tt_vldc2_chuong9_song_dien_tu.html`) — 15 câu TN (15đ) · Chương 9 · 10 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong9_song_dien_tu.md)
+7. **Ôn tập tổng hợp Lý thuyết VLĐC2 (Cô Mai Lan)** (`tt_vldc2_ontap_tonghop_lt.html`) — 33 câu TN + 2 điền số (35đ) · Tổng hợp LT Điện – Từ · 40 phút · [Bản lưu Markdown](forms_co_mai_lan/on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
 
 ## 3. Đề minh họa & Thi thử (8 bộ)
 
