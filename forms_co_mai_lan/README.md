@@ -9,6 +9,9 @@ Thư mục này lưu giữ nguyên văn câu hỏi (dạng Markdown, không kèm
 1. **Mini test Chương 1 — Điện trường tĩnh**
    - Bản lưu Markdown: [chuong1_dien_truong_tinh.md](mini_test_theo_chuong/chuong1_dien_truong_tinh.md)
    - Đề tương tác: [tt_vldc2_minitest_c1.html](../tt_vldc2_minitest_c1.html) (10 câu TN · 10đ · 15 phút)
+2. **Chương 9 — Sóng điện từ (Kiểm tra kiến thức cơ bản)**
+   - Bản lưu Markdown: [chuong9_song_dien_tu.md](mini_test_theo_chuong/chuong9_song_dien_tu.md)
+   - Đề tương tác: [tt_vldc2_chuong9_song_dien_tu.html](../tt_vldc2_chuong9_song_dien_tu.html) (15 câu TN · 15đ · 10 phút)
 
 ## 2. Ôn tập tổng hợp (`on_tap_tong_hop/`)
 
