@@ -1,10 +1,9 @@
-# Lanmt_Chuong4.Tu Truong_4.6-4.8
+# VLĐC2 — Chương 4 (4.6–4.8): Từ trường
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUMEs2TjdVRkxZUVJXUFcxSjRaOU5TSjI4NS4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:46 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 4 mục 4.6–4.8, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 4 mục 4.6–4.8, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có.
 
 ---
@@ -27,7 +26,7 @@
 
 ## Câu 3 *(1 điểm — Trắc nghiệm chọn 1)*
 
-3. Biểu thức lực Ampe tác dụng lên dòng điện thẳng I có chiều dài l đặt trong từ trường đều B với $\theta$ là góc hợp bởi vector vector cảm ứng từ và dòng điện: *(giữ nguyên cụm "vector vector" từ form gốc)*
+3. Biểu thức lực Ampe tác dụng lên dòng điện thẳng I có chiều dài l đặt trong từ trường đều B với $\theta$ là góc hợp bởi vector vector cảm ứng từ và dòng điện: *(giữ nguyên cụm "vector vector" từ đề gốc)*
 
 - **A.** $F = I B$
 - **B.** $F = I\cdot l\cdot B\cdot \sin\theta$
@@ -40,8 +39,8 @@
 4. Trong quỹ đạo xoắn ốc, bước xoắn h được xác định bởi công thức nào dưới đây, biết $v_\perp$ là một thành phần của vận tốc có phương vuông góc với phương của vector cảm ứng từ, $v_\parallel$ là một thành phần của vận tốc cùng phương với phương của vector cảm ứng từ
 
 - **A.** $h = v_\perp \cdot T$
-- **B.** $h = v_\parallel \cdot T$ *(trên form gốc gõ thừa tiền tố "B. ")*
-- **C.** $h = v \cdot T$ *(trên form gốc gõ thừa tiền tố "C. ")*
+- **B.** $h = v_\parallel \cdot T$ *(trên đề gốc gõ thừa tiền tố "B. ")*
+- **C.** $h = v \cdot T$ *(trên đề gốc gõ thừa tiền tố "C. ")*
 
 ---
 
@@ -110,8 +109,8 @@
 11. Biểu thức lực tương tác từ trên 1 mét chiều dài giữa hai dòng điện thẳng $I_1, I_2$ song song dài vô hạn, cách nhau khoảng cách d, đặt trong chân không là:
 
 - **A.** $F = \mu_0\cdot I_1\cdot I_2 / (2\pi d)$
-- **B.** $F = \mu_0\cdot I_1\cdot I_2\cdot l / (2\pi d)$ *(trên form gốc gõ thừa tiền tố "B. ")*
-- **C.** $F = \mu_0\cdot I_1\cdot I_2\cdot l / (4\pi d)$ *(trên form gốc gõ thừa tiền tố "C. ")*
+- **B.** $F = \mu_0\cdot I_1\cdot I_2\cdot l / (2\pi d)$ *(trên đề gốc gõ thừa tiền tố "B. ")*
+- **C.** $F = \mu_0\cdot I_1\cdot I_2\cdot l / (4\pi d)$ *(trên đề gốc gõ thừa tiền tố "C. ")*
 
 ---
 

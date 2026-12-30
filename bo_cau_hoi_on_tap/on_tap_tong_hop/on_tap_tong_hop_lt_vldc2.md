@@ -1,10 +1,9 @@
-# Ôn tập tổng hợp LT VLĐC2_Cô Mai Lan
+# VLĐC2 — Ôn tập tổng hợp Lý thuyết
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUNFhGTVk0NDFTNzBVT1FETFlTVkZNNFRJTC4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 18:10 trên bộ đếm giờ 20 phút)
-- **Mô tả trên form:** Kiểm tra tổng hợp kiến thức cơ bản VLĐC2-PH1120 dưới hình thức trắc nghiệm 35 câu trong thời gian 40 phút. *(Lưu ý: bộ đếm thực tế của Microsoft Forms là 20 phút)*
-- **Tổng số câu trên form:** 38 mục (3 mục thông tin sinh viên + 33 câu trắc nghiệm lý thuyết + 2 câu tính toán điền số, mỗi câu lý thuyết/tính toán 1 điểm = 35 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra tổng hợp kiến thức cơ bản VLĐC2-PH1120 dưới hình thức trắc nghiệm 35 câu trong thời gian 40 phút. *(Lưu ý: bộ đếm thực tế của đề gốc là 20 phút)*
+- **Tổng số câu:** 38 mục (3 mục thông tin sinh viên + 33 câu trắc nghiệm lý thuyết + 2 câu tính toán điền số, mỗi câu lý thuyết/tính toán 1 điểm = 35 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Có ảnh công thức/đề bài ở các câu 9, 19, 23, 25, 29, 37, 38 (đã chép nguyên văn sang LaTeX).
 
 ---

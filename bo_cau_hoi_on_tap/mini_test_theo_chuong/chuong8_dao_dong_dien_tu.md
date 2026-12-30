@@ -1,10 +1,9 @@
-# Lanmt_Chuong8.Dao dong dien tu
+# VLĐC2 — Chương 8: Dao động điện từ
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUN1dJODA1QllSV1I2R0RKRTZKNlUzS0tWMy4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:42 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 8, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 8, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Có ảnh công thức ở các câu 2, 7, 10, 11, 12, 14 (đã chép nguyên văn sang LaTeX).
 
 ---
@@ -74,7 +73,7 @@
 - (B) $W_d = \frac{q^2}{2C}$
 - (C) $W_d = \frac{Cu^2}{2}$
 
-*(Các lựa chọn trên form:)*
+*(Các lựa chọn đáp án:)*
 - **A.** A&C
 - **B.** B&C
 - **C.** C
@@ -120,7 +119,7 @@
 - (B) $q'' + \frac{q}{LC} = 0$
 - (C) $q'' + \omega_0^2 q = 0$
 
-*(Các lựa chọn trên form:)*
+*(Các lựa chọn đáp án:)*
 - **A.** A
 - **B.** B
 - **C.** C&B

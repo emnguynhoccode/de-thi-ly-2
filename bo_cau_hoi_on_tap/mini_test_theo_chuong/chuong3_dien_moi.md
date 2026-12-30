@@ -1,10 +1,9 @@
-# VLĐC2_Chương 3. Điện môi
+# VLĐC2 — Chương 3: Điện môi
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUQ0lGNDFLVElEME5KSVM4NjA1OFVURkRITS4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 04:40 trên bộ đếm giờ 5 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới hình thức trắc nghiệm. Tổng 10 câu trong thời gian 10 phút! *(Lưu ý: bộ đếm thực tế của Microsoft Forms là 5 phút)*
-- **Tổng số câu trên form:** 12 mục (2 mục thông tin sinh viên ở Câu 1 và Câu 4 + 10 câu trắc nghiệm lý thuyết Chương 3, mỗi câu 1 điểm = 10 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới hình thức trắc nghiệm. Tổng 10 câu trong thời gian 10 phút! *(Lưu ý: bộ đếm thực tế của đề gốc là 5 phút)*
+- **Tổng số câu:** 12 mục (2 mục thông tin sinh viên ở Câu 1 và Câu 4 + 10 câu trắc nghiệm lý thuyết Chương 3, mỗi câu 1 điểm = 10 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có (Câu 7 dùng công thức MathJax/MathML).
 
 ---

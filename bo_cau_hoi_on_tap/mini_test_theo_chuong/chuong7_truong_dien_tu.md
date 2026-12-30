@@ -1,10 +1,9 @@
-# Lanmt_Chuong7.Truong dien tu
+# VLĐC2 — Chương 7: Trường điện từ
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUOExPOTZDRjhOMVVSUFFPSExGTzNTQVc0UC4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:34 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 7, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 7, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Câu 6 có ảnh sơ đồ mạch điện xoay chiều nối tiếp gồm tụ điện $C$ (kèm mũi tên nét đứt $I_d$ chỉ vào khe giữa hai bản tụ), điện trở $R$, bóng đèn, khóa $K$ đóng và nguồn xoay chiều `~`.
 
 ---
@@ -41,7 +40,7 @@
 
 - **A.** Các điện tích đứng yên
 - **B.** Từ trường biến thiên theo thời gian
-- **C.** Dòng điện không đổ *(nguyên văn trên form gốc)*
+- **C.** Dòng điện không đổ *(nguyên văn trên đề gốc)*
 
 ---
 

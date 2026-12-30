@@ -1,6 +1,6 @@
-# Kho lưu câu hỏi Microsoft Forms — Cô Mai Lan (VLĐC2)
+# Kho câu hỏi ôn tập theo chương — VLĐC II
 
-Thư mục này lưu giữ nguyên văn câu hỏi (dạng Markdown, không kèm đáp án) được trích từ các biểu mẫu Microsoft Forms của cô Mai Lan, tách riêng theo từng mục để dễ tra cứu và bổ sung thêm các link mới.
+Bộ câu hỏi ôn tập kiến thức cơ bản theo từng chương và tổng hợp lý thuyết VLĐC II, lưu dạng Markdown không kèm đáp án, tách riêng theo từng mục để dễ tra cứu và bổ sung thêm.
 
 > Quay lại [trang chủ kho đề](../README.md) · [Mở giao diện làm bài (GitHub Pages)](https://emnguynhoccode.github.io/de-thi-ly-2/)
 

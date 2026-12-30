@@ -1,10 +1,9 @@
-# Lanmt_Chuong9.Song dien tu
+# VLĐC2 — Chương 9: Sóng điện từ
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUOU5RTE5CSThOWE1OU0ZDWDBLTEE3NjJHNC4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:28 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 9, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 9, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Có ảnh công thức ở các câu 4, 7, 8, 12 (đã chép nguyên văn sang LaTeX).
 
 ---

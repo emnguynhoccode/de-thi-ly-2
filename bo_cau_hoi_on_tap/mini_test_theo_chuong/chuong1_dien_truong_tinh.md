@@ -1,10 +1,9 @@
-# VLĐC2- cô Mai Lan - mini test_chương 1.Điện trường tĩnh
+# VLĐC2 — Mini test Chương 1: Điện trường tĩnh
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUNzI2Q0MxREVYNVFGSzhHVkg2TUxBVDFSTi4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 07:11 trên bộ đếm giờ 8 phút)
-- **Mô tả trên form:** Đề gồm câu hỏi trắc nghiệm liên quan BT tính toán 10 câu trong thời gian 15 phút. *(Lưu ý: bộ đếm thực tế của Microsoft Forms là 8 phút)*
-- **Tổng số câu trên form:** 13 mục (3 mục thông tin sinh viên + 10 câu trắc nghiệm tính toán, mỗi câu 1 điểm = 10 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Đề gồm câu hỏi trắc nghiệm liên quan BT tính toán 10 câu trong thời gian 15 phút.
+- **Tổng số câu:** 13 mục (3 mục thông tin sinh viên + 10 câu trắc nghiệm tính toán, mỗi câu 1 điểm = 10 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có (toàn bộ công thức dùng MathJax/MathML).
 
 ---

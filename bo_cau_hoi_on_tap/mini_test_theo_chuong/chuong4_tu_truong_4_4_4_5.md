@@ -1,10 +1,9 @@
-# Lanmt_Chuong4.Tu Truong_4.4-4.5
+# VLĐC2 — Chương 4 (4.4–4.5): Từ trường
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUMTk0UVkwUFdTWkI5MDlaVlpZUkRNV0laNC4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:47 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 17 mục (2 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 4 mục 4.4–4.5, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 17 mục (2 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 4 mục 4.4–4.5, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có.
 
 ---

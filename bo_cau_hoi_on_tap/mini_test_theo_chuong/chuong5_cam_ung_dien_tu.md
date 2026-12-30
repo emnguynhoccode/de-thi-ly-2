@@ -1,10 +1,9 @@
-# Lanmt_Chuong5.Cam ung dien tu
+# VLĐC2 — Chương 5: Cảm ứng điện từ
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStURFlHWEJXSTFFVlZKUjc2NDJJMDk1N0ZJTi4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 09:53 trên bộ đếm giờ 10 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
-- **Tổng số câu trên form:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 5, mỗi câu 1 điểm = 15 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới dạng câu hỏi trắc nghiệm 15 câu, thời gian 10 phút.
+- **Tổng số câu:** 16 mục (1 mục thông tin sinh viên + 15 câu trắc nghiệm lý thuyết Chương 5, mỗi câu 1 điểm = 15 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có.
 
 ---
@@ -40,7 +39,7 @@
 4. Biểu thức độ tự cảm của ống dây dài là:
 
 - **A.** $L = \mu\mu_0\cdot n^2\cdot S / l$
-- **B.** $L = B\cdot S\cdot I$ *(trên form gốc gõ thừa tiền tố "B. ")*
+- **B.** $L = B\cdot S\cdot I$ *(trên đề gốc gõ thừa tiền tố "B. ")*
 - **C.** $L = \Phi/I^2$
 
 ---
@@ -87,7 +86,7 @@
 
 ## Câu 9 *(1 điểm — Bắt buộc — Trắc nghiệm chọn 1)*
 
-9. Từ trường trong ống dây dài dài l gồm n vòng dây có dòng điện I chạy qua được xác định bởi: *(giữ nguyên cụm "dài dài l" từ form gốc)*
+9. Từ trường trong ống dây dài dài l gồm n vòng dây có dòng điện I chạy qua được xác định bởi: *(giữ nguyên cụm "dài dài l" từ đề gốc)*
 
 - **A.** $B = \mu\mu_0\cdot n\cdot I / l$
 - **B.** $B = \Phi/S$
@@ -127,7 +126,7 @@
 
 ## Câu 13 *(1 điểm — Bắt buộc — Trắc nghiệm chọn 1)*
 
-13. Công thức mật độ năng lượng từ trường là: *(trên form gốc dùng ký hiệu `ω`)*
+13. Công thức mật độ năng lượng từ trường là: *(trên đề gốc dùng ký hiệu `ω`)*
 
 - **A.** $\omega = 0{,}5\cdot B^2/(\mu\mu_0)$
 - **B.** $\omega = B\cdot l\cdot v$

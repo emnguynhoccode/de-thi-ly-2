@@ -1,10 +1,9 @@
-# VLĐC2_Chương 2.Vật dẫn
+# VLĐC2 — Chương 2: Vật dẫn
 
-- **Link gốc:** https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_Mah6hZD0XPJHph3vYv2idStUQUlMSklPMVZJRFFQODBVNEZES1lWS1hZVy4u
-- **Thời gian lưu:** 2026-12-30 (lúc còn khoảng 04:38 trên bộ đếm giờ 5 phút)
-- **Mô tả trên form:** Kiểm tra kiến thức cơ bản trên lớp dưới hình thức trắc nghiệm. Tổng 10 câu trong thời gian 10 phút! *(Lưu ý: bộ đếm thực tế của Microsoft Forms là 5 phút)*
-- **Tổng số câu trên form:** 12 mục (10 câu trắc nghiệm lý thuyết Chương 2 ở Câu 1–10 — trong đó Câu 10 là câu chọn nhiều đáp án — và 2 mục thông tin sinh viên ở Câu 11–12, mỗi câu trắc nghiệm 1 điểm = 10 điểm)
-- **Trạng thái:** Form 1 trang (chỉ lưu câu hỏi, **chưa điền đáp án và chưa ấn Submit**)
+- **Thời gian lưu:** 2026-12-30
+- **Mô tả đề:** Kiểm tra kiến thức cơ bản trên lớp dưới hình thức trắc nghiệm. Tổng 10 câu trong thời gian 10 phút! *(Lưu ý: bộ đếm thực tế của đề gốc là 5 phút)*
+- **Tổng số câu:** 12 mục (10 câu trắc nghiệm lý thuyết Chương 2 ở Câu 1–10 — trong đó Câu 10 là câu chọn nhiều đáp án — và 2 mục thông tin sinh viên ở Câu 11–12, mỗi câu trắc nghiệm 1 điểm = 10 điểm)
+- **Trạng thái:** Bản lưu câu hỏi dạng Markdown (không kèm đáp án).
 - **Hình ảnh nhúng trong câu hỏi/đáp án:** Không có (Câu 5–9 dùng công thức MathJax/MathML).
 
 ---
