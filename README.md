@@ -4,7 +4,7 @@
 
 Triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
-Tổng cộng: **39 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
+Tổng cộng: **40 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
 
 ## 1. Đề thi thật HUST (14 bộ)
 
@@ -23,7 +23,7 @@ Tổng cộng: **39 bộ đề tương tác** (trắc nghiệm tự chấm + nú
 13. **2022.1 — Mã đề 012** (`de_20221_ma012.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 14. **2022.1 — Mã đề 011** (`de_20221_ma011.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 
-## 2. Ôn tập & Mini test theo chương (10 bộ)
+## 2. Ôn tập & Mini test theo chương (11 bộ)
 
 Xem thêm: [Thư mục lưu file câu hỏi gốc theo mục](bo_cau_hoi_on_tap/README.md)
 
@@ -37,6 +37,7 @@ Xem thêm: [Thư mục lưu file câu hỏi gốc theo mục](bo_cau_hoi_on_tap/
 8. **Chương 8 — Dao động điện từ** (`tt_vldc2_chuong8_dao_dong_dien_tu.html`) — 15 câu TN (15đ) · Chương 8 · 10 phút · [Bản lưu Markdown](bo_cau_hoi_on_tap/mini_test_theo_chuong/chuong8_dao_dong_dien_tu.md)
 9. **Chương 9 — Sóng điện từ** (`tt_vldc2_chuong9_song_dien_tu.html`) — 15 câu TN (15đ) · Chương 9 · 10 phút · [Bản lưu Markdown](bo_cau_hoi_on_tap/mini_test_theo_chuong/chuong9_song_dien_tu.md)
 10. **Ôn tập tổng hợp Lý thuyết VLĐC2** (`tt_vldc2_ontap_tonghop_lt.html`) — 33 câu TN + 2 điền số (35đ) · Tổng hợp LT Điện – Từ · 40 phút · [Bản lưu Markdown](bo_cau_hoi_on_tap/on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
+11. **Ôn tập Bài tập VLĐC2** (`tt_vldc2_ontap_bai_tap.html`) — 20 câu TN (20đ) · Tổng hợp Bài tập Điện – Từ · 40 phút · [Bản lưu Markdown](bo_cau_hoi_on_tap/on_tap_tong_hop/on_tap_bai_tap_vldc2.md)
 
 ## 3. Đề minh họa & Thi thử (8 bộ)
 

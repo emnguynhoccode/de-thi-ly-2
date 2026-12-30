@@ -39,3 +39,6 @@ Bộ câu hỏi ôn tập kiến thức cơ bản theo từng chương và tổn
 1. **Ôn tập tổng hợp Lý thuyết VLĐC2 (PH1120)**
    - Bản lưu Markdown: [on_tap_tong_hop_lt_vldc2.md](on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
    - Đề tương tác: [tt_vldc2_ontap_tonghop_lt.html](../tt_vldc2_ontap_tonghop_lt.html) (33 câu TN + 2 điền số · 35đ · 40 phút)
+2. **Ôn tập Bài tập VLĐC2 (Điện – Từ)**
+   - Bản lưu Markdown: [on_tap_bai_tap_vldc2.md](on_tap_tong_hop/on_tap_bai_tap_vldc2.md)
+   - Đề tương tác: [tt_vldc2_ontap_bai_tap.html](../tt_vldc2_ontap_bai_tap.html) (20 câu TN · 20đ · 40 phút)
