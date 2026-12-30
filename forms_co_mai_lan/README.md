@@ -1,0 +1,17 @@
+# Kho lưu câu hỏi Microsoft Forms — Cô Mai Lan (VLĐC2)
+
+Thư mục này lưu giữ nguyên văn câu hỏi (dạng Markdown, không kèm đáp án) được trích từ các biểu mẫu Microsoft Forms của cô Mai Lan, tách riêng theo từng mục để dễ tra cứu và bổ sung thêm các link mới.
+
+> Quay lại [trang chủ kho đề](../README.md) · [Mở giao diện làm bài (GitHub Pages)](https://emnguynhoccode.github.io/de-thi-ly-2/)
+
+## 1. Mini test theo chương (`mini_test_theo_chuong/`)
+
+1. **Mini test Chương 1 — Điện trường tĩnh**
+   - Bản lưu Markdown: [chuong1_dien_truong_tinh.md](mini_test_theo_chuong/chuong1_dien_truong_tinh.md)
+   - Đề tương tác: [tt_vldc2_minitest_c1.html](../tt_vldc2_minitest_c1.html) (10 câu TN · 10đ · 15 phút)
+
+## 2. Ôn tập tổng hợp (`on_tap_tong_hop/`)
+
+1. **Ôn tập tổng hợp Lý thuyết VLĐC2 (PH1120)**
+   - Bản lưu Markdown: [on_tap_tong_hop_lt_vldc2.md](on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
+   - Đề tương tác: [tt_vldc2_ontap_tonghop_lt.html](../tt_vldc2_ontap_tonghop_lt.html) (33 câu TN + 2 điền số · 35đ · 40 phút)

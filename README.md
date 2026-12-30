@@ -23,25 +23,30 @@ Tổng cộng: **31 bộ đề tương tác** (trắc nghiệm tự chấm + nú
 13. **2022.1 — Mã đề 012** (`de_20221_ma012.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 14. **2022.1 — Mã đề 011** (`de_20221_ma011.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
 
-## 2. Đề minh họa & Thi thử (10 bộ)
+## 2. Ôn tập & Mini test — Cô Mai Lan (2 bộ)
 
-1. **Mini test Chương 1 — Điện trường tĩnh (Cô Mai Lan)** (`tt_vldc2_minitest_c1.html`) — 10 câu TN (10đ) · Chương 1 · 15 phút
-2. **Ôn tập tổng hợp Lý thuyết VLĐC2 (Cô Mai Lan)** (`tt_vldc2_ontap_tonghop_lt.html`) — 33 câu TN + 2 điền số (35đ) · Tổng hợp LT Điện – Từ · 40 phút
-3. **Minh họa Khoa — Vật lý đại cương II** (`tt_20251_mh_khoa_01.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
-4. **Thi thử LCH VLKT — Vật lý đại cương II** (`tt_20251_lch_vlkt.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
-5. **Thi thử CLB HTHT (Đề 1) — Vật lý đại cương II** (`tt_20251_clb_htht_de1.html`) — 15 câu TN (6đ) · 3 câu TL làm ra giấy · 90 phút
-6. **Thi thử CLB HTHT (Đề 2) — Vật lý đại cương II** (`tt_20251_clb_htht_de2.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
-7. **Đề thi cuối kỳ mẫu 1 — Vật lý đại cương II** (`tt_k65_de_mau.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
-8. **PH1120Q 2023.2 — Đề 2 (Ôn Thi EZ)** (`tt_20232_ph1120q_de2.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
-9. **PH1120Q 2023.2 — Đề 3 (Ôn Thi EZ)** (`tt_20232_ph1120q_de3.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
-10. **PH1121 2025 — Đề 7 (Ôn Thi EZ)** (`tt_2025_ph1121_de7.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+Xem thêm: [Thư mục lưu file câu hỏi gốc theo mục](forms_co_mai_lan/README.md)
 
-## 3. Ngân hàng trắc nghiệm tổng hợp (2 bộ)
+1. **Mini test Chương 1 — Điện trường tĩnh (Cô Mai Lan)** (`tt_vldc2_minitest_c1.html`) — 10 câu TN (10đ) · Chương 1 · 15 phút · [Bản lưu Markdown](forms_co_mai_lan/mini_test_theo_chuong/chuong1_dien_truong_tinh.md)
+2. **Ôn tập tổng hợp Lý thuyết VLĐC2 (Cô Mai Lan)** (`tt_vldc2_ontap_tonghop_lt.html`) — 33 câu TN + 2 điền số (35đ) · Tổng hợp LT Điện – Từ · 40 phút · [Bản lưu Markdown](forms_co_mai_lan/on_tap_tong_hop/on_tap_tong_hop_lt_vldc2.md)
+
+## 3. Đề minh họa & Thi thử (8 bộ)
+
+1. **Minh họa Khoa — Vật lý đại cương II** (`tt_20251_mh_khoa_01.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+2. **Thi thử LCH VLKT — Vật lý đại cương II** (`tt_20251_lch_vlkt.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
+3. **Thi thử CLB HTHT (Đề 1) — Vật lý đại cương II** (`tt_20251_clb_htht_de1.html`) — 15 câu TN (6đ) · 3 câu TL làm ra giấy · 90 phút
+4. **Thi thử CLB HTHT (Đề 2) — Vật lý đại cương II** (`tt_20251_clb_htht_de2.html`) — 15 câu TN (6đ) · 2 câu TL làm ra giấy (4đ) · 90 phút
+5. **Đề thi cuối kỳ mẫu 1 — Vật lý đại cương II** (`tt_k65_de_mau.html`) — 15 câu TN (5đ) · 4 câu TL làm ra giấy (5đ) · 90 phút
+6. **PH1120Q 2023.2 — Đề 2 (Ôn Thi EZ)** (`tt_20232_ph1120q_de2.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
+7. **PH1120Q 2023.2 — Đề 3 (Ôn Thi EZ)** (`tt_20232_ph1120q_de3.html`) — 16 câu TN (4đ) · 3 câu TL làm ra giấy (6đ) · 90 phút
+8. **PH1121 2025 — Đề 7 (Ôn Thi EZ)** (`tt_2025_ph1121_de7.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
+
+## 4. Ngân hàng trắc nghiệm tổng hợp (2 bộ)
 
 1. **Tổng hợp 158 câu trắc nghiệm toàn diện** (`nh_tonghop_158cau.html`) — 158 câu TN (10đ) · Không có tự luận · 180 phút
 2. **Tổng hợp 72 câu trắc nghiệm (3TC)** (`nh_20221_72cau.html`) — 72 câu TN (10đ) · Không có tự luận · 120 phút
 
-## 4. Bộ đề Tự luận & Đề cương (chỉ đề bài) (5 bộ)
+## 5. Bộ đề Tự luận & Đề cương (chỉ đề bài) (5 bộ)
 
 1. **Tự luận PH1122 · 2025.1 (Mã 45–48)** (`tl_20251_ph1122_ma45_48.html`) — 8 câu TL · 4 mã đề (45–48) · 90 phút
 2. **Tự luận PH1122 · 2022.1** (`tl_20221_ph1122.html`) — 24 câu TL · 6 đề (001–006) · 5đ/đề
