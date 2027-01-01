@@ -11,7 +11,7 @@ Tổng cộng: **41 bộ đề tương tác** (trắc nghiệm tự chấm + nú
 1. **PH1120 · 2025.1 · Mã 25 — Vật lý đại cương II** (`de_20251_ma25.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
 2. **PH1120 · 2025.1 · Mã 26 — Vật lý đại cương II** (`de_20251_ma26.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
 3. **PH1120 · 2025.1 · Ca khác Đề 1 — Vật lý đại cương II** (`de_20251_ca2_de1.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
-4. **PH1120 · 2025.1 · Ca khác Đề 2 — Vật lý đại cương II** (`de_20251_ca2_de2.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
+4. **PH1120 · 2025.1 · Mã 23 — Vật lý đại cương II** (`de_20251_ca2_de2.html`) — 15 câu TN (6đ) · 2 câu TL (4đ) · 90 phút
 5. **PH1121 · 2025.1 · Đề 5 — Vật lý đại cương II** (`de_20251_ph1121_de5.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
 6. **PH1121 · 2025.1 · Đề 6 — Vật lý đại cương II** (`de_20251_ph1121_de6.html`) — 15 câu TN · 2 câu TL làm ra giấy · 90 phút
 7. **2024.1 — Mã đề 02 (11206)** (`de_20241_11206.html`) — 15 câu TN (6đ) · Tự luận làm ra giấy (4đ) · 90 phút
