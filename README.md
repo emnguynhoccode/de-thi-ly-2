@@ -4,7 +4,7 @@
 
 Triển khai trên **GitHub Pages**: https://emnguynhoccode.github.io/de-thi-ly-2/
 
-Tổng cộng: **41 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; tự luận chỉ hiện đề bài để làm ra giấy).
+Tổng cộng: **41 bộ đề tương tác** (trắc nghiệm tự chấm + nút hiện lời giải + giải thích phương án sai cho câu lý thuyết; toàn bộ **28 bộ đề có tự luận** / 175 câu đều kèm đáp án hoặc hướng dẫn giải ẩn theo từng câu để đối chiếu sau khi làm ra giấy).
 
 ## 1. Đề thi thật HUST (14 bộ)
 
@@ -56,7 +56,7 @@ Xem thêm: [Thư mục lưu file câu hỏi gốc theo mục](bo_cau_hoi_on_tap/
 1. **Tổng hợp 158 câu trắc nghiệm toàn diện** (`nh_tonghop_158cau.html`) — 158 câu TN (10đ) · Không có tự luận · 180 phút
 2. **Tổng hợp 72 câu trắc nghiệm (3TC)** (`nh_20221_72cau.html`) — 72 câu TN (10đ) · Không có tự luận · 120 phút
 
-## 5. Bộ đề Tự luận & Đề cương (chỉ đề bài) (5 bộ)
+## 5. Bộ đề Tự luận & Đề cương (có đáp án ẩn) (5 bộ)
 
 1. **Tự luận PH1122 · 2025.1 (Mã 45–48)** (`tl_20251_ph1122_ma45_48.html`) — 8 câu TL · 4 mã đề (45–48) · 90 phút
 2. **Tự luận PH1122 · 2022.1** (`tl_20221_ph1122.html`) — 24 câu TL · 6 đề (001–006) · 5đ/đề

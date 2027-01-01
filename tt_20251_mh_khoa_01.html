@@ -628,6 +628,115 @@
       .layout { grid-template-columns: 1fr; max-width: 100%; padding: 0; }
       .q-card, .essay-card, .exam-banner { box-shadow: none; break-inside: avoid; }
     }
+  
+    /* === Essay collapsible solutions === */
+    .essay-header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-toggle-all-essay {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-toggle-all-essay:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .essay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .essay-solution-panel {
+      margin-top: 12px;
+    }
+    .essay-solution-body {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .essay-solution-body p { margin: 0 0 10px; }
+    .essay-solution-body p:last-child { margin-bottom: 0; }
+    .essay-solution-body h4 {
+      margin: 14px 0 6px;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .essay-solution-body h4 { color: #93c5fd; }
+    .essay-solution-body ul,
+    .essay-solution-body ol {
+      margin: 6px 0 10px;
+      padding-left: 22px;
+    }
+    .essay-solution-body li { margin-bottom: 5px; }
+    .essay-solution-body .sol-math-block {
+      margin: 10px 0;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .essay-solution-body .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+    .essay-solution-body .sol-hr {
+      border: 0;
+      border-top: 1px dashed var(--border-strong);
+      margin: 14px 0;
+    }
+    .essay-solution-body .sol-table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .essay-solution-body .sol-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .essay-solution-body .sol-table th,
+    .essay-solution-body .sol-table td {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .essay-solution-body .sol-table th {
+      background: var(--surface-muted);
+      font-weight: 700;
+    }
+    .essay-sol-figure {
+      margin: 12px auto;
+      text-align: center;
+    }
+    .essay-sol-figure img {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+    .essay-sol-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -680,7 +789,7 @@
             <h2 id="part-2-title"></h2>
             <p class="section-desc" id="part-2-desc"></p>
           </div>
-          <span class="mode-badge">Chế độ làm ra giấy — chỉ hiển thị đề bài</span>
+          <div class="essay-header-tools"><span class="mode-badge">Tự làm ra giấy · Có đáp án ẩn</span><button type="button" class="btn-toggle-all-essay" id="toggle-all-essay-btn">▸ Hiện tất cả đáp án</button></div>
         </div>
         <div id="essay-container" style="display:flex;flex-direction:column;gap:16px;"></div>
       </div>
@@ -723,7 +832,7 @@
     <img id="lightbox-img" src="" alt="Phóng to hình minh họa">
   </div>
 
-  <script type="application/json" id="exam-data">{"meta": {"shortTitle": "Minh họa Khoa · 2025.1 · Mã 01", "institution": "ĐẠI HỌC BÁCH KHOA HÀ NỘI – KHOA VẬT LÝ KỸ THUẬT", "title": "ĐỀ MINH HỌA KIỂM TRA KẾT THÚC HỌC PHẦN (PH1120) – 2025.1", "code": "Mã đề: 01", "durationMinutes": 90, "mcqPoints": 6, "essayPoints": 4, "storageKey": "vldc2_tt_20251_mh01_v1", "mcqInstruction": "Sinh viên trả lời từ câu 1 đến câu 15. Mỗi câu hỏi sinh viên chỉ chọn một phương án đúng.", "essaySectionTitle": "PHẦN II — Tự luận (4 điểm)", "essayInstruction": "Sinh viên làm bài ra giấy. Cho biết: π = 3,14; g = 9,81 m/s²; ε₀ = 8,86·10⁻¹² C²/(N·m²); μ₀ = 4π·10⁻⁷ H/m; e = 1,60·10⁻¹⁹ C; mₑ = 9,1·10⁻³¹ kg.", "cardCode": "Minh họa · 2025.1 · Mã 01", "cardTitle": "Minh họa Khoa — Vật lý đại cương II", "cardSubtitle": "Kỳ 2025.1 · Mã đề 01 (15 câu trắc nghiệm + 2 câu tự luận)", "cardTags": ["15 câu TN", "2 câu TL làm ra giấy", "90 phút"]}, "contexts": {"ctx_11_12": {"title": "Dùng thông tin sau để trả lời Câu 11 và Câu 12:", "body": "Hai điện tích điểm $q_1 = +9\\ \\mu\\mathrm{C}$ và $q_2 = -4\\ \\mu\\mathrm{C}$ được đặt cố định tại hai điểm $A$ và $B$ cách nhau $20\\ \\mathrm{cm}$ trong không khí. Gọi $M$ là trung điểm của đoạn thẳng $AB$. Cho hằng số điện $k = 9 \\cdot 10^9\\ \\mathrm{N\\cdot m^2/C^2}$.", "image": null}, "ctx_13_15": {"title": "Dùng thông tin sau để trả lời Câu 13, Câu 14 và Câu 15:", "body": "Một thanh kim loại mảnh $MN$ có chiều dài $l = 20\\ \\mathrm{cm}$ chuyển động tịnh tiến với vận tốc không đổi $v = 10\\ \\mathrm{m/s}$ trên hai thanh ray dẫn điện đặt nằm ngang song song. Hệ thống đặt trong từ trường đều $B = 0,5\\ \\mathrm{T}$ vuông góc với mặt phẳng chứa ray và thanh. Hai đầu ray nối với điện trở $R = 2\\ \\Omega$. Bỏ qua điện trở của thanh và ray.", "image": null}}, "questions": [{"id": 1, "isCalculation": false, "contextId": null, "prompt": "Một điện tích điểm dương $Q$ đứng yên trong chân không. Véctơ cường độ điện trường tại điểm $M$ cách $Q$ một khoảng $r$ có chiều", "options": [{"key": "A", "text": "hướng về phía điện tích $Q$."}, {"key": "B", "text": "hướng ra xa điện tích $Q$."}, {"key": "C", "text": "vuông góc với đường nối điện tích $Q$ và điểm $M$."}, {"key": "D", "text": "phụ thuộc vào độ lớn của điện tích thử đặt tại $M$."}], "correct": "B", "solution": "Theo định luật Coulomb, véctơ cường độ điện trường do điện tích điểm $Q$ gây ra tại $M$ là $$\\vec{E} = \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\frac{\\vec{r}}{r}$$ Với $Q > 0$, véctơ $\\vec{E}$ cùng chiều với $\\vec{r}$, tức là **hướng ra xa điện tích $Q$**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Hướng về phía điện tích $Q$ là chiều của điện trường gây bởi điện tích điểm **âm** ($Q < 0$), không phải dương."}, {"key": "C", "badge": "Sai", "text": "Điện trường tĩnh của điện tích điểm có tính đối xứng xuyên tâm nên luôn nằm dọc theo đường nối $Q$ và $M$, không vuông góc với nó."}, {"key": "D", "badge": "Sai", "text": "Cường độ điện trường $\\vec{E}$ là đặc trưng của bản thân trường do $Q$ tạo ra, hoàn toàn **không phụ thuộc** vào điện tích thử đặt tại $M$."}], "note": null}, {"id": 2, "isCalculation": false, "contextId": null, "prompt": "Khi đặt một chất điện môi có hằng số điện môi $\\varepsilon$ vào trong một tụ điện phẳng đang được tích điện và ngắt khỏi nguồn, hiệu điện thế giữa hai bản tụ sẽ", "options": [{"key": "A", "text": "tăng lên $\\varepsilon$ lần."}, {"key": "B", "text": "không thay đổi."}, {"key": "C", "text": "giảm đi $\\varepsilon$ lần."}, {"key": "D", "text": "tăng lên $2\\varepsilon$ lần."}], "correct": "C", "solution": "Khi lấp đầy chất điện môi có hằng số $\\varepsilon > 1$, điện dung tụ tăng lên $\\varepsilon$ lần: $C = \\varepsilon C_0$. Do tụ đã **ngắt khỏi nguồn**, điện tích $Q$ trên các bản được bảo toàn nên $$U = \\frac{Q}{C} = \\frac{Q}{\\varepsilon C_0} = \\frac{U_0}{\\varepsilon}$$ Hiệu điện thế giữa hai bản tụ **giảm đi $\\varepsilon$ lần**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Nhầm lẫn tỉ lệ thuận với $\\varepsilon$ (điện dung tăng $\\varepsilon$ lần nhưng $U = Q/C$ tỉ lệ nghịch với $C$)."}, {"key": "B", "badge": "Sai", "text": "Hiệu điện thế chỉ không đổi khi tụ **vẫn đang nối với nguồn** áp cố định; ở đây tụ đã ngắt khỏi nguồn."}, {"key": "D", "badge": "Sai", "text": "Không có hệ số $2$ trong quan hệ $C = \\varepsilon C_0$, và xu hướng biến thiên là giảm chứ không tăng."}], "note": null}, {"id": 3, "isCalculation": false, "contextId": null, "prompt": "Lực Lorentz tác dụng lên một hạt điện tích $q$ chuyển động với vận tốc $\\vec{v}$ trong từ trường $\\vec{B}$ có đặc điểm nào sau đây?", "options": [{"key": "A", "text": "Luôn sinh công dương làm tăng động năng của hạt."}, {"key": "B", "text": "Luôn sinh công âm làm giảm động năng của hạt."}, {"key": "C", "text": "Có phương trùng với phương của vận tốc $\\vec{v}$."}, {"key": "D", "text": "Không sinh công vì luôn vuông góc với vận tốc $\\vec{v}$."}], "correct": "D", "solution": "Lực Lorentz $\\vec{F}_L = q(\\vec{v} \\times \\vec{B})$ luôn vuông góc với cả $\\vec{v}$ và $\\vec{B}$. Do đó công suất tức thời $$P = \\vec{F}_L \\cdot \\vec{v} = 0$$ nên lực Lorentz **không sinh công** (chỉ làm đổi hướng vận tốc, không làm đổi độ lớn vận tốc và động năng).", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Vì $\\vec{F}_L \\perp \\vec{v}$, lực Lorentz không bao giờ sinh công dương và không làm tăng động năng của hạt."}, {"key": "B", "badge": "Sai", "text": "Tương tự, lực Lorentz không sinh công âm nên không làm giảm động năng của hạt."}, {"key": "C", "badge": "Sai", "text": "Theo tính chất tích có hướng $\\vec{v} \\times \\vec{B}$, véctơ lực $\\vec{F}_L$ luôn **vuông góc** với $\\vec{v}$, không bao giờ cùng phương với $\\vec{v}$."}], "note": null}, {"id": 4, "isCalculation": false, "contextId": null, "prompt": "Định luật Ampere về lưu số của véctơ cường độ từ trường $\\vec{H}$ dọc theo một đường cong kín $(C)$ bất kỳ bao quanh các dòng điện dẫn được phát biểu bằng biểu thức", "options": [{"key": "A", "text": "$\\displaystyle\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\sum I_i$."}, {"key": "B", "text": "$\\displaystyle\\oint_{(C)} \\vec{B} \\cdot \\mathrm{d}\\vec{l} = 0$."}, {"key": "C", "text": "$\\displaystyle\\oint_{(C)} \\vec{E} \\cdot \\mathrm{d}\\vec{l} = -\\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$."}, {"key": "D", "text": "$\\displaystyle\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\mu_0 \\sum I_i$."}], "correct": "A", "solution": "Theo định luật dòng điện toàn phần (Ampere), lưu số của véctơ cường độ từ trường $\\vec{H}$ dọc theo một đường cong kín $(C)$ bất kỳ bằng tổng đại số các dòng điện dẫn xuyên qua mặt giới hạn bởi $(C)$: $$\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\sum I_i$$", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "B", "badge": "Sai", "text": "Lưu số của $\\vec{B}$ quanh đường cong kín bao quanh dòng điện khác $0$ (bằng $\\mu_0 \\sum I_i$ trong chân không). Biểu thức bằng $0$ là cho **từ thông** $\\oint \\vec{B}\\cdot \\mathrm{d}\\vec{S} = 0$ hoặc lưu số trường tĩnh điện $\\oint \\vec{E}\\cdot \\mathrm{d}\\vec{l} = 0$."}, {"key": "C", "badge": "Sai", "text": "Đây là **định luật Faraday (phương trình Maxwell–Faraday)** về điện trường xoáy sinh bởi từ trường biến thiên, không phải định luật Ampere."}, {"key": "D", "badge": "Sai", "text": "Thừa hệ số $\\mu_0$: hệ số $\\mu_0$ chỉ xuất hiện khi viết cho véctơ cảm ứng từ $\\vec{B}$ trong chân không ($\\oint \\vec{B}\\cdot \\mathrm{d}\\vec{l} = \\mu_0 \\sum I_i$), còn với $\\vec{H}$ thì không có $\\mu_0$."}], "note": null}, {"id": 5, "isCalculation": false, "contextId": null, "prompt": "Trong hệ phương trình Maxwell, phương trình nào mô tả sự sinh ra từ trường từ điện trường biến thiên (dòng điện dịch)?", "options": [{"key": "A", "text": "$\\operatorname{div}\\vec{D} = \\rho$."}, {"key": "B", "text": "$\\operatorname{div}\\vec{B} = 0$."}, {"key": "C", "text": "$\\operatorname{rot}\\vec{E} = -\\dfrac{\\partial \\vec{B}}{\\partial t}$."}, {"key": "D", "text": "$\\operatorname{rot}\\vec{H} = \\vec{j} + \\dfrac{\\partial \\vec{D}}{\\partial t}$."}], "correct": "D", "solution": "Phương trình **Maxwell–Ampere** dạng vi phân là $$\\operatorname{rot}\\vec{H} = \\vec{j} + \\frac{\\partial \\vec{D}}{\\partial t}$$ Trong đó $\\vec{j}$ là mật độ dòng điện dẫn và $\\vec{j}_{\\text{dịch}} = \\dfrac{\\partial \\vec{D}}{\\partial t}$ là mật độ dòng điện dịch (điện trường biến thiên) — nguồn sinh ra từ trường xoáy.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Gauss cho điện trường**, mô tả điện tích tự do là nguồn của trường tĩnh điện."}, {"key": "B", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Gauss cho từ trường**, khẳng định không tồn tại từ tích (đường sức từ luôn khép kín)."}, {"key": "C", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Faraday**, mô tả **từ trường biến thiên sinh ra điện trường xoáy**, ngược chiều với yêu cầu đề bài."}], "note": null}, {"id": 6, "isCalculation": true, "contextId": null, "prompt": "Hai điện tích điểm $q_1 = 4 \\cdot 10^{-6}\\ \\mathrm{C}$ và $q_2 = -4 \\cdot 10^{-6}\\ \\mathrm{C}$ đặt cách nhau một khoảng $r = 20\\ \\mathrm{cm}$ trong chân không. Lực tương tác tĩnh điện giữa chúng có độ lớn là (lấy $k = 9 \\cdot 10^9\\ \\mathrm{N\\cdot m^2/C^2}$)", "options": [{"key": "A", "text": "$0,36\\ \\mathrm{N}$."}, {"key": "B", "text": "$7,2\\ \\mathrm{N}$."}, {"key": "C", "text": "$3,6\\ \\mathrm{N}$."}, {"key": "D", "text": "$36\\ \\mathrm{N}$."}], "correct": "C", "solution": "Đổi $r = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Áp dụng định luật Coulomb: $$F = k\\frac{|q_1 q_2|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{|4 \\cdot 10^{-6} \\cdot (-4 \\cdot 10^{-6})|}{(0,2)^2} = \\frac{9 \\cdot 16 \\cdot 10^{-3}}{0,04} = 3,6\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 7, "isCalculation": true, "contextId": null, "prompt": "Một êlectron bay từ điểm $M$ đến điểm $N$ trong một điện trường, giữa hai điểm có hiệu điện thế $U_{MN} = 100\\ \\mathrm{V}$. Công mà lực điện trường thực hiện lên êlectron là (lấy $e = -1,6 \\cdot 10^{-19}\\ \\mathrm{C}$)", "options": [{"key": "A", "text": "$1,6 \\cdot 10^{-17}\\ \\mathrm{J}$."}, {"key": "B", "text": "$-1,6 \\cdot 10^{-17}\\ \\mathrm{J}$."}, {"key": "C", "text": "$1,6 \\cdot 10^{-19}\\ \\mathrm{J}$."}, {"key": "D", "text": "$-1,6 \\cdot 10^{-19}\\ \\mathrm{J}$."}], "correct": "B", "solution": "Công của lực tĩnh điện khi điện tích $q$ dịch chuyển từ $M$ đến $N$: $$A_{MN} = q U_{MN} = (-1,6 \\cdot 10^{-19}) \\cdot 100 = -1,6 \\cdot 10^{-17}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 8, "isCalculation": true, "contextId": null, "prompt": "Một tụ điện phẳng có điện dung $C = 10\\ \\mu\\mathrm{F}$ được tích điện đến hiệu điện thế $U = 20\\ \\mathrm{V}$. Năng lượng điện trường dự trữ trong tụ điện là", "options": [{"key": "A", "text": "$2,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "B", "text": "$4,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "C", "text": "$1,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "D", "text": "$2,0 \\cdot 10^{-4}\\ \\mathrm{J}$."}], "correct": "A", "solution": "Năng lượng điện trường dự trữ trong tụ điện: $$W = \\frac{1}{2} C U^2 = \\frac{1}{2} \\cdot (10 \\cdot 10^{-6}) \\cdot 20^2 = 2,0 \\cdot 10^{-3}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 9, "isCalculation": true, "contextId": null, "prompt": "Dòng điện thẳng dài vô hạn đặt trong không khí có cường độ $I = 10\\ \\mathrm{A}$. Cảm ứng từ tại điểm cách dây dẫn $10\\ \\mathrm{cm}$ có độ lớn là", "options": [{"key": "A", "text": "$1,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "B", "text": "$2,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "C", "text": "$4,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "D", "text": "$2,0 \\cdot 10^{-6}\\ \\mathrm{T}$."}], "correct": "B", "solution": "Đổi $r = 10\\ \\mathrm{cm} = 0,1\\ \\mathrm{m}$. Cảm ứng từ do dòng điện thẳng dài vô hạn gây ra trong không khí: $$B = \\frac{\\mu_0 I}{2\\pi r} = 2 \\cdot 10^{-7} \\cdot \\frac{10}{0,1} = 2,0 \\cdot 10^{-5}\\ \\mathrm{T}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 10, "isCalculation": true, "contextId": null, "prompt": "Một đoạn dây dẫn thẳng dài $L = 20\\ \\mathrm{cm}$ mang dòng điện $I = 5\\ \\mathrm{A}$ đặt trong từ trường đều $B = 0,1\\ \\mathrm{T}$. Biết dây dẫn vuông góc với các đường sức từ. Lực từ tác dụng lên đoạn dây là", "options": [{"key": "A", "text": "$0,01\\ \\mathrm{N}$."}, {"key": "B", "text": "$0,5\\ \\mathrm{N}$."}, {"key": "C", "text": "$0,1\\ \\mathrm{N}$."}, {"key": "D", "text": "$1,0\\ \\mathrm{N}$."}], "correct": "C", "solution": "Đổi $L = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Do dây dẫn vuông góc với đường sức từ ($\\alpha = 90^\\circ$): $$F = I L B \\sin 90^\\circ = 5 \\cdot 0,2 \\cdot 0,1 \\cdot 1 = 0,1\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 11, "isCalculation": true, "contextId": "ctx_11_12", "prompt": "Độ lớn cường độ điện trường tổng hợp tại điểm $M$ là", "options": [{"key": "A", "text": "$4,5 \\cdot 10^6\\ \\mathrm{V/m}$."}, {"key": "B", "text": "$1,17 \\cdot 10^7\\ \\mathrm{V/m}$."}, {"key": "C", "text": "$3,6 \\cdot 10^6\\ \\mathrm{V/m}$."}, {"key": "D", "text": "$1,17 \\cdot 10^5\\ \\mathrm{V/m}$."}], "correct": "B", "solution": "Ta có $r_1 = r_2 = \\dfrac{AB}{2} = 0,1\\ \\mathrm{m}$. Vì $q_1 > 0$ và $q_2 < 0$ nên tại trung điểm $M$, hai véctơ $\\vec{E}_1$ và $\\vec{E}_2$ cùng hướng từ $A$ sang $B$: $$E = E_1 + E_2 = k\\frac{|q_1| + |q_2|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{(9 + 4) \\cdot 10^{-6}}{(0,1)^2} = 1,17 \\cdot 10^7\\ \\mathrm{V/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 12, "isCalculation": true, "contextId": "ctx_11_12", "prompt": "Điện thế tổng hợp tại điểm $M$ (gốc điện thế ở vô cùng) là", "options": [{"key": "A", "text": "$1170\\ \\mathrm{kV}$."}, {"key": "B", "text": "$180\\ \\mathrm{kV}$."}, {"key": "C", "text": "$450\\ \\mathrm{kV}$."}, {"key": "D", "text": "$-450\\ \\mathrm{kV}$."}], "correct": "C", "solution": "Theo nguyên lý chồng chất điện thế (lấy dấu đại số của điện tích): $$V_M = k\\left(\\frac{q_1}{r_1} + \\frac{q_2}{r_2}\\right) = 9 \\cdot 10^9 \\cdot \\frac{(9 - 4) \\cdot 10^{-6}}{0,1} = 4,5 \\cdot 10^5\\ \\mathrm{V} = 450\\ \\mathrm{kV}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 13, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Suất điện động cảm ứng xuất hiện trong thanh $MN$ có độ lớn là", "options": [{"key": "A", "text": "$0,5\\ \\mathrm{V}$."}, {"key": "B", "text": "$1,0\\ \\mathrm{V}$."}, {"key": "C", "text": "$2,0\\ \\mathrm{V}$."}, {"key": "D", "text": "$5,0\\ \\mathrm{V}$."}], "correct": "B", "solution": "Đổi $l = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Vì $\\vec{v} \\perp \\vec{B}$ và thanh vuông góc với $\\vec{v}$: $$|\\mathcal{E}_c| = B l v = 0,5 \\cdot 0,2 \\cdot 10 = 1,0\\ \\mathrm{V}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 14, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Cường độ dòng điện cảm ứng chạy qua điện trở $R$ là", "options": [{"key": "A", "text": "$0,5\\ \\mathrm{A}$."}, {"key": "B", "text": "$1,0\\ \\mathrm{A}$."}, {"key": "C", "text": "$2,0\\ \\mathrm{A}$."}, {"key": "D", "text": "$0,25\\ \\mathrm{A}$."}], "correct": "A", "solution": "Bỏ qua điện trở của thanh và ray, theo định luật Ohm: $$I = \\frac{|\\mathcal{E}_c|}{R} = \\frac{1,0}{2} = 0,5\\ \\mathrm{A}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 15, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Để duy trì thanh chuyển động đều, cần tác dụng một lực kéo có độ lớn bằng lực từ cản trở chuyển động. Độ lớn lực này là", "options": [{"key": "A", "text": "$0,025\\ \\mathrm{N}$."}, {"key": "B", "text": "$0,1\\ \\mathrm{N}$."}, {"key": "C", "text": "$0,05\\ \\mathrm{N}$."}, {"key": "D", "text": "$0,5\\ \\mathrm{N}$."}], "correct": "C", "solution": "Độ lớn lực từ cản trở chuyển động của thanh: $$F_{\\text{kéo}} = F_{\\text{từ}} = I l B = 0,5 \\cdot 0,2 \\cdot 0,5 = 0,05\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}], "essays": [{"id": "tl-1", "label": "Câu 1", "group": "PHẦN II — Tự luận (4 điểm)", "intro": "Trình bày định nghĩa điện trường và các đặc điểm của vectơ cường độ điện trường. Phát biểu và viết biểu thức định lý Ostrogradsky-Gauss (O-G) đối với điện trường. Áp dụng định lý này để tìm cường độ điện trường gây bởi một mặt phẳng rộng vô hạn tích điện đều với mật độ điện mặt $\\sigma > 0$ đặt trong môi trường đồng chất, đẳng hướng có hằng số điện môi $\\varepsilon$.", "image": null, "note": null, "parts": []}, {"id": "tl-2", "label": "Câu 2", "group": "PHẦN II — Tự luận (4 điểm)", "intro": "Một thanh kim loại mảnh, đồng chất có khối lượng $m = 0,2\\ \\mathrm{kg}$ và chiều dài $L = 0,5\\ \\mathrm{m}$ có thể trượt trên hai thanh ray dẫn điện đặt song song, nằm trong mặt phẳng nghiêng một góc $\\alpha = 37^\\circ$ so với mặt phẳng nằm ngang. Hệ thống được đặt trong một từ trường đều có vectơ cảm ứng từ $\\vec{B}$ có phương thẳng đứng hướng lên trên, độ lớn $B = 0,5\\ \\mathrm{T}$. Dòng điện một chiều có cường độ $I$ chạy qua thanh kim loại theo chiều sao cho lực từ tác dụng lên thanh có xu hướng đẩy thanh đi lên dốc. Lấy gia tốc trọng trường $g = 10\\ \\mathrm{m/s^2}$, $\\sin 37^\\circ = 0,6$, $\\cos 37^\\circ = 0,8$.", "image": null, "note": null, "parts": [{"label": "a)", "text": "Bỏ qua ma sát giữa thanh và ray. Tìm cường độ dòng điện $I_0$ cần thiết để thanh nằm cân bằng trên mặt phẳng nghiêng."}, {"label": "b)", "text": "Giả sử hệ số ma sát trượt giữa thanh và ray là $\\mu = 0,1$. Nếu tăng cường độ dòng điện qua thanh đến giá trị $I = 10\\ \\mathrm{A}$, hãy xác định gia tốc chuyển động của thanh ngay lúc đó."}]}]}</script>
+  <script type="application/json" id="exam-data">{"meta": {"shortTitle": "Minh họa Khoa · 2025.1 · Mã 01", "institution": "ĐẠI HỌC BÁCH KHOA HÀ NỘI – KHOA VẬT LÝ KỸ THUẬT", "title": "ĐỀ MINH HỌA KIỂM TRA KẾT THÚC HỌC PHẦN (PH1120) – 2025.1", "code": "Mã đề: 01", "durationMinutes": 90, "mcqPoints": 6, "essayPoints": 4, "storageKey": "vldc2_tt_20251_mh01_v1", "mcqInstruction": "Sinh viên trả lời từ câu 1 đến câu 15. Mỗi câu hỏi sinh viên chỉ chọn một phương án đúng.", "essaySectionTitle": "PHẦN II — Tự luận (4 điểm)", "essayInstruction": "Sinh viên làm bài ra giấy. Cho biết: π = 3,14; g = 9,81 m/s²; ε₀ = 8,86·10⁻¹² C²/(N·m²); μ₀ = 4π·10⁻⁷ H/m; e = 1,60·10⁻¹⁹ C; mₑ = 9,1·10⁻³¹ kg.", "cardCode": "Minh họa · 2025.1 · Mã 01", "cardTitle": "Minh họa Khoa — Vật lý đại cương II", "cardSubtitle": "Kỳ 2025.1 · Mã đề 01 (15 câu trắc nghiệm + 2 câu tự luận)", "cardTags": ["15 câu TN", "2 câu TL làm ra giấy", "90 phút"]}, "contexts": {"ctx_11_12": {"title": "Dùng thông tin sau để trả lời Câu 11 và Câu 12:", "body": "Hai điện tích điểm $q_1 = +9\\ \\mu\\mathrm{C}$ và $q_2 = -4\\ \\mu\\mathrm{C}$ được đặt cố định tại hai điểm $A$ và $B$ cách nhau $20\\ \\mathrm{cm}$ trong không khí. Gọi $M$ là trung điểm của đoạn thẳng $AB$. Cho hằng số điện $k = 9 \\cdot 10^9\\ \\mathrm{N\\cdot m^2/C^2}$.", "image": null}, "ctx_13_15": {"title": "Dùng thông tin sau để trả lời Câu 13, Câu 14 và Câu 15:", "body": "Một thanh kim loại mảnh $MN$ có chiều dài $l = 20\\ \\mathrm{cm}$ chuyển động tịnh tiến với vận tốc không đổi $v = 10\\ \\mathrm{m/s}$ trên hai thanh ray dẫn điện đặt nằm ngang song song. Hệ thống đặt trong từ trường đều $B = 0,5\\ \\mathrm{T}$ vuông góc với mặt phẳng chứa ray và thanh. Hai đầu ray nối với điện trở $R = 2\\ \\Omega$. Bỏ qua điện trở của thanh và ray.", "image": null}}, "questions": [{"id": 1, "isCalculation": false, "contextId": null, "prompt": "Một điện tích điểm dương $Q$ đứng yên trong chân không. Véctơ cường độ điện trường tại điểm $M$ cách $Q$ một khoảng $r$ có chiều", "options": [{"key": "A", "text": "hướng về phía điện tích $Q$."}, {"key": "B", "text": "hướng ra xa điện tích $Q$."}, {"key": "C", "text": "vuông góc với đường nối điện tích $Q$ và điểm $M$."}, {"key": "D", "text": "phụ thuộc vào độ lớn của điện tích thử đặt tại $M$."}], "correct": "B", "solution": "Theo định luật Coulomb, véctơ cường độ điện trường do điện tích điểm $Q$ gây ra tại $M$ là $$\\vec{E} = \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\frac{\\vec{r}}{r}$$ Với $Q > 0$, véctơ $\\vec{E}$ cùng chiều với $\\vec{r}$, tức là **hướng ra xa điện tích $Q$**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Hướng về phía điện tích $Q$ là chiều của điện trường gây bởi điện tích điểm **âm** ($Q < 0$), không phải dương."}, {"key": "C", "badge": "Sai", "text": "Điện trường tĩnh của điện tích điểm có tính đối xứng xuyên tâm nên luôn nằm dọc theo đường nối $Q$ và $M$, không vuông góc với nó."}, {"key": "D", "badge": "Sai", "text": "Cường độ điện trường $\\vec{E}$ là đặc trưng của bản thân trường do $Q$ tạo ra, hoàn toàn **không phụ thuộc** vào điện tích thử đặt tại $M$."}], "note": null}, {"id": 2, "isCalculation": false, "contextId": null, "prompt": "Khi đặt một chất điện môi có hằng số điện môi $\\varepsilon$ vào trong một tụ điện phẳng đang được tích điện và ngắt khỏi nguồn, hiệu điện thế giữa hai bản tụ sẽ", "options": [{"key": "A", "text": "tăng lên $\\varepsilon$ lần."}, {"key": "B", "text": "không thay đổi."}, {"key": "C", "text": "giảm đi $\\varepsilon$ lần."}, {"key": "D", "text": "tăng lên $2\\varepsilon$ lần."}], "correct": "C", "solution": "Khi lấp đầy chất điện môi có hằng số $\\varepsilon > 1$, điện dung tụ tăng lên $\\varepsilon$ lần: $C = \\varepsilon C_0$. Do tụ đã **ngắt khỏi nguồn**, điện tích $Q$ trên các bản được bảo toàn nên $$U = \\frac{Q}{C} = \\frac{Q}{\\varepsilon C_0} = \\frac{U_0}{\\varepsilon}$$ Hiệu điện thế giữa hai bản tụ **giảm đi $\\varepsilon$ lần**.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Nhầm lẫn tỉ lệ thuận với $\\varepsilon$ (điện dung tăng $\\varepsilon$ lần nhưng $U = Q/C$ tỉ lệ nghịch với $C$)."}, {"key": "B", "badge": "Sai", "text": "Hiệu điện thế chỉ không đổi khi tụ **vẫn đang nối với nguồn** áp cố định; ở đây tụ đã ngắt khỏi nguồn."}, {"key": "D", "badge": "Sai", "text": "Không có hệ số $2$ trong quan hệ $C = \\varepsilon C_0$, và xu hướng biến thiên là giảm chứ không tăng."}], "note": null}, {"id": 3, "isCalculation": false, "contextId": null, "prompt": "Lực Lorentz tác dụng lên một hạt điện tích $q$ chuyển động với vận tốc $\\vec{v}$ trong từ trường $\\vec{B}$ có đặc điểm nào sau đây?", "options": [{"key": "A", "text": "Luôn sinh công dương làm tăng động năng của hạt."}, {"key": "B", "text": "Luôn sinh công âm làm giảm động năng của hạt."}, {"key": "C", "text": "Có phương trùng với phương của vận tốc $\\vec{v}$."}, {"key": "D", "text": "Không sinh công vì luôn vuông góc với vận tốc $\\vec{v}$."}], "correct": "D", "solution": "Lực Lorentz $\\vec{F}_L = q(\\vec{v} \\times \\vec{B})$ luôn vuông góc với cả $\\vec{v}$ và $\\vec{B}$. Do đó công suất tức thời $$P = \\vec{F}_L \\cdot \\vec{v} = 0$$ nên lực Lorentz **không sinh công** (chỉ làm đổi hướng vận tốc, không làm đổi độ lớn vận tốc và động năng).", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Vì $\\vec{F}_L \\perp \\vec{v}$, lực Lorentz không bao giờ sinh công dương và không làm tăng động năng của hạt."}, {"key": "B", "badge": "Sai", "text": "Tương tự, lực Lorentz không sinh công âm nên không làm giảm động năng của hạt."}, {"key": "C", "badge": "Sai", "text": "Theo tính chất tích có hướng $\\vec{v} \\times \\vec{B}$, véctơ lực $\\vec{F}_L$ luôn **vuông góc** với $\\vec{v}$, không bao giờ cùng phương với $\\vec{v}$."}], "note": null}, {"id": 4, "isCalculation": false, "contextId": null, "prompt": "Định luật Ampere về lưu số của véctơ cường độ từ trường $\\vec{H}$ dọc theo một đường cong kín $(C)$ bất kỳ bao quanh các dòng điện dẫn được phát biểu bằng biểu thức", "options": [{"key": "A", "text": "$\\displaystyle\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\sum I_i$."}, {"key": "B", "text": "$\\displaystyle\\oint_{(C)} \\vec{B} \\cdot \\mathrm{d}\\vec{l} = 0$."}, {"key": "C", "text": "$\\displaystyle\\oint_{(C)} \\vec{E} \\cdot \\mathrm{d}\\vec{l} = -\\frac{\\mathrm{d}\\Phi_B}{\\mathrm{d}t}$."}, {"key": "D", "text": "$\\displaystyle\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\mu_0 \\sum I_i$."}], "correct": "A", "solution": "Theo định luật dòng điện toàn phần (Ampere), lưu số của véctơ cường độ từ trường $\\vec{H}$ dọc theo một đường cong kín $(C)$ bất kỳ bằng tổng đại số các dòng điện dẫn xuyên qua mặt giới hạn bởi $(C)$: $$\\oint_{(C)} \\vec{H} \\cdot \\mathrm{d}\\vec{l} = \\sum I_i$$", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "B", "badge": "Sai", "text": "Lưu số của $\\vec{B}$ quanh đường cong kín bao quanh dòng điện khác $0$ (bằng $\\mu_0 \\sum I_i$ trong chân không). Biểu thức bằng $0$ là cho **từ thông** $\\oint \\vec{B}\\cdot \\mathrm{d}\\vec{S} = 0$ hoặc lưu số trường tĩnh điện $\\oint \\vec{E}\\cdot \\mathrm{d}\\vec{l} = 0$."}, {"key": "C", "badge": "Sai", "text": "Đây là **định luật Faraday (phương trình Maxwell–Faraday)** về điện trường xoáy sinh bởi từ trường biến thiên, không phải định luật Ampere."}, {"key": "D", "badge": "Sai", "text": "Thừa hệ số $\\mu_0$: hệ số $\\mu_0$ chỉ xuất hiện khi viết cho véctơ cảm ứng từ $\\vec{B}$ trong chân không ($\\oint \\vec{B}\\cdot \\mathrm{d}\\vec{l} = \\mu_0 \\sum I_i$), còn với $\\vec{H}$ thì không có $\\mu_0$."}], "note": null}, {"id": 5, "isCalculation": false, "contextId": null, "prompt": "Trong hệ phương trình Maxwell, phương trình nào mô tả sự sinh ra từ trường từ điện trường biến thiên (dòng điện dịch)?", "options": [{"key": "A", "text": "$\\operatorname{div}\\vec{D} = \\rho$."}, {"key": "B", "text": "$\\operatorname{div}\\vec{B} = 0$."}, {"key": "C", "text": "$\\operatorname{rot}\\vec{E} = -\\dfrac{\\partial \\vec{B}}{\\partial t}$."}, {"key": "D", "text": "$\\operatorname{rot}\\vec{H} = \\vec{j} + \\dfrac{\\partial \\vec{D}}{\\partial t}$."}], "correct": "D", "solution": "Phương trình **Maxwell–Ampere** dạng vi phân là $$\\operatorname{rot}\\vec{H} = \\vec{j} + \\frac{\\partial \\vec{D}}{\\partial t}$$ Trong đó $\\vec{j}$ là mật độ dòng điện dẫn và $\\vec{j}_{\\text{dịch}} = \\dfrac{\\partial \\vec{D}}{\\partial t}$ là mật độ dòng điện dịch (điện trường biến thiên) — nguồn sinh ra từ trường xoáy.", "wrongSectionTitle": "Giải thích các phương án sai", "wrongExplanations": [{"key": "A", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Gauss cho điện trường**, mô tả điện tích tự do là nguồn của trường tĩnh điện."}, {"key": "B", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Gauss cho từ trường**, khẳng định không tồn tại từ tích (đường sức từ luôn khép kín)."}, {"key": "C", "badge": "Sai", "text": "Đây là phương trình **Maxwell–Faraday**, mô tả **từ trường biến thiên sinh ra điện trường xoáy**, ngược chiều với yêu cầu đề bài."}], "note": null}, {"id": 6, "isCalculation": true, "contextId": null, "prompt": "Hai điện tích điểm $q_1 = 4 \\cdot 10^{-6}\\ \\mathrm{C}$ và $q_2 = -4 \\cdot 10^{-6}\\ \\mathrm{C}$ đặt cách nhau một khoảng $r = 20\\ \\mathrm{cm}$ trong chân không. Lực tương tác tĩnh điện giữa chúng có độ lớn là (lấy $k = 9 \\cdot 10^9\\ \\mathrm{N\\cdot m^2/C^2}$)", "options": [{"key": "A", "text": "$0,36\\ \\mathrm{N}$."}, {"key": "B", "text": "$7,2\\ \\mathrm{N}$."}, {"key": "C", "text": "$3,6\\ \\mathrm{N}$."}, {"key": "D", "text": "$36\\ \\mathrm{N}$."}], "correct": "C", "solution": "Đổi $r = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Áp dụng định luật Coulomb: $$F = k\\frac{|q_1 q_2|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{|4 \\cdot 10^{-6} \\cdot (-4 \\cdot 10^{-6})|}{(0,2)^2} = \\frac{9 \\cdot 16 \\cdot 10^{-3}}{0,04} = 3,6\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 7, "isCalculation": true, "contextId": null, "prompt": "Một êlectron bay từ điểm $M$ đến điểm $N$ trong một điện trường, giữa hai điểm có hiệu điện thế $U_{MN} = 100\\ \\mathrm{V}$. Công mà lực điện trường thực hiện lên êlectron là (lấy $e = -1,6 \\cdot 10^{-19}\\ \\mathrm{C}$)", "options": [{"key": "A", "text": "$1,6 \\cdot 10^{-17}\\ \\mathrm{J}$."}, {"key": "B", "text": "$-1,6 \\cdot 10^{-17}\\ \\mathrm{J}$."}, {"key": "C", "text": "$1,6 \\cdot 10^{-19}\\ \\mathrm{J}$."}, {"key": "D", "text": "$-1,6 \\cdot 10^{-19}\\ \\mathrm{J}$."}], "correct": "B", "solution": "Công của lực tĩnh điện khi điện tích $q$ dịch chuyển từ $M$ đến $N$: $$A_{MN} = q U_{MN} = (-1,6 \\cdot 10^{-19}) \\cdot 100 = -1,6 \\cdot 10^{-17}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 8, "isCalculation": true, "contextId": null, "prompt": "Một tụ điện phẳng có điện dung $C = 10\\ \\mu\\mathrm{F}$ được tích điện đến hiệu điện thế $U = 20\\ \\mathrm{V}$. Năng lượng điện trường dự trữ trong tụ điện là", "options": [{"key": "A", "text": "$2,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "B", "text": "$4,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "C", "text": "$1,0 \\cdot 10^{-3}\\ \\mathrm{J}$."}, {"key": "D", "text": "$2,0 \\cdot 10^{-4}\\ \\mathrm{J}$."}], "correct": "A", "solution": "Năng lượng điện trường dự trữ trong tụ điện: $$W = \\frac{1}{2} C U^2 = \\frac{1}{2} \\cdot (10 \\cdot 10^{-6}) \\cdot 20^2 = 2,0 \\cdot 10^{-3}\\ \\mathrm{J}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 9, "isCalculation": true, "contextId": null, "prompt": "Dòng điện thẳng dài vô hạn đặt trong không khí có cường độ $I = 10\\ \\mathrm{A}$. Cảm ứng từ tại điểm cách dây dẫn $10\\ \\mathrm{cm}$ có độ lớn là", "options": [{"key": "A", "text": "$1,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "B", "text": "$2,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "C", "text": "$4,0 \\cdot 10^{-5}\\ \\mathrm{T}$."}, {"key": "D", "text": "$2,0 \\cdot 10^{-6}\\ \\mathrm{T}$."}], "correct": "B", "solution": "Đổi $r = 10\\ \\mathrm{cm} = 0,1\\ \\mathrm{m}$. Cảm ứng từ do dòng điện thẳng dài vô hạn gây ra trong không khí: $$B = \\frac{\\mu_0 I}{2\\pi r} = 2 \\cdot 10^{-7} \\cdot \\frac{10}{0,1} = 2,0 \\cdot 10^{-5}\\ \\mathrm{T}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 10, "isCalculation": true, "contextId": null, "prompt": "Một đoạn dây dẫn thẳng dài $L = 20\\ \\mathrm{cm}$ mang dòng điện $I = 5\\ \\mathrm{A}$ đặt trong từ trường đều $B = 0,1\\ \\mathrm{T}$. Biết dây dẫn vuông góc với các đường sức từ. Lực từ tác dụng lên đoạn dây là", "options": [{"key": "A", "text": "$0,01\\ \\mathrm{N}$."}, {"key": "B", "text": "$0,5\\ \\mathrm{N}$."}, {"key": "C", "text": "$0,1\\ \\mathrm{N}$."}, {"key": "D", "text": "$1,0\\ \\mathrm{N}$."}], "correct": "C", "solution": "Đổi $L = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Do dây dẫn vuông góc với đường sức từ ($\\alpha = 90^\\circ$): $$F = I L B \\sin 90^\\circ = 5 \\cdot 0,2 \\cdot 0,1 \\cdot 1 = 0,1\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 11, "isCalculation": true, "contextId": "ctx_11_12", "prompt": "Độ lớn cường độ điện trường tổng hợp tại điểm $M$ là", "options": [{"key": "A", "text": "$4,5 \\cdot 10^6\\ \\mathrm{V/m}$."}, {"key": "B", "text": "$1,17 \\cdot 10^7\\ \\mathrm{V/m}$."}, {"key": "C", "text": "$3,6 \\cdot 10^6\\ \\mathrm{V/m}$."}, {"key": "D", "text": "$1,17 \\cdot 10^5\\ \\mathrm{V/m}$."}], "correct": "B", "solution": "Ta có $r_1 = r_2 = \\dfrac{AB}{2} = 0,1\\ \\mathrm{m}$. Vì $q_1 > 0$ và $q_2 < 0$ nên tại trung điểm $M$, hai véctơ $\\vec{E}_1$ và $\\vec{E}_2$ cùng hướng từ $A$ sang $B$: $$E = E_1 + E_2 = k\\frac{|q_1| + |q_2|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{(9 + 4) \\cdot 10^{-6}}{(0,1)^2} = 1,17 \\cdot 10^7\\ \\mathrm{V/m}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 12, "isCalculation": true, "contextId": "ctx_11_12", "prompt": "Điện thế tổng hợp tại điểm $M$ (gốc điện thế ở vô cùng) là", "options": [{"key": "A", "text": "$1170\\ \\mathrm{kV}$."}, {"key": "B", "text": "$180\\ \\mathrm{kV}$."}, {"key": "C", "text": "$450\\ \\mathrm{kV}$."}, {"key": "D", "text": "$-450\\ \\mathrm{kV}$."}], "correct": "C", "solution": "Theo nguyên lý chồng chất điện thế (lấy dấu đại số của điện tích): $$V_M = k\\left(\\frac{q_1}{r_1} + \\frac{q_2}{r_2}\\right) = 9 \\cdot 10^9 \\cdot \\frac{(9 - 4) \\cdot 10^{-6}}{0,1} = 4,5 \\cdot 10^5\\ \\mathrm{V} = 450\\ \\mathrm{kV}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 13, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Suất điện động cảm ứng xuất hiện trong thanh $MN$ có độ lớn là", "options": [{"key": "A", "text": "$0,5\\ \\mathrm{V}$."}, {"key": "B", "text": "$1,0\\ \\mathrm{V}$."}, {"key": "C", "text": "$2,0\\ \\mathrm{V}$."}, {"key": "D", "text": "$5,0\\ \\mathrm{V}$."}], "correct": "B", "solution": "Đổi $l = 20\\ \\mathrm{cm} = 0,2\\ \\mathrm{m}$. Vì $\\vec{v} \\perp \\vec{B}$ và thanh vuông góc với $\\vec{v}$: $$|\\mathcal{E}_c| = B l v = 0,5 \\cdot 0,2 \\cdot 10 = 1,0\\ \\mathrm{V}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 14, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Cường độ dòng điện cảm ứng chạy qua điện trở $R$ là", "options": [{"key": "A", "text": "$0,5\\ \\mathrm{A}$."}, {"key": "B", "text": "$1,0\\ \\mathrm{A}$."}, {"key": "C", "text": "$2,0\\ \\mathrm{A}$."}, {"key": "D", "text": "$0,25\\ \\mathrm{A}$."}], "correct": "A", "solution": "Bỏ qua điện trở của thanh và ray, theo định luật Ohm: $$I = \\frac{|\\mathcal{E}_c|}{R} = \\frac{1,0}{2} = 0,5\\ \\mathrm{A}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}, {"id": 15, "isCalculation": true, "contextId": "ctx_13_15", "prompt": "Để duy trì thanh chuyển động đều, cần tác dụng một lực kéo có độ lớn bằng lực từ cản trở chuyển động. Độ lớn lực này là", "options": [{"key": "A", "text": "$0,025\\ \\mathrm{N}$."}, {"key": "B", "text": "$0,1\\ \\mathrm{N}$."}, {"key": "C", "text": "$0,05\\ \\mathrm{N}$."}, {"key": "D", "text": "$0,5\\ \\mathrm{N}$."}], "correct": "C", "solution": "Độ lớn lực từ cản trở chuyển động của thanh: $$F_{\\text{kéo}} = F_{\\text{từ}} = I l B = 0,5 \\cdot 0,2 \\cdot 0,5 = 0,05\\ \\mathrm{N}$$", "wrongSectionTitle": null, "wrongExplanations": [], "note": null}], "essays": [{"id": "tl-1", "label": "Câu 1", "group": "PHẦN II — Tự luận (4 điểm)", "intro": "Trình bày định nghĩa điện trường và các đặc điểm của vectơ cường độ điện trường. Phát biểu và viết biểu thức định lý Ostrogradsky-Gauss (O-G) đối với điện trường. Áp dụng định lý này để tìm cường độ điện trường gây bởi một mặt phẳng rộng vô hạn tích điện đều với mật độ điện mặt $\\sigma > 0$ đặt trong môi trường đồng chất, đẳng hướng có hằng số điện môi $\\varepsilon$.", "image": null, "note": null, "parts": [], "solution": "<p><strong>Lời giải:</strong></p>\n<p><strong>1. Định nghĩa và đặc điểm của điện trường:</strong></p>\n<ul><li><em>Định nghĩa:</em> Điện trường là một dạng vật chất đặc biệt tồn tại xung quanh các điện tích và tác dụng lực điện lên các điện tích khác đặt trong nó.</li><li><em>Vectơ cường độ điện trường ($\\vec{E}$):</em> Là đại lượng đặc trưng cho điện trường về phương diện tác dụng lực. Tại một điểm, $\\vec{E}$ được xác định bằng tỉ số giữa lực điện $\\vec{F}$ tác dụng lên một điện tích thử dương $q_0$ đặt tại điểm đó và độ lớn của $q_0$:<div class=\"sol-math-block\">$$\\vec{E} = \\frac{\\vec{F}}{q_0}$$</div></li><li><em>Đặc điểm của vectơ $\\vec{E}$ gây bởi một điện tích điểm $Q$:</em></li><li>Điểm đặt: Tại điểm khảo sát.</li><li>Phương: Nằm trên đường thẳng nối điện tích $Q$ và điểm khảo sát.</li><li>Chiều: Hướng ra xa $Q$ nếu $Q &gt; 0$, hướng về phía $Q$ nếu $Q &lt; 0$.</li><li>Độ lớn: $E = \\frac{|Q|}{4\\pi\\varepsilon\\varepsilon_0 r^2}$.</li></ul>\n<p><strong>2. Định lý Ostrogradsky-Gauss (O-G):</strong></p>\n<ul><li><em>Phát biểu:</em> Thông lượng của vectơ điện cảm $\\vec{D}$ gửi qua một mặt kín bất kỳ có giá trị bằng tổng đại số các điện tích tự do chứa trong thể tích giới hạn bởi mặt kín đó.</li><li><em>Biểu thức:</em><div class=\"sol-math-block\">$$\\Phi_E = \\oint_{(S)} \\vec{D} \\cdot \\mathrm{d}\\vec{S} = \\sum q_i$$</div>Trong đó: $\\vec{D} = \\varepsilon\\varepsilon_0 \\vec{E}$ là vectơ điện cảm.</li></ul>\n<p><strong>3. Áp dụng cho mặt phẳng rộng vô hạn tích điện đều:</strong></p>\n<ul><li>Xét một mặt phẳng rộng vô hạn tích điện đều dương với mật độ điện mặt $\\sigma$. Do tính chất đối xứng, các vectơ điện cảm $\\vec{D}$ tại mọi điểm hai bên mặt phẳng đều vuông góc với mặt phẳng và hướng ra xa (do $\\sigma &gt; 0$).</li><li>Chọn mặt Gauss $(S)$ là một mặt trụ có đường sinh vuông góc với mặt phẳng mang điện, hai đáy phẳng có diện tích $\\Delta S$ nằm đối xứng qua mặt phẳng mang điện.</li><li>Thông lượng điện cảm gửi qua mặt trụ kín $(S)$:<div class=\"sol-math-block\">$$\\Phi_E = \\int_{\\text{đáy } 1} \\vec{D} \\cdot \\mathrm{d}\\vec{S} + \\int_{\\text{đáy } 2} \\vec{D} \\cdot \\mathrm{d}\\vec{S} + \\int_{\\text{xq}} \\vec{D} \\cdot \\mathrm{d}\\vec{S}$$</div></li><li>Do $\\vec{D}$ song song với mặt xung quanh nên thông lượng qua mặt xung quanh bằng $0$. Tại hai đáy, $\\vec{D}$ cùng phương, cùng chiều với pháp tuyến $\\vec{n}$, và do đối xứng nên độ lớn $D$ bằng nhau. Ta có:<div class=\"sol-math-block\">$$\\Phi_E = D \\cdot \\Delta S + D \\cdot \\Delta S = 2D \\cdot \\Delta S$$</div></li><li>Tổng điện tích chứa trong mặt trụ là phần điện tích nằm trên tiết diện cắt của mặt trụ với mặt phẳng:<div class=\"sol-math-block\">$$\\sum q_i = \\sigma \\cdot \\Delta S$$</div></li><li>Áp dụng định lý O-G: $2D \\cdot \\Delta S = \\sigma \\cdot \\Delta S \\Rightarrow D = \\frac{\\sigma}{2}$.</li><li>Suy ra cường độ điện trường:<div class=\"sol-math-block\">$$E = \\frac{D}{\\varepsilon\\varepsilon_0} = \\frac{\\sigma}{2\\varepsilon\\varepsilon_0}$$</div></li></ul>", "solutionSource": "Lời giải kho đề"}, {"id": "tl-2", "label": "Câu 2", "group": "PHẦN II — Tự luận (4 điểm)", "intro": "Một thanh kim loại mảnh, đồng chất có khối lượng $m = 0,2\\ \\mathrm{kg}$ và chiều dài $L = 0,5\\ \\mathrm{m}$ có thể trượt trên hai thanh ray dẫn điện đặt song song, nằm trong mặt phẳng nghiêng một góc $\\alpha = 37^\\circ$ so với mặt phẳng nằm ngang. Hệ thống được đặt trong một từ trường đều có vectơ cảm ứng từ $\\vec{B}$ có phương thẳng đứng hướng lên trên, độ lớn $B = 0,5\\ \\mathrm{T}$. Dòng điện một chiều có cường độ $I$ chạy qua thanh kim loại theo chiều sao cho lực từ tác dụng lên thanh có xu hướng đẩy thanh đi lên dốc. Lấy gia tốc trọng trường $g = 10\\ \\mathrm{m/s^2}$, $\\sin 37^\\circ = 0,6$, $\\cos 37^\\circ = 0,8$.", "image": null, "note": null, "parts": [{"label": "a)", "text": "Bỏ qua ma sát giữa thanh và ray. Tìm cường độ dòng điện $I_0$ cần thiết để thanh nằm cân bằng trên mặt phẳng nghiêng."}, {"label": "b)", "text": "Giả sử hệ số ma sát trượt giữa thanh và ray là $\\mu = 0,1$. Nếu tăng cường độ dòng điện qua thanh đến giá trị $I = 10\\ \\mathrm{A}$, hãy xác định gia tốc chuyển động của thanh ngay lúc đó."}], "solution": "<p><strong>Lời giải:</strong></p>\n<p><strong>a) Tìm $I_0$ để thanh cân bằng (Bỏ qua ma sát):</strong></p>\n<ul><li>Các lực tác dụng lên thanh gồm: Trọng lực $\\vec{P}$, Phản lực pháp tuyến $\\vec{N}$, và Lực từ $\\vec{F}_B$.</li><li>Vì $\\vec{B}$ thẳng đứng hướng lên và thanh nằm ngang, lực từ $\\vec{F}_B$ sẽ có phương nằm ngang. Độ lớn lực từ: $F_B = I_0 L B \\sin 90^\\circ = I_0 L B$.</li><li>Chọn hệ trục tọa độ: $Ox$ song song mặt phẳng nghiêng hướng lên, $Oy$ vuông góc mặt phẳng nghiêng hướng lên.</li><li>Chiếu phương trình cân bằng lực lên phương $Ox$ (song song với mặt phẳng nghiêng):<div class=\"sol-math-block\">$$F_B \\cos\\alpha - P \\sin\\alpha = 0$$</div><div class=\"sol-math-block\">$$\\Rightarrow I_0 L B \\cos\\alpha = m g \\sin\\alpha$$</div></li><li>Suy ra cường độ dòng điện $I_0$:<div class=\"sol-math-block\">$$I_0 = \\frac{m g \\tan\\alpha}{L B} = \\frac{0,2 \\cdot 10 \\cdot (0,6/0,8)}{0,5 \\cdot 0,5} = \\frac{1,5}{0,25} = 6\\text{ (A)}.$$</div></li></ul>\n<p><strong>b) Tính gia tốc khi $I = 10\\text{ A}$ và có ma sát (Vận dụng cao):</strong></p>\n<ul><li>Khi $I = 10\\text{ A}$, lực từ tác dụng lên thanh là:<div class=\"sol-math-block\">$$F'_B = I L B = 10 \\cdot 0,5 \\cdot 0,5 = 2,5\\text{ (N)}.$$</div></li><li>Phân tích lực theo phương $Oy$ (vuông góc với mặt phẳng nghiêng) để tìm phản lực $N$. Lưu ý rằng lực từ $\\vec{F}'_B$ nằm ngang nên nó có thành phần ép thanh xuống mặt đường ray:<div class=\"sol-math-block\">$$N - P \\cos\\alpha - F'_B \\sin\\alpha = 0$$</div><div class=\"sol-math-block\">$$\\Rightarrow N = m g \\cos\\alpha + F'_B \\sin\\alpha = 0,2 \\cdot 10 \\cdot 0,8 + 2,5 \\cdot 0,6 = 1,6 + 1,5 = 3,1\\text{ (N)}.$$</div></li><li>Lực ma sát trượt tác dụng lên thanh (ngược chiều chuyển động, tức hướng xuống dưới):<div class=\"sol-math-block\">$$F_{\\text{ms}} = \\mu N = 0,1 \\cdot 3,1 = 0,31\\text{ (N)}.$$</div></li><li>Áp dụng định luật II Newton theo phương $Ox$ (hướng lên dốc):<div class=\"sol-math-block\">$$F'_B \\cos\\alpha - P \\sin\\alpha - F_{\\text{ms}} = ma$$</div><div class=\"sol-math-block\">$$\\Rightarrow a = \\frac{F'_B \\cos\\alpha - m g \\sin\\alpha - F_{\\text{ms}}}{m}$$</div></li><li>Thay số:<div class=\"sol-math-block\">$$a = \\frac{2,5 \\cdot 0,8 - 0,2 \\cdot 10 \\cdot 0,6 - 0,31}{0,2} = \\frac{2,0 - 1,2 - 0,31}{0,2} = \\frac{0,49}{0,2} = 2,45\\text{ (m/s}^2\\text{)}.$$</div></li></ul>\n<p>Vậy thanh chuyển động nhanh dần đều lên dốc với gia tốc $2,45\\text{ m/s}^2$.</p>", "solutionSource": "Lời giải kho đề"}]}</script>
 
   <script>
     (function () {
@@ -744,6 +853,7 @@
       const defaultState = {
         answers: {},
         openSolutions: {},
+        openEssaySolutions: {},
         theme: readSharedTheme(),
         timerSeconds: DEFAULT_SECONDS,
       };
@@ -761,6 +871,7 @@
           return {
             answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
             openSolutions: parsed.openSolutions && typeof parsed.openSolutions === 'object' ? parsed.openSolutions : {},
+            openEssaySolutions: parsed.openEssaySolutions && typeof parsed.openEssaySolutions === 'object' ? parsed.openEssaySolutions : {},
             theme: parsed.theme === 'dark' || parsed.theme === 'light' ? parsed.theme : themeVal,
             timerSeconds: typeof parsed.timerSeconds === 'number' && parsed.timerSeconds >= 0
               ? parsed.timerSeconds
@@ -816,7 +927,7 @@
         } else if (TOTAL_MCQ > 0) {
           ptsText = `${TOTAL_MCQ} câu trắc nghiệm (${data.meta.mcqPoints} điểm)`;
         } else {
-          ptsText = `${TOTAL_ESSAY} câu tự luận (chỉ hiển thị đề bài để làm ra giấy)`;
+          ptsText = `${TOTAL_ESSAY} câu tự luận (tự làm ra giấy · có đáp án ẩn từng câu)`;
         }
 
         document.getElementById('exam-banner').innerHTML = `
@@ -841,9 +952,9 @@
           document.getElementById('sidebar-heading').textContent = 'Danh sách câu tự luận';
           document.getElementById('sidebar-pct').textContent = `${TOTAL_ESSAY} câu`;
           document.getElementById('essay-section').style.marginTop = '0';
-          jump.innerHTML = `<a href="#part-2" class="jump-link"><span>Tất cả câu tự luận</span><span>${TOTAL_ESSAY} câu</span></a>`;
+          jump.innerHTML = `<a href="#part-2" class="jump-link"><span>Tất cả câu tự luận</span><span>${TOTAL_ESSAY} câu · Có đáp án</span></a>`;
           document.getElementById('side-tip').innerHTML =
-            '<strong>Chế độ làm ra giấy:</strong> Trang này chỉ hiển thị đề bài và hình vẽ đề bài (không kèm lời giải hay đáp án) để bạn tự trình bày ra giấy.';
+            '<strong>Mẹo ôn tập:</strong> Tự trình bày bài ra giấy trước, sau đó ấn nút <em>Hiện đáp án / lời giải</em> ngay dưới mỗi câu để đối chiếu.';
           return;
         }
 
@@ -855,7 +966,7 @@
         jump.innerHTML = `<a href="#part-1" class="jump-link"><span>Phần I: Trắc nghiệm</span><span>${TOTAL_MCQ} câu</span></a>`;
         if (TOTAL_ESSAY > 0) {
           document.getElementById('essay-section').style.marginTop = '20px';
-          jump.innerHTML += `<a href="#part-2" class="jump-link"><span>Phần II: Tự luận</span><span>Làm ra giấy</span></a>`;
+          jump.innerHTML += `<a href="#part-2" class="jump-link"><span>Phần II: Tự luận</span><span>Có đáp án ẩn</span></a>`;
         }
 
         const theoryIds = data.questions.filter((q) => !q.isCalculation).map((q) => q.id);
@@ -863,7 +974,7 @@
           ? ` Các câu lý thuyết (${theoryIds.length} câu) có giải thích chi tiết từng phương án còn lại.`
           : '';
         const essayNote = TOTAL_ESSAY > 0
-          ? ' Phần Tự luận chỉ hiển thị đề bài để bạn tự trình bày ra giấy.'
+          ? ' Phần Tự luận có sẵn nút <em>Hiện đáp án / lời giải</em> ẩn dưới từng câu để đối chiếu sau khi làm ra giấy.'
           : '';
         document.getElementById('side-tip').innerHTML =
           `<strong>Mẹo làm bài:</strong> Chọn đáp án xong nút <em>Hiện lời giải</em> sẽ xuất hiện ngay bên dưới câu đó.${theoryNote}${essayNote}`;
@@ -1051,6 +1162,100 @@
         }
       }
 
+            function updateToggleAllEssayBtn() {
+        const btn = document.getElementById('toggle-all-essay-btn');
+        if (!btn) return;
+        const withSol = (data.essays || []).filter((es) => es.solution);
+        if (withSol.length === 0) { btn.style.display = 'none'; return; }
+        const allOpen = withSol.every((es) => Boolean(state.openEssaySolutions[es.id]));
+        btn.textContent = allOpen ? '▾ Ẩn tất cả đáp án' : '▸ Hiện tất cả đáp án';
+      }
+
+      function updateEssayCardDOM(card, es) {
+        const isOpen = Boolean(state.openEssaySolutions[es.id]);
+        const noteHtml = es.note ? `<span class="essay-subnote">${es.note}</span>` : '';
+        const introHtml = es.intro ? `<div class="essay-intro">${formatInlineRich(es.intro)}</div>` : '';
+        const imageHtml = typeof renderFigures === 'function'
+          ? renderFigures(es, 'essay-figure')
+          : (es.image
+              ? `<figure class="essay-figure"><img src="${es.image.src}" alt="${es.image.alt || 'Hình minh họa'}" data-zoom="1"><figcaption>${es.image.caption || ''}</figcaption></figure>`
+              : '');
+        const partsHtml = es.parts && es.parts.length > 0
+          ? `<ul class="essay-parts">${es.parts.map((p) => `<li><span class="essay-part-label">${p.label}</span><span>${formatInlineRich(p.text)}</span></li>`).join('')}</ul>`
+          : '';
+        const actionsHtml = es.solution
+          ? `<div class="essay-actions">
+              <button type="button" class="btn-solution ${isOpen ? 'open' : ''}" data-action="toggle-essay-sol" data-eid="${es.id}">
+                <span>${isOpen ? '▾' : '▸'}</span>
+                <span>${isOpen ? 'Ẩn đáp án / lời giải' : 'Hiện đáp án / lời giải'}</span>
+              </button>
+            </div>`
+          : '';
+        const solutionHtml = es.solution && isOpen
+          ? `<div class="solution-panel essay-solution-panel">
+              <div class="solution-head">
+                <span class="verdict-chip">Đáp án / Hướng dẫn giải</span>
+                ${es.solutionSource ? `<span class="type-pill">${es.solutionSource}</span>` : ''}
+              </div>
+              <div class="solution-body essay-solution-body">${es.solution}</div>
+            </div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="essay-head">
+            <h3 class="essay-title">${formatInlineRich(es.label)}</h3>
+            ${noteHtml}
+          </div>
+          ${introHtml}
+          ${imageHtml}
+          ${partsHtml}
+          ${actionsHtml}
+          ${solutionHtml}
+        `;
+
+        if (typeof bindZoomImages === 'function') {
+          bindZoomImages(card);
+        } else {
+          card.querySelectorAll('img[data-zoom]').forEach((img) => {
+            img.addEventListener('click', () => {
+              document.getElementById('lightbox-img').src = img.src;
+              document.getElementById('lightbox').classList.add('open');
+            });
+          });
+        }
+
+        const toggleBtn = card.querySelector('[data-action="toggle-essay-sol"]');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            state.openEssaySolutions[es.id] = !state.openEssaySolutions[es.id];
+            saveState();
+            updateEssayCardDOM(card, es);
+            renderMath(card);
+            updateToggleAllEssayBtn();
+          });
+        }
+      }
+
+      function bindToggleAllEssayBtn() {
+        const btn = document.getElementById('toggle-all-essay-btn');
+        if (!btn || btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const withSol = (data.essays || []).filter((es) => es.solution);
+          const allOpen = withSol.length > 0 && withSol.every((es) => Boolean(state.openEssaySolutions[es.id]));
+          withSol.forEach((es) => {
+            if (allOpen) delete state.openEssaySolutions[es.id];
+            else state.openEssaySolutions[es.id] = true;
+          });
+          saveState();
+          renderEssays();
+          const sec = document.getElementById('essay-section') || document.getElementById('essay-container');
+          if (sec) renderMath(sec);
+          const extra = document.getElementById('extra-essay-container');
+          if (extra) renderMath(extra);
+        });
+      }
+
       function renderEssays() {
         const section = document.getElementById('essay-section');
         if (TOTAL_ESSAY === 0) {
@@ -1059,7 +1264,7 @@
         }
         section.style.display = 'flex';
         document.getElementById('part-2-title').textContent = data.meta.essaySectionTitle || `PHẦN II — Tự luận (${data.meta.essayPoints} điểm)`;
-        document.getElementById('part-2-desc').textContent = data.meta.essayInstruction || 'Sinh viên làm bài ra giấy.';
+        document.getElementById('part-2-desc').textContent = data.meta.essayInstruction || 'Sinh viên làm bài ra giấy rồi đối chiếu đáp án.';
 
         const container = document.getElementById('essay-container');
         container.innerHTML = '';
@@ -1071,27 +1276,15 @@
             gh.textContent = es.groupHeader;
             container.appendChild(gh);
           }
-
           const card = document.createElement('article');
           card.className = 'essay-card';
           card.id = `essay-${es.id}`;
-          const introHtml = es.intro ? `<div class="essay-intro">${formatInlineRich(es.intro)}</div>` : '';
-          const imageHtml = renderFigures(es, 'essay-figure');
-          const partsHtml = es.parts && es.parts.length > 0
-            ? `<ul class="essay-parts">${es.parts.map((p) => `<li><span class="essay-part-label">${p.label}</span><span>${formatInlineRich(p.text)}</span></li>`).join('')}</ul>`
-            : '';
-
-          card.innerHTML = `
-            <div class="essay-head">
-              <h3 class="essay-title">${formatInlineRich(es.label)}</h3>
-            </div>
-            ${introHtml}
-            ${imageHtml}
-            ${partsHtml}
-          `;
-          bindZoomImages(card);
+          updateEssayCardDOM(card, es);
           container.appendChild(card);
         });
+
+        bindToggleAllEssayBtn();
+        updateToggleAllEssayBtn();
       }
 
       function renderNavGrid() {
@@ -1236,6 +1429,10 @@
         document.getElementById('reset-confirm').addEventListener('click', () => {
           state.answers = {};
           state.openSolutions = {};
+          state.openEssaySolutions = {};
+          renderEssays();
+          const _esSec = document.getElementById('essay-section');
+          if (_esSec) renderMath(_esSec);
           resetTimer();
           saveState();
           renderMCQs();
